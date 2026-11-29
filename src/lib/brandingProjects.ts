@@ -115,14 +115,14 @@ export const BRANDING: BrandingProject[] = [
       { en: 'Clinic website', zh: '診所網站' },
     ],
     colors: [
-      { hex: '#901917', name: { en: 'Seal Red', zh: '印章紅' } },
-      { hex: '#EBC67D', name: { en: 'Brush Gold', zh: '筆墨金' } },
       { hex: '#336699', name: { en: 'Clinic Blue', zh: '診所藍' } },
+      { hex: '#5CB2D1', name: { en: 'Sky Blue', zh: '天空藍' } },
+      { hex: '#DCEEF6', name: { en: 'Mist Blue', zh: '霧藍' } },
       { hex: '#686868', name: { en: 'Graphite', zh: '石墨灰' } },
     ],
     fonts: ['Montserrat'],
     logos: [
-      { src: `${IMG}/friendly-dental-friendly-logo.svg`, bg: '#F6F1E7', alt: { en: 'Friendly Dental Centre logo', zh: 'Friendly Dental Centre Logo' } },
+      { src: `${IMG}/friendly-dental-friendly-logo.svg`, bg: '#F4F8FB', alt: { en: 'Friendly Dental Centre logo', zh: 'Friendly Dental Centre Logo' } },
     ],
     website: { label: { en: 'Visit friendlydental.ca', zh: '前往 friendlydental.ca' }, href: 'https://friendlydental.ca' },
   },
