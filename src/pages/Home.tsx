@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { PhoneCall, Users, Megaphone, FileText, LayoutDashboard, ArrowRight, Check, Search, UserCheck, HeartHandshake, BarChart3 } from 'lucide-react';
+import { IconReceptionist as PhoneCall, IconSales as Users, IconMarketing as Megaphone, IconAssistant as FileText, IconManager as LayoutDashboard, IconArrow as ArrowRight, IconCheck as Check, IconFound as Search, IconWin as UserCheck, IconServe as HeartHandshake, IconOffice as BarChart3 } from '@/components/BrandIcons';
 import { useLang } from '@/lib/i18n';
 import HomeTestimonials from '@/components/HomeTestimonials';
 import CostCalculator from '@/components/CostCalculator';
