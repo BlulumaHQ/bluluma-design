@@ -60,7 +60,7 @@ export default function ServiceLanding({ slug }: { slug: LandingSlug }) {
 
       <section className="home-section home-soft" id="included"><div className="site-container">
         <Reveal><h2 className="home-h2">{t('sv.included')}</h2></Reveal>
-        <div className={`sv-inc sv-inc-${c.icons.length}`}>{c.icons.map((Icon, i) => <Reveal key={i} delay={i * 60}><article className="home-card sv-inc-card"><span className="sv-inc-icon"><Icon size={20} /></span><h3>{t(k(`inc.${i + 1}.title`))}</h3><p>{t(k(`inc.${i + 1}.body`))}</p><ul>{t(k(`inc.${i + 1}.items`)).split('|').map(x => <li key={x}><Check size={14} />{x}</li>)}</ul></article></Reveal>)}</div>
+        <div className={`sv-inc sv-inc-${c.icons.length}`}>{c.icons.map((Icon, i) => <Reveal key={i} delay={i * 60}><article className="home-card sv-inc-card"><span className="ait-big-icon"><Icon size={36} /></span><h3>{t(k(`inc.${i + 1}.title`))}</h3><p>{t(k(`inc.${i + 1}.body`))}</p><ul>{t(k(`inc.${i + 1}.items`)).split('|').map(x => <li key={x}><Check size={14} />{x}</li>)}</ul></article></Reveal>)}</div>
         {c.tools && <Reveal><div className="sv-tools"><h3>{t('sv.tools')}</h3><ul>{t(k('tools')).split('|').map(x => <li key={x}>{x}</li>)}</ul></div></Reveal>}
       </div></section>
 

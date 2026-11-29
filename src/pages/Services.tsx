@@ -52,7 +52,7 @@ const Services = () => {
         <div className="home-grid-three">
           {GROW.map((s, i) => (
             <Reveal key={s.key} delay={i * 60}>
-              <Link to={s.to} className="home-card sv-related-card"><span className="sv-inc-icon"><s.icon size={20} /></span><h3>{t(`sv.card.${s.key}.title`)}</h3><p>{t(`sv.card.${s.key}.body`)}</p><span className="home-text-link">{t("sv.learn")}</span></Link>
+              <Link to={s.to} className="home-card sv-related-card"><span className="ait-big-icon"><s.icon size={36} /></span><h3>{t(`sv.card.${s.key}.title`)}</h3><p>{t(`sv.card.${s.key}.body`)}</p><span className="home-text-link">{t("sv.learn")}</span></Link>
             </Reveal>
           ))}
         </div>
@@ -63,7 +63,7 @@ const Services = () => {
         <div className="home-grid-three">
           {STORE.map((s, i) => (
             <Reveal key={s.to} delay={i * 60}>
-              <Link to={s.to} className="home-card sv-related-card"><span className="sv-inc-icon"><s.icon size={20} /></span><h3>{t(s.title)}</h3><p>{t(s.desc)}</p><span className="home-text-link">{t("sv.learn")}</span></Link>
+              <Link to={s.to} className="home-card sv-related-card"><span className="ait-big-icon"><s.icon size={36} /></span><h3>{t(s.title)}</h3><p>{t(s.desc)}</p><span className="home-text-link">{t("sv.learn")}</span></Link>
             </Reveal>
           ))}
         </div>

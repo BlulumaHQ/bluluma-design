@@ -211,3 +211,9 @@
 
 html[lang^="zh"] .ait-hero h1 span { white-space: nowrap; }
 .home-final h2 { white-space: pre-line; }
+
+/* Offset-duotone icons shown large, without tinted boxes, so the style reads */
+.ait-big-icon { display: inline-flex; color: hsl(var(--foreground)); }
+.journey-icon { color: hsl(var(--foreground)); }
+.ait-dash-avatar svg { color: hsl(var(--foreground)); }
+.sv-core-team .sv-inc-icon { background: hsl(var(--secondary)); color: hsl(var(--foreground)); }
