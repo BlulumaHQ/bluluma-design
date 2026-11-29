@@ -106,7 +106,7 @@
 
 /* Cost calculator */
 .calc { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 32px; margin-top: 44px; align-items: stretch; }
-.calc-inputs { display: flex; flex-direction: column; gap: 26px; padding: 32px; border: 1px solid hsl(var(--border)); border-radius: 20px; }
+.calc-inputs { display: flex; flex-direction: column; justify-content: space-between; gap: 26px; padding: 32px; border: 1px solid hsl(var(--border)); border-radius: 20px; }
 .calc-field { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px 16px; align-items: baseline; }
 .calc-label { font-size: 15px; font-weight: 600; color: hsl(var(--foreground)); }
 .calc-value { font-size: 17px; font-weight: 800; color: hsl(var(--primary)); white-space: nowrap; }
