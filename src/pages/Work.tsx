@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { Link, Navigate, NavLink, useParams } from "react-router-dom";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import FeedPortfolioCard from "@/components/FeedPortfolioCard";
+import WorkTabs from "@/components/WorkTabs";
 import { useLang } from "@/lib/i18n";
 import { PORTFOLIO_CATEGORIES } from "@/lib/portfolioCategories";
 import { feedCategories, itemInCategory, usePortfolioFeed } from "@/lib/portfolioFeed";
@@ -111,6 +112,7 @@ const Work = ({ category: categoryProp }: { category?: string }) => {
           </nav>
           <h1 className="text-4xl font-bold md:text-5xl">{heading}</h1>
           <p className="mt-4 max-w-2xl text-muted-foreground">{description}</p>
+          <WorkTabs />
         </div>
       </section>
 

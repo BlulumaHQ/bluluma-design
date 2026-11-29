@@ -306,6 +306,97 @@ export const seoRoutes: RouteMeta[] = [
     },
   },
   {
+    path: "/branding",
+    priority: 0.8,
+    updated: "2026-11-29",
+    en: {
+      title: "Branding & Logo Design Portfolio | Bluluma",
+      description: "Brand identities by Bluluma: logos, colour systems, signage, packaging and mascots for clinics, developers, construction firms and shops in Vancouver.",
+    },
+    zh: {
+      title: "品牌設計作品集｜Logo 與品牌識別｜Bluluma",
+      description: "Bluluma 的品牌識別作品：為溫哥華的診所、開發商、營造公司和商店設計 Logo、品牌色、招牌、包裝和吉祥物。",
+    },
+  },
+  {
+    path: "/branding/accuqi-wellness",
+    priority: 0.6,
+    updated: "2026-11-29",
+    en: {
+      title: "AccuQi Wellness Brand Identity | Bluluma",
+      description: "Logo, icon, brand guide, storefront signage and window graphics for AccuQi Wellness, a wellness studio in Port Moody.",
+    },
+    zh: {
+      title: "AccuQi Wellness 品牌識別設計｜Bluluma",
+      description: "為高貴林港養生工作室 AccuQi Wellness 設計 Logo、圖示、品牌手冊、店面招牌與櫥窗。",
+    },
+  },
+  {
+    path: "/branding/nightclerk",
+    priority: 0.6,
+    updated: "2026-11-29",
+    en: {
+      title: "NightClerk Brand Identity & Mascot | Bluluma",
+      description: "Wordmark, app icon and robot mascot for NightClerk, a Shopify automation service that works the night shift.",
+    },
+    zh: {
+      title: "NightClerk 品牌識別與吉祥物設計｜Bluluma",
+      description: "為 Shopify 自動化服務 NightClerk 設計字標、App 圖示和機器人吉祥物。",
+    },
+  },
+  {
+    path: "/branding/friendly-dental",
+    priority: 0.6,
+    updated: "2026-11-29",
+    en: {
+      title: "Friendly Dental Centre Brand Identity | Bluluma",
+      description: "Bilingual logo, colours and stationery for Friendly Dental Centre in Richmond, pairing a hand-brushed 友 with a clean English wordmark.",
+    },
+    zh: {
+      title: "Friendly Dental Centre 品牌識別設計｜Bluluma",
+      description: "為列治文 Friendly Dental Centre 設計中英雙語 Logo、品牌色與文具，結合手寫「友」字與英文字標。",
+    },
+  },
+  {
+    path: "/branding/btn-real-estate",
+    priority: 0.6,
+    updated: "2026-11-29",
+    en: {
+      title: "BTN Real Estate Services Brand Identity | Bluluma",
+      description: "Logo, colour system, signage and stationery for BTN Real Estate Services, a Vancouver real estate development company.",
+    },
+    zh: {
+      title: "BTN Real Estate Services 品牌識別設計｜Bluluma",
+      description: "為溫哥華房地產開發公司 BTN Real Estate Services 設計 Logo、品牌色、招牌與文具。",
+    },
+  },
+  {
+    path: "/branding/kchen-construction",
+    priority: 0.6,
+    updated: "2026-11-29",
+    en: {
+      title: "K. Chen Construction Brand Identity | Bluluma",
+      description: "Bilingual logo, site signage and stationery for K. Chen Construction, a construction management firm in Vancouver.",
+    },
+    zh: {
+      title: "K. Chen Construction 品牌識別設計｜Bluluma",
+      description: "為溫哥華工程管理公司 K. Chen Construction 設計雙語 Logo、工地招牌與文具。",
+    },
+  },
+  {
+    path: "/branding/secret-builders-society",
+    priority: 0.6,
+    updated: "2026-11-29",
+    en: {
+      title: "Secret Builders Society Brand Identity | Bluluma",
+      description: "Cube logo, brand guide, packaging and stickers for Secret Builders Society, a Gundam, figure and model kit shop.",
+    },
+    zh: {
+      title: "Secret Builders Society 品牌識別設計｜Bluluma",
+      description: "為鋼彈、公仔與模型店 Secret Builders Society 設計立方體 Logo、品牌手冊、包裝和貼紙。",
+    },
+  },
+  {
     path: "/proposal",
     priority: 0.7,
     en: {
