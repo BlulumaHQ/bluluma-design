@@ -1,101 +1,75 @@
 import { Link } from "react-router-dom";
-import { Globe, Fingerprint, ShoppingBag, Bot, TrendingUp, Megaphone } from "lucide-react";
-import { useScrollReveal } from "@/hooks/useScrollReveal";
+import { ArrowRight, Check, Globe, Fingerprint, ShoppingBag, Search, MousePointerClick, Clapperboard, PhoneCall, Users, Megaphone, FileText, LayoutDashboard } from "lucide-react";
 import { useLang } from "@/lib/i18n";
+import { Button } from "@/components/ui/button";
+import { IndustryReveal as Reveal } from "@/components/IndustryReveal";
 
-const RevealSection = ({ children, delay = 0, className = "" }: { children: React.ReactNode; delay?: number; className?: string }) => {
-  const ref = useScrollReveal<HTMLDivElement>({ delay });
-  return <div ref={ref} className={className}>{children}</div>;
-};
+const TEAM = [PhoneCall, Users, Megaphone, FileText, LayoutDashboard];
 
-const services = [
-  {
-    titleKey: "svc.web-design.title",
-    descKey: "svc.web-design.desc",
-    icon: Globe,
-    to: "/services/web-design",
-  },
-  {
-    titleKey: "svc.ecom.title",
-    descKey: "svc.ecom.desc",
-    icon: ShoppingBag,
-    to: "/services/ecommerce-websites",
-  },
-  {
-    titleKey: "svc.brand.title",
-    descKey: "svc.brand.desc",
-    icon: Fingerprint,
-    to: "/services/branding-design",
-  },
-  {
-    titleKey: "svc.ai.title",
-    descKey: "svc.ai.desc",
-    icon: Bot,
-    to: "/services/ai-automation",
-  },
-  {
-    titleKey: "svc.mkt.title",
-    descKey: "svc.mkt.desc",
-    icon: Megaphone,
-    to: "/services/digital-marketing",
-  },
+const GROW = [
+  { key: "seo", icon: Search, to: "/services/seo-aeo" },
+  { key: "ads", icon: MousePointerClick, to: "/services/ads-lead-funnels" },
+  { key: "social", icon: Clapperboard, to: "/services/social-media-video" },
+];
+
+const STORE = [
+  { title: "svc.web-design.title", desc: "svc.web-design.desc", icon: Globe, to: "/services/web-design" },
+  { title: "svc.brand.title", desc: "svc.brand.desc", icon: Fingerprint, to: "/services/branding-design" },
+  { title: "svc.ecom.title", desc: "svc.ecom.desc", icon: ShoppingBag, to: "/services/ecommerce-websites" },
 ];
 
 const Services = () => {
   const { t } = useLang();
   return (
-    <div className="site-page site-page-services">
-      {/* Hero */}
-      <section className="site-page-hero section-border relative overflow-hidden">
-        <div className="section-container py-16 md:py-24 relative z-10">
-          <RevealSection>
-            <h1 className="text-4xl md:text-5xl font-bold">{t("services.page.title")}</h1>
-            <p className="mt-4 text-muted-foreground max-w-xl leading-relaxed">{t("services.page.intro")}</p>
-          </RevealSection>
+    <div className="home-page industry-theme ait-page sv-page">
+      <section className="ait-hero site-dark sv-hero sv-hero-compact">
+        <div className="site-container">
+          <h1>{t("sv.ov.h1a")}<br /><span>{t("sv.ov.h1b")}</span></h1>
+          <p className="sv-hero-sub">{t("sv.ov.sub")}</p>
         </div>
       </section>
 
-      {/* Services Grid */}
-      <section className="relative overflow-hidden">
-        <div className="section-container section-padding">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {services.map((s, i) => {
-              const Icon = s.icon;
-              return (
-                <RevealSection key={s.to} delay={i * 80}>
-                  <Link
-                    to={s.to}
-                    className="site-page-card block bg-background p-8 md:p-10 group transition-colors duration-300 hover:bg-secondary h-full"
-                  >
-                    <Icon size={24} strokeWidth={1.5} className="text-primary mb-4" />
-                    <h2 className="text-lg font-semibold mb-3 group-hover:text-primary transition-colors">{t(s.titleKey)}</h2>
-                    <p className="text-sm text-muted-foreground leading-relaxed mb-4">{t(s.descKey)}</p>
-                    <span className="text-xs font-medium text-foreground group-hover:text-primary transition-colors inline-flex items-center gap-1">
-                      {t("services.learn-more")} <span className="transition-transform group-hover:translate-x-0.5">→</span>
-                    </span>
-                  </Link>
-                </RevealSection>
-              );
-            })}
-          </div>
-        </div>
-      </section>
+      <section className="home-section"><div className="site-container">
+        <Reveal>
+          <Link to="/services/ai-automation" className="sv-core">
+            <div className="sv-core-copy">
+              <span className="site-eyebrow">{t("sv.ov.core.label")}</span>
+              <h2 className="home-h2">{t("sv.ov.core.title")}</h2>
+              <p>{t("sv.ov.core.body")}</p>
+              <span className="sv-core-cta">{t("sv.ov.core.cta")} <ArrowRight size={16} /></span>
+            </div>
+            <ul className="sv-core-team">
+              {TEAM.map((Icon, i) => (
+                <li key={i}><span className="sv-inc-icon"><Icon size={18} /></span><div><strong>{t(`sv.ai.inc.${i + 1}.title`)}</strong><small>{t(`sv.ai.inc.${i + 1}.body`)}</small></div><Check size={16} className="ait-dash-check" /></li>
+              ))}
+            </ul>
+          </Link>
+        </Reveal>
+      </div></section>
 
-      {/* CTA */}
-      <section className="site-page-cta isolate section-border relative overflow-hidden">
-        <div className="section-container py-16 md:py-24 text-center">
-          <RevealSection>
-            <h2 className="text-2xl md:text-3xl font-bold mb-4">{t("services.cta.ready")}</h2>
-            <p className="text-muted-foreground max-w-lg mx-auto mb-8 leading-relaxed">{t("services.cta.text")}</p>
-            <Link
-              to="/proposal"
-              className="site-button inline-block bg-primary text-primary-foreground px-8 py-3 text-sm font-medium hover:bg-primary/90 transition-colors"
-            >
-              {t("services.cta.start")}
-            </Link>
-          </RevealSection>
+      <section className="home-section home-soft"><div className="site-container">
+        <Reveal><h2 className="home-h2">{t("sv.ov.grow.title")}</h2><p className="home-section-description">{t("sv.ov.grow.body")}</p></Reveal>
+        <div className="home-grid-three">
+          {GROW.map((s, i) => (
+            <Reveal key={s.key} delay={i * 60}>
+              <Link to={s.to} className="home-card sv-related-card"><span className="sv-inc-icon"><s.icon size={20} /></span><h3>{t(`sv.card.${s.key}.title`)}</h3><p>{t(`sv.card.${s.key}.body`)}</p><span className="home-text-link">{t("sv.learn")}</span></Link>
+            </Reveal>
+          ))}
         </div>
-      </section>
+      </div></section>
+
+      <section className="home-section"><div className="site-container">
+        <Reveal><h2 className="home-h2">{t("sv.ov.store.title")}</h2><p className="home-section-description">{t("sv.ov.store.body")}</p></Reveal>
+        <div className="home-grid-three">
+          {STORE.map((s, i) => (
+            <Reveal key={s.to} delay={i * 60}>
+              <Link to={s.to} className="home-card sv-related-card"><span className="sv-inc-icon"><s.icon size={20} /></span><h3>{t(s.title)}</h3><p>{t(s.desc)}</p><span className="home-text-link">{t("sv.learn")}</span></Link>
+            </Reveal>
+          ))}
+        </div>
+      </div></section>
+
+      <section className="home-final-section"><div className="site-container"><Reveal><div className="home-final site-dark"><h2>{t("sv.final.title")}</h2><p>{t("sv.final.body")}</p><Button asChild variant="siteLight"><Link to="/consultation">{t("sv.cta.consult")}</Link></Button></div></Reveal></div></section>
     </div>
   );
 };

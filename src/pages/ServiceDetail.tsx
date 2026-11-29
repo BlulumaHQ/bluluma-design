@@ -5,7 +5,7 @@ import { articlesZh, zhLabel } from "@/lib/articlesZh";
 import { useLang } from "@/lib/i18n";
 import BrandingDesignPage from "@/components/BrandingDesignPage";
 import ConversionWebsitesPage from "@/components/ConversionWebsitesPage";
-import AiAutomationPage from "@/components/AiAutomationPage";
+import ServiceLanding from "@/components/ServiceLanding";
 
 const RevealSection = ({ children, delay = 0, className = "" }: { children: React.ReactNode; delay?: number; className?: string }) => {
   const ref = useScrollReveal<HTMLDivElement>({ delay });
@@ -35,7 +35,7 @@ const serviceData: Record<string, ServiceData> = {
     relatedInsights: ["how-ai-is-changing-website-design", "how-to-build-a-website-that-converts", "best-website-design-for-small-businesses"],
     relatedServices: [
       { titleKey: "svc.ecom.title", to: "/services/ecommerce-websites" },
-      { titleKey: "svc.mkt.title", to: "/services/digital-marketing" },
+      { titleKey: "sv.card.ads.title", to: "/services/ads-lead-funnels" },
     ],
   },
   "ecommerce-websites": {
@@ -67,7 +67,7 @@ const serviceData: Record<string, ServiceData> = {
     relatedInsights: ["branding-mistakes-startups-make", "best-website-design-for-small-businesses"],
     relatedServices: [
       { titleKey: "svc.web-design.title", to: "/services/web-design" },
-      { titleKey: "svc.mkt.title", to: "/services/digital-marketing" },
+      { titleKey: "sv.card.ads.title", to: "/services/ads-lead-funnels" },
     ],
   },
   "ai-automation": {
@@ -83,7 +83,7 @@ const serviceData: Record<string, ServiceData> = {
     relatedInsights: ["how-ai-is-changing-website-design"],
     relatedServices: [
       { titleKey: "svc.web-design.title", to: "/services/web-design" },
-      { titleKey: "svc.mkt.title", to: "/services/digital-marketing" },
+      { titleKey: "sv.card.ads.title", to: "/services/ads-lead-funnels" },
     ],
   },
   "digital-marketing": {
@@ -112,7 +112,10 @@ const ServiceDetail = () => {
 
   if (slug === "branding-design") return <BrandingDesignPage />;
   if (slug === "web-design") return <ConversionWebsitesPage />;
-  if (slug === "ai-automation") return <AiAutomationPage />;
+  if (slug === "ai-automation") return <ServiceLanding slug="ai" />;
+  if (slug === "seo-aeo") return <ServiceLanding slug="seo" />;
+  if (slug === "ads-lead-funnels") return <ServiceLanding slug="ads" />;
+  if (slug === "social-media-video") return <ServiceLanding slug="social" />;
 
   if (!service) {
     return (

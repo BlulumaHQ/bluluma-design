@@ -11,6 +11,8 @@
 /zh/case-study/*  /zh/case-studies/:splat  301
 /contact        /proposal        301
 /zh/contact     /zh/proposal     301
+/services/digital-marketing     /services/ads-lead-funnels     301
+/zh/services/digital-marketing  /zh/services/ads-lead-funnels  301
 
 # Old WordPress URLs (Search Console soft 404s) → new pages (permanent)
 /brand-graphic-design           /services/branding-design       301
