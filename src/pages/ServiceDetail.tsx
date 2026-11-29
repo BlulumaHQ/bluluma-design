@@ -6,6 +6,7 @@ import { useLang } from "@/lib/i18n";
 import BrandingDesignPage from "@/components/BrandingDesignPage";
 import ConversionWebsitesPage from "@/components/ConversionWebsitesPage";
 import ServiceLanding from "@/components/ServiceLanding";
+import EcommerceShowcase from "@/components/EcommerceShowcase";
 
 const RevealSection = ({ children, delay = 0, className = "" }: { children: React.ReactNode; delay?: number; className?: string }) => {
   const ref = useScrollReveal<HTMLDivElement>({ delay });
@@ -144,6 +145,8 @@ const ServiceDetail = () => {
           </RevealSection>
         </div>
       </section>
+
+      {slug === "ecommerce-websites" && <EcommerceShowcase />}
 
       {/* Content Sections */}
       <section>
