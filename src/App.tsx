@@ -21,6 +21,7 @@ import InsightDetail from "./pages/InsightDetail";
 import Services from "./pages/Services";
 import ServiceDetail from "./pages/ServiceDetail";
 import Start from "./pages/Start";
+import Consultation from "./pages/Consultation";
 import ThankYou from "./pages/ThankYou";
 import { Terms, Privacy } from "./pages/Legal";
 import NotFound from "./pages/NotFound";
@@ -72,6 +73,7 @@ export const AppContent = () => (
         <Route path="/insights/realtor" element={<Insights />} />
         <Route path="/insights/dentist" element={<Insights />} />
         <Route path="/insights/:slug" element={<InsightDetail />} />
+        <Route path="/consultation" element={<Consultation />} />
         <Route path="/start" element={<Start />} />
         <Route path="/contact" element={<Navigate to="/proposal" replace />} />
         <Route path="/proposal" element={<Start />} />

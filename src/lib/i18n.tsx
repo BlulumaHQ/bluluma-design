@@ -1,6 +1,7 @@
 import { createContext, useContext, useState, useEffect, type ReactNode } from "react";
 import { industryTranslations } from "./industryTranslations";
 import { homeTranslations } from "./homeTranslations";
+import { aiTeamTranslations } from "./aiTeamTranslations";
 import { heroTranslations } from "./heroTranslations";
 import { freeConceptTranslations } from "./freeConceptTranslations";
 import { brandingTranslations } from "./brandingTranslations";
@@ -27,6 +28,7 @@ export const useLang = () => useContext(LangContext);
 const translations: Record<string, Record<Lang, string>> = {
   ...industryTranslations,
   ...homeTranslations,
+  ...aiTeamTranslations,
   ...heroTranslations,
   ...freeConceptTranslations,
   ...brandingTranslations,

@@ -15,14 +15,14 @@ export const seoRoutes: RouteMeta[] = [
   {
     path: "/",
     priority: 1.0,
-    updated: "2026-11-21",
+    updated: "2026-11-29",
     en: {
-      title: "Vancouver Website Design for Clinics, Realtors & Pre-sale | Bluluma",
-      description: "Custom websites for dental clinics, Realtors and pre-sale developers in Vancouver. 20+ years, 500+ websites, bilingual EN/中文. Clinic plans from $1,688.",
+      title: "AI Team for One-Person Companies — Automate Your Business | Bluluma",
+      description: "Run a one-person company like you have a full team. Bluluma sets up AI employees that answer calls, follow up leads, post your marketing and keep your books. Free consultation.",
     },
     zh: {
-      title: "溫哥華醫療診所、房仲與預售建案網站設計｜中英雙語｜Bluluma",
-      description: "Bluluma 為溫哥華牙醫診所、房仲與預售建案打造客製中英雙語網站。20 年以上經驗、500+ 個網站，價格清楚公開。",
+      title: "一人公司的 AI 團隊・幫你的公司自動化｜Bluluma",
+      description: "一個人開公司，也像有一整個團隊。Bluluma 幫你建立 AI 員工：接電話、跟進客人、發行銷貼文、整理帳目。免費諮詢。",
     },
   },
   {
@@ -262,6 +262,19 @@ export const seoRoutes: RouteMeta[] = [
     zh: {
       title: "文章｜Bluluma",
       description: "給服務型企業的網站、品牌與數位策略實用觀點。",
+    },
+  },
+  {
+    path: "/consultation",
+    priority: 0.8,
+    updated: "2026-11-29",
+    en: {
+      title: "Free AI Automation Consultation | Bluluma",
+      description: "Tell us your team size and biggest headache. We reply within 1 business day with which tasks AI can take over and how we would set it up.",
+    },
+    zh: {
+      title: "免費 AI 自動化諮詢｜Bluluma",
+      description: "告訴我們員工人數和你最煩惱的事，1 個工作天內回覆哪些工作可以交給 AI，以及要怎麼建立。",
     },
   },
   {
