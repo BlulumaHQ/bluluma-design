@@ -25,7 +25,7 @@ function TeamDashboard() {
       <ul className="ait-dash-rows">
         {TEAM.map((m, i) => (
           <li key={i} className={`ait-tone-${m.tone}`} style={{ animationDelay: `${0.15 + i * 0.12}s` }}>
-            <span className="ait-dash-avatar"><m.icon size={18} /></span>
+            <span className="ait-dash-avatar"><m.icon size={26} /></span>
             <span className="ait-dash-text"><strong>{t(`ait.dash.r${i + 1}.role`)}</strong><small>{t(`ait.dash.r${i + 1}.stat`)}</small></span>
             <Check size={16} className="ait-dash-check" />
           </li>
@@ -67,12 +67,12 @@ export default function Home() {
 
     <section className="home-section home-soft" id="ai-team"><div className="site-container">
       <Reveal><h2 className="home-h2">{t('ait.team.title')}</h2><p className="home-section-description">{t('ait.team.body')}</p></Reveal>
-      <div className="ait-team-grid">{TEAM.map((m, i) => <Reveal key={i} delay={i * 60}><article className={`home-card ait-team-card ait-tone-${m.tone}`}><span className="ait-big-icon"><m.icon size={36} /></span><h3>{t(`ait.team.${i + 1}.title`)}</h3><p>{t(`ait.team.${i + 1}.body`)}</p></article></Reveal>)}</div>
+      <div className="ait-team-grid">{TEAM.map((m, i) => <Reveal key={i} delay={i * 60}><article className={`home-card ait-team-card ait-tone-${m.tone}`}><span className="ait-big-icon"><m.icon size={42} /></span><h3>{t(`ait.team.${i + 1}.title`)}</h3><p>{t(`ait.team.${i + 1}.body`)}</p></article></Reveal>)}</div>
     </div></section>
 
     <section className="home-section"><div className="site-container">
       <Reveal><h2 className="home-h2 ait-lines">{t('journey.title')}</h2><p className="home-section-description">{t('journey.body')}</p></Reveal>
-      <ol className="journey">{JOURNEY.map((Icon, i) => <Reveal key={i} delay={i * 80}><li className="journey-step"><span className="journey-num">{i + 1}</span><Icon size={34} className="journey-icon" /><h3>{t(`journey.${i + 1}.title`)}</h3><p>{t(`journey.${i + 1}.body`)}</p><ul>{t(`journey.${i + 1}.items`).split('|').map(x => <li key={x}>{x}</li>)}</ul></li></Reveal>)}</ol>
+      <ol className="journey">{JOURNEY.map((Icon, i) => <Reveal key={i} delay={i * 80}><li className="journey-step"><span className="journey-num">{i + 1}</span><Icon size={40} className="journey-icon" /><h3>{t(`journey.${i + 1}.title`)}</h3><p>{t(`journey.${i + 1}.body`)}</p><ul>{t(`journey.${i + 1}.items`).split('|').map(x => <li key={x}>{x}</li>)}</ul></li></Reveal>)}</ol>
       <Reveal><Button asChild variant="link" className="home-text-link journey-link"><Link to="/services">{t('journey.link')}</Link></Button></Reveal>
     </div></section>
 

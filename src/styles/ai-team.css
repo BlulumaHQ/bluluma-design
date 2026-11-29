@@ -217,3 +217,10 @@ html[lang^="zh"] .ait-hero h1 span { white-space: nowrap; }
 .journey-icon { color: hsl(var(--foreground)); }
 .ait-dash-avatar svg { color: hsl(var(--foreground)); }
 .sv-core-team .sv-inc-icon { background: hsl(var(--secondary)); color: hsl(var(--foreground)); }
+
+/* Icon refinements: lighter mint plate, neutral icon tiles (no per-role colours) */
+:root { --icon-accent: #b8eedd; }
+.ait-dash-avatar, .sv-core-team .sv-inc-icon { width: 46px; height: 46px; border-radius: 12px; background: hsl(var(--secondary)); color: hsl(var(--foreground)); }
+.ait-dash-avatar svg { color: hsl(var(--foreground)); }
+.ait-team-card .ait-dash-avatar { background: none; width: auto; height: auto; }
+.journey-num { top: 30px; }
