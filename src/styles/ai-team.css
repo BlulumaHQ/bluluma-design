@@ -98,3 +98,8 @@
 .consult-chip input:focus-visible + span { outline: 2px solid hsl(var(--ring)); outline-offset: 2px; }
 
 .ait-lines { white-space: pre-line; }
+/* Chinese hero: keep each title line whole on phones (no single character left on its own line). */
+@media (max-width: 640px) {
+  html[lang^="zh"] .ait-hero h1 { font-size: 34px; line-height: 1.25; }
+  html[lang^="zh"] .ait-hero h1 span { white-space: nowrap; }
+}
