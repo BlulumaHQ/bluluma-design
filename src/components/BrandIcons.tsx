@@ -1,15 +1,16 @@
 import type { SVGProps } from 'react';
 
 /**
- * Bluluma's own flat line icon set (24px grid, 1.6 stroke, round joins).
- * Each icon has one softly filled accent shape so the set reads as designed, not stock.
+ * Bluluma's own flat line icon set (24px grid, round joins), "offset duotone" style:
+ * a navy line drawing plus one solid mint shape shifted down-right, like two print plates slightly out of register.
+ * Accent colour can be overridden with the CSS variable --icon-accent.
  */
 type P = SVGProps<SVGSVGElement> & { size?: number };
 
 const Base = ({ size = 24, children, ...rest }: P & { children: React.ReactNode }) => (
-  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...rest}>{children}</svg>
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...rest}>{children}</svg>
 );
-const accent = { fill: 'currentColor', fillOpacity: 0.16, stroke: 'none' } as const;
+const accent = { fill: 'var(--icon-accent, #4fd1b0)', stroke: 'none', transform: 'translate(1.6 1.6)' } as const;
 
 /** Receptionist: headset with mic */
 export const IconReceptionist = (p: P) => <Base {...p}>
@@ -43,7 +44,7 @@ export const IconMarketing = (p: P) => <Base {...p}>
 
 /** Assistant: invoice with a check */
 export const IconAssistant = (p: P) => <Base {...p}>
-  <path d="M14 3v3.6c0 .5.4.9.9.9h3.6" {...accent} />
+  <path d="M6.6 3H14l4.5 4.5v11.9c0 .9-.7 1.6-1.6 1.6H6.6c-.9 0-1.6-.7-1.6-1.6V4.6C5 3.7 5.7 3 6.6 3Z" {...accent} />
   <path d="M6.6 3H14l4.5 4.5v11.9c0 .9-.7 1.6-1.6 1.6H6.6c-.9 0-1.6-.7-1.6-1.6V4.6C5 3.7 5.7 3 6.6 3Z" />
   <path d="M14 3v3.6c0 .5.4.9.9.9h3.6" />
   <path d="M8.3 10.5h6.4M8.3 13.4h4" />
@@ -86,7 +87,7 @@ export const IconServe = (p: P) => <Base {...p}>
 
 /** Back office: bars with a coin */
 export const IconOffice = (p: P) => <Base {...p}>
-  <circle cx="18" cy="7" r="2.7" {...accent} />
+  <path d="M4.5 20.5v-5h3v5ZM9 20.5V10h3v10.5ZM13.5 20.5v-4h3v4Z" {...accent} />
   <path d="M3 20.5h18" />
   <path d="M6 20.5v-6M10.5 20.5V10M15 20.5v-4" />
   <circle cx="18" cy="7" r="2.7" />
@@ -95,3 +96,90 @@ export const IconOffice = (p: P) => <Base {...p}>
 
 export const IconCheck = (p: P) => <Base {...p}><path d="m5 12.6 4.2 4L19 7.2" /></Base>;
 export const IconArrow = (p: P) => <Base {...p}><path d="M4.5 12h15M13.5 6l6 6-6 6" /></Base>;
+
+/** Location pin (local SEO) */
+export const IconPin = (p: P) => <Base {...p}>
+  <path d="M12 21s-6.5-5.8-6.5-11a6.5 6.5 0 0 1 13 0c0 5.2-6.5 11-6.5 11Z" {...accent} />
+  <path d="M12 21s-6.5-5.8-6.5-11a6.5 6.5 0 0 1 13 0c0 5.2-6.5 11-6.5 11Z" />
+  <circle cx="12" cy="10" r="2.4" />
+</Base>;
+
+/** AI answers: sparkles */
+export const IconSpark = (p: P) => <Base {...p}>
+  <path d="M10.5 3.5c.6 3.8 2.7 5.9 6.5 6.5-3.8.6-5.9 2.7-6.5 6.5-.6-3.8-2.7-5.9-6.5-6.5 3.8-.6 5.9-2.7 6.5-6.5Z" {...accent} />
+  <path d="M10.5 3.5c.6 3.8 2.7 5.9 6.5 6.5-3.8.6-5.9 2.7-6.5 6.5-.6-3.8-2.7-5.9-6.5-6.5 3.8-.6 5.9-2.7 6.5-6.5Z" />
+  <path d="M18.5 15c.2 1.2.9 1.9 2.1 2.1-1.2.2-1.9.9-2.1 2.1-.2-1.2-.9-1.9-2.1-2.1 1.2-.2 1.9-.9 2.1-2.1Z" />
+</Base>;
+
+/** Monthly report */
+export const IconReport = (p: P) => <Base {...p}>
+  <rect x="4.5" y="3" width="15" height="18" rx="2.4" {...accent} />
+  <rect x="4.5" y="3" width="15" height="18" rx="2.4" />
+  <path d="M8 7.5h5" />
+  <path d="m8 16 2.8-3.2 2.4 1.8 2.8-3.6" />
+</Base>;
+
+/** Ads: cursor click */
+export const IconClick = (p: P) => <Base {...p}>
+  <path d="m8 7 11 4.6-5 1.6-1.6 5Z" {...accent} />
+  <path d="m8 7 11 4.6-5 1.6-1.6 5Z" />
+  <path d="m14.2 13.4 4.6 4.6" />
+  <path d="M8 2.5v1.8M2.5 8h1.8M4.1 4.1l1.3 1.3" />
+</Base>;
+
+/** Lead funnel */
+export const IconFunnel = (p: P) => <Base {...p}>
+  <path d="M4 5h16l-6 7.5V19l-4 1.5v-8Z" {...accent} />
+  <path d="M4 5h16l-6 7.5V19l-4 1.5v-8Z" />
+</Base>;
+
+/** Content and design: palette */
+export const IconPalette = (p: P) => <Base {...p}>
+  <circle cx="15" cy="8" r="2.3" {...accent} />
+  <path d="M12 3a9 9 0 1 0 0 18c1.2 0 1.8-.8 1.8-1.7 0-1-.8-1.4-.8-2.3 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3Z" />
+  <circle cx="7.6" cy="11.5" r="1" fill="currentColor" stroke="none" />
+  <circle cx="10.2" cy="7.4" r="1" fill="currentColor" stroke="none" />
+  <circle cx="15" cy="8" r="1" fill="currentColor" stroke="none" />
+</Base>;
+
+/** Video production: clapperboard */
+export const IconVideo = (p: P) => <Base {...p}>
+  <rect x="3" y="9" width="18" height="11.5" rx="2.2" {...accent} />
+  <rect x="3" y="9" width="18" height="11.5" rx="2.2" />
+  <path d="m3.4 8.6-.6-2.3a1 1 0 0 1 .7-1.2l14.6-3.9a1 1 0 0 1 1.2.7l.6 2.3Z" />
+  <path d="m7.6 4.2 2.3 3.1M12.5 2.9l2.3 3.1" />
+  <path d="M10.6 12.6v4.8l4-2.4Z" />
+</Base>;
+
+/** Comments and messages */
+export const IconMessage = (p: P) => <Base {...p}>
+  <path d="M5 4.5h14a2 2 0 0 1 2 2V15a2 2 0 0 1-2 2h-7l-4.5 3.5V17H5a2 2 0 0 1-2-2V6.5a2 2 0 0 1 2-2Z" {...accent} />
+  <path d="M5 4.5h14a2 2 0 0 1 2 2V15a2 2 0 0 1-2 2h-7l-4.5 3.5V17H5a2 2 0 0 1-2-2V6.5a2 2 0 0 1 2-2Z" />
+  <circle cx="8.5" cy="10.8" r="1" fill="currentColor" stroke="none" />
+  <circle cx="12" cy="10.8" r="1" fill="currentColor" stroke="none" />
+  <circle cx="15.5" cy="10.8" r="1" fill="currentColor" stroke="none" />
+</Base>;
+
+/** Website: globe */
+export const IconGlobe = (p: P) => <Base {...p}>
+  <path d="M12 3.5c2.4 2.4 3.6 5.2 3.6 8.5s-1.2 6.1-3.6 8.5c-2.4-2.4-3.6-5.2-3.6-8.5S9.6 5.9 12 3.5Z" {...accent} />
+  <circle cx="12" cy="12" r="8.5" />
+  <path d="M12 3.5c2.4 2.4 3.6 5.2 3.6 8.5s-1.2 6.1-3.6 8.5c-2.4-2.4-3.6-5.2-3.6-8.5S9.6 5.9 12 3.5Z" />
+  <path d="M3.5 12h17" />
+</Base>;
+
+/** Branding: pen nib */
+export const IconBrand = (p: P) => <Base {...p}>
+  <path d="m12 3 6 6-2 8H8L6 9Z" {...accent} />
+  <path d="m12 3 6 6-2 8H8L6 9Z" />
+  <path d="M12 3v7.8" />
+  <circle cx="12" cy="12.4" r="1.6" />
+  <path d="M8 20.5h8" />
+</Base>;
+
+/** E-commerce: bag */
+export const IconBag = (p: P) => <Base {...p}>
+  <path d="M5 8h14l-1 12.5H6Z" {...accent} />
+  <path d="M5 8h14l-1 12.5H6Z" />
+  <path d="M9 10.5V7a3 3 0 0 1 6 0v3.5" />
+</Base>;

@@ -1,6 +1,5 @@
 import { Link } from "react-router-dom";
-import { Globe, Fingerprint, ShoppingBag, Search, MousePointerClick, Clapperboard } from "lucide-react";
-import { IconReceptionist as PhoneCall, IconSales as Users, IconMarketing as Megaphone, IconAssistant as FileText, IconManager as LayoutDashboard, IconArrow as ArrowRight, IconCheck as Check } from "@/components/BrandIcons";
+import { IconReceptionist as PhoneCall, IconSales as Users, IconMarketing as Megaphone, IconAssistant as FileText, IconManager as LayoutDashboard, IconArrow as ArrowRight, IconCheck as Check, IconGlobe as Globe, IconBrand as Fingerprint, IconBag as ShoppingBag, IconFound as Search, IconClick as MousePointerClick, IconVideo as Clapperboard } from "@/components/BrandIcons";
 import { useLang } from "@/lib/i18n";
 import { Button } from "@/components/ui/button";
 import { IndustryReveal as Reveal } from "@/components/IndustryReveal";

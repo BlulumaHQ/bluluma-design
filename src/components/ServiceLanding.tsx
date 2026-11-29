@@ -1,7 +1,6 @@
 import { Link } from 'react-router-dom';
-import { IconReceptionist as PhoneCall, IconSales as Users, IconMarketing as Megaphone, IconAssistant as FileText, IconManager as LayoutDashboard, IconArrow as ArrowRight, IconCheck as Check } from '@/components/BrandIcons';
+import { IconReceptionist as PhoneCall, IconSales as Users, IconMarketing as Megaphone, IconAssistant as FileText, IconManager as LayoutDashboard, IconArrow as ArrowRight, IconCheck as Check, IconFound as Search, IconPin as MapPin, IconSpark as Sparkles, IconReport as LineChart, IconClick as MousePointerClick, IconWin as Target, IconFunnel as Filter, IconOffice as BarChart3, IconServe as CalendarDays, IconPalette as Palette, IconVideo as Clapperboard, IconMessage as MessageCircle } from '@/components/BrandIcons';
 import type { ElementType } from 'react';
-import { Search, MapPin, Sparkles, LineChart, MousePointerClick, Target, Filter, BarChart3, CalendarDays, Palette, Clapperboard, MessageCircle } from 'lucide-react';
 import { useLang } from '@/lib/i18n';
 import { Button } from '@/components/ui/button';
 import { IndustryReveal as Reveal } from '@/components/IndustryReveal';
