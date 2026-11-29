@@ -170,6 +170,22 @@ export const aiTeamTranslations: Record<string, Record<Lang, string>> = {
   'calc.cta': { en: 'Get this back — free consultation', zh: '把這些拿回來：預約免費諮詢' },
   'calc.disclaimer': { en: 'An estimate based on the numbers you entered.', zh: '依照你輸入的數字估算。' },
 
+  // Time back (photos)
+  'tb.title': { en: 'What you do with the time back', zh: '省下來的時間，\n拿去過生活' },
+  'tb.body': { en: 'The AI team handles the busywork. You get your hours back.', zh: '瑣事交給 AI 團隊，時間還給你。' },
+  'tb.1.title': { en: 'Your evenings are yours again', zh: '晚上終於是自己的' },
+  'tb.1.body': { en: 'Bookings, reminders and follow-ups keep running after you leave.', zh: '預約、提醒、追蹤，你下班後照樣在跑。' },
+  'tb.1.chip': { en: '3 new bookings confirmed', zh: '3 個新預約已自動確認' },
+  'tb.1.alt': { en: 'One-person business owner leaving her studio early in the evening', zh: '一人公司老闆傍晚準時離開工作室' },
+  'tb.2.title': { en: 'Focus on the work that pays', zh: '專心做賺錢的事' },
+  'tb.2.body': { en: 'Messages get answered while you sit with a client.', zh: '你在見客人的時候，訊息已經有人回。' },
+  'tb.2.chip': { en: '12 messages answered', zh: '已自動回覆 12 則訊息' },
+  'tb.2.alt': { en: 'Small business owner in a client meeting at a cafe', zh: '小老闆在咖啡店專心跟客人面談' },
+  'tb.3.title': { en: 'Weekends are weekends', zh: '週末真的是週末' },
+  'tb.3.body': { en: 'Reports and admin are done before Monday.', zh: '報表和行政，星期一打開就已經做好了。' },
+  'tb.3.chip': { en: 'Weekly report ready', zh: '本週報表已整理好' },
+  'tb.3.alt': { en: 'Business owner walking the Vancouver seawall with his two kids on the weekend', zh: '老闆週末帶兩個小孩走溫哥華海堤' },
+
   // One-stop journey
   'journey.title': { en: 'From finding customers to doing the books — one team runs it all.', zh: '從找客人到記帳，\n一個團隊全包。' },
   'journey.body': { en: 'AI runs through every step. You just approve.', zh: 'AI 貫穿每一個步驟，你只要按批准。' },

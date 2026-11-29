@@ -271,3 +271,15 @@ html[lang^="zh"] .ait-hero h1 span { white-space: nowrap; }
   .brand-gallery img:first-child { grid-column: auto; }
   .work-tabs { margin-top: 22px; }
 }
+
+/* Time back photos */
+.tb-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; margin-top: 44px; }
+.tb-card { margin: 0; }
+.tb-photo { position: relative; border-radius: 14px; overflow: hidden; aspect-ratio: 3 / 2; background: #e8edf2; }
+.tb-photo img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s ease; }
+.tb-card:hover .tb-photo img { transform: scale(1.03); }
+.tb-chip { position: absolute; left: 14px; bottom: 14px; display: inline-flex; align-items: center; gap: 7px; padding: 8px 12px 8px 10px; border-radius: 999px; background: rgba(255,255,255,.94); color: #10233a; font-size: 13px; font-weight: 600; box-shadow: 0 6px 20px rgba(10,25,45,.18); backdrop-filter: blur(6px); }
+.tb-chip svg { color: #2f8f6f; flex: none; }
+.tb-card figcaption h3 { margin: 18px 0 6px; font-size: 20px; font-weight: 700; letter-spacing: -.01em; }
+.tb-card figcaption p { margin: 0; color: #5b6573; font-size: 15px; line-height: 1.55; }
+@media (max-width: 900px) { .tb-grid { grid-template-columns: minmax(0, 1fr); gap: 32px; } }
