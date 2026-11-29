@@ -180,18 +180,6 @@ export const seoRoutes: RouteMeta[] = [
     },
   },
   {
-    path: "/services/digital-marketing",
-    priority: 0.7,
-    en: {
-      title: "Digital Marketing | Bluluma",
-      description: "SEO, social media strategy, and paid advertising campaigns that drive traffic and generate leads.",
-    },
-    zh: {
-      title: "數位行銷｜Bluluma",
-      description: "SEO、社群策略與付費廣告活動，帶動流量並產生潛在客戶。",
-    },
-  },
-  {
     path: "/solutions",
     priority: 0.6,
     en: {

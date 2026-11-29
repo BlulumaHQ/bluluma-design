@@ -35,7 +35,7 @@ const serviceData: Record<string, ServiceData> = {
     relatedInsights: ["how-ai-is-changing-website-design", "how-to-build-a-website-that-converts", "best-website-design-for-small-businesses"],
     relatedServices: [
       { titleKey: "svc.ecom.title", to: "/services/ecommerce-websites" },
-      { titleKey: "svc.mkt.title", to: "/services/digital-marketing" },
+      { titleKey: "sv.card.ads.title", to: "/services/ads-lead-funnels" },
     ],
   },
   "ecommerce-websites": {
@@ -67,7 +67,7 @@ const serviceData: Record<string, ServiceData> = {
     relatedInsights: ["branding-mistakes-startups-make", "best-website-design-for-small-businesses"],
     relatedServices: [
       { titleKey: "svc.web-design.title", to: "/services/web-design" },
-      { titleKey: "svc.mkt.title", to: "/services/digital-marketing" },
+      { titleKey: "sv.card.ads.title", to: "/services/ads-lead-funnels" },
     ],
   },
   "ai-automation": {
@@ -83,7 +83,7 @@ const serviceData: Record<string, ServiceData> = {
     relatedInsights: ["how-ai-is-changing-website-design"],
     relatedServices: [
       { titleKey: "svc.web-design.title", to: "/services/web-design" },
-      { titleKey: "svc.mkt.title", to: "/services/digital-marketing" },
+      { titleKey: "sv.card.ads.title", to: "/services/ads-lead-funnels" },
     ],
   },
   "digital-marketing": {

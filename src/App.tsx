@@ -66,6 +66,7 @@ export const AppContent = () => (
         <Route path="/process" element={<Process />} />
         <Route path="/pricing" element={<Pricing />} />
         <Route path="/services" element={<Services />} />
+        <Route path="/services/digital-marketing" element={<Navigate to="/services/ads-lead-funnels" replace />} />
         <Route path="/services/:slug" element={<ServiceDetail />} />
         <Route path="/agency" element={<Agency />} />
         <Route path="/insights" element={<Insights />} />
