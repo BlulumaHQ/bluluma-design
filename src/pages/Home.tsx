@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { IconReceptionist as PhoneCall, IconSales as Users, IconMarketing as Megaphone, IconAssistant as FileText, IconManager as LayoutDashboard, IconArrow as ArrowRight, IconCheck as Check, IconFound as Search, IconWin as UserCheck, IconServe as HeartHandshake, IconOffice as BarChart3 } from '@/components/BrandIcons';
+import { IconReceptionist as PhoneCall, IconSales as Users, IconMarketing as Megaphone, IconAssistant as FileText, IconManager as LayoutDashboard, IconArrow as ArrowRight, IconCheck as Check, IconFound as Search, IconWin as UserCheck, IconServe as HeartHandshake, IconOffice as BarChart3, IconCheck as CheckIcon } from '@/components/BrandIcons';
 import { useLang } from '@/lib/i18n';
 import HomeTestimonials from '@/components/HomeTestimonials';
 import { useMemo } from 'react';
@@ -11,6 +11,8 @@ import CostCalculator from '@/components/CostCalculator';
 import { SONY_PHOTO } from '@/components/MeetSony';
 import { IndustryReveal as Reveal } from '@/components/IndustryReveal';
 import { Button } from '@/components/ui/button';
+
+const TIMEBACK = ['one-person-business-owner-leaving-studio-early', 'small-business-owner-client-meeting-cafe', 'business-owner-weekend-with-kids-seawall'];
 
 const TEAM = [
   { icon: PhoneCall, tone: 'blue' },
@@ -75,6 +77,21 @@ export default function Home() {
     <section className="home-section home-soft" id="ai-team"><div className="site-container">
       <Reveal><h2 className="home-h2">{t('ait.team.title')}</h2><p className="home-section-description">{t('ait.team.body')}</p></Reveal>
       <div className="ait-team-grid">{TEAM.map((m, i) => <Reveal key={i} delay={i * 60}><article className={`home-card ait-team-card ait-tone-${m.tone}`}><span className="ait-big-icon"><m.icon size={42} /></span><h3>{t(`ait.team.${i + 1}.title`)}</h3><p>{t(`ait.team.${i + 1}.body`)}</p></article></Reveal>)}</div>
+    </div></section>
+
+    <section className="home-section" id="time-back"><div className="site-container">
+      <Reveal><h2 className="home-h2 ait-lines">{t('tb.title')}</h2><p className="home-section-description">{t('tb.body')}</p></Reveal>
+      <div className="tb-grid">
+        {TIMEBACK.map((slug, i) => (
+          <Reveal key={slug}><figure className="tb-card">
+            <div className="tb-photo">
+              <img src={`/images/home/${slug}-sm.webp`} srcSet={`/images/home/${slug}-sm.webp 900w, /images/home/${slug}.webp 1536w`} sizes="(max-width: 760px) 100vw, 33vw" width={900} height={600} loading="lazy" decoding="async" alt={t(`tb.${i + 1}.alt`)} />
+              <span className="tb-chip"><CheckIcon size={14} />{t(`tb.${i + 1}.chip`)}</span>
+            </div>
+            <figcaption><h3>{t(`tb.${i + 1}.title`)}</h3><p>{t(`tb.${i + 1}.body`)}</p></figcaption>
+          </figure></Reveal>
+        ))}
+      </div>
     </div></section>
 
     <section className="home-section"><div className="site-container">
