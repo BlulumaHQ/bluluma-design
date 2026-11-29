@@ -2,6 +2,11 @@ import { Link } from 'react-router-dom';
 import { IconReceptionist as PhoneCall, IconSales as Users, IconMarketing as Megaphone, IconAssistant as FileText, IconManager as LayoutDashboard, IconArrow as ArrowRight, IconCheck as Check, IconFound as Search, IconWin as UserCheck, IconServe as HeartHandshake, IconOffice as BarChart3 } from '@/components/BrandIcons';
 import { useLang } from '@/lib/i18n';
 import HomeTestimonials from '@/components/HomeTestimonials';
+import { useMemo } from 'react';
+import FeedPortfolioCard from '@/components/FeedPortfolioCard';
+import { usePortfolioFeed } from '@/lib/portfolioFeed';
+import { selectHomepageProjects } from '@/lib/homepagePortfolio';
+import { BrandCard } from '@/pages/Branding';
 import CostCalculator from '@/components/CostCalculator';
 import { SONY_PHOTO } from '@/components/MeetSony';
 import { IndustryReveal as Reveal } from '@/components/IndustryReveal';
@@ -41,6 +46,8 @@ function TeamDashboard() {
 
 export default function Home() {
   const { t } = useLang();
+  const { items } = usePortfolioFeed();
+  const sites = useMemo(() => selectHomepageProjects(items).slice(0, 3), [items]);
   return <div className="home-page industry-theme ait-page">
     <section className="ait-hero site-dark">
       <div className="site-container ait-hero-grid">
@@ -76,7 +83,16 @@ export default function Home() {
       <Reveal><Button asChild variant="link" className="home-text-link journey-link"><Link to="/services">{t('journey.link')}</Link></Button></Reveal>
     </div></section>
 
-    <section className="home-section home-soft"><div className="site-container ait-proof">
+    <section className="home-section home-soft" id="work"><div className="site-container">
+      <Reveal><h2 className="home-h2">{t('work.home.title')}</h2><p className="home-section-description">{t('work.home.body')}</p></Reveal>
+      <div className="home-work-grid">
+        {sites.map((item, i) => <Reveal key={item.id} delay={i * 50}><FeedPortfolioCard item={item} autoScrollOnHover /></Reveal>)}
+        {['friendly-dental', 'kchen-construction', 'secret-builders-society'].map((slug, i) => <Reveal key={slug} delay={(i + 3) * 50}><BrandCard slug={slug} /></Reveal>)}
+      </div>
+      <div className="ait-addon-links"><Button asChild variant="link" className="home-text-link"><Link to="/portfolio">{t('work.home.allSites')}</Link></Button><Button asChild variant="link" className="home-text-link"><Link to="/branding">{t('work.home.allBrands')}</Link></Button></div>
+    </div></section>
+
+    <section className="home-section"><div className="site-container ait-proof">
       <Reveal className="ait-proof-photo"><img src={SONY_PHOTO} alt={t('sony.alt')} width={800} height={800} loading="lazy" decoding="async" /></Reveal>
       <Reveal delay={100}>
         <h2 className="home-h2">{t('ait.proof.title')}</h2>
@@ -91,7 +107,7 @@ export default function Home() {
       </Reveal>
     </div></section>
 
-    <section className="home-section"><div className="site-container">
+    <section className="home-section home-soft"><div className="site-container">
       <Reveal><h2 className="home-h2">{t('ait.process.title')}</h2></Reveal>
       <div className="home-grid-four">{[1, 2, 3, 4].map(i => <Reveal key={i} delay={i * 80}><article className="home-card"><span className="home-step-number">{i}</span><h3>{t(`ait.process.${i}.title`)}</h3><p>{t(`ait.process.${i}.body`)}</p></article></Reveal>)}</div>
     </div></section>
