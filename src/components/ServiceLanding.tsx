@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
-import { Check, ArrowRight, type LucideIcon, PhoneCall, Users, Megaphone, FileText, LayoutDashboard, Search, MapPin, Sparkles, LineChart, MousePointerClick, Target, Filter, BarChart3, CalendarDays, Palette, Clapperboard, MessageCircle } from 'lucide-react';
+import { IconReceptionist as PhoneCall, IconSales as Users, IconMarketing as Megaphone, IconAssistant as FileText, IconManager as LayoutDashboard, IconArrow as ArrowRight, IconCheck as Check, IconFound as Search, IconPin as MapPin, IconSpark as Sparkles, IconReport as LineChart, IconClick as MousePointerClick, IconWin as Target, IconFunnel as Filter, IconOffice as BarChart3, IconServe as CalendarDays, IconPalette as Palette, IconVideo as Clapperboard, IconMessage as MessageCircle } from '@/components/BrandIcons';
+import type { ElementType } from 'react';
 import { useLang } from '@/lib/i18n';
 import { Button } from '@/components/ui/button';
 import { IndustryReveal as Reveal } from '@/components/IndustryReveal';
@@ -10,7 +11,7 @@ export type LandingSlug = 'ai' | 'seo' | 'ads' | 'social';
 
 interface LandingConfig {
   path: string;
-  icons: LucideIcon[];
+  icons: ElementType[];
   faq: number;
   tools?: boolean;
   calculator?: boolean;
@@ -59,7 +60,7 @@ export default function ServiceLanding({ slug }: { slug: LandingSlug }) {
 
       <section className="home-section home-soft" id="included"><div className="site-container">
         <Reveal><h2 className="home-h2">{t('sv.included')}</h2></Reveal>
-        <div className={`sv-inc sv-inc-${c.icons.length}`}>{c.icons.map((Icon, i) => <Reveal key={i} delay={i * 60}><article className="home-card sv-inc-card"><span className="sv-inc-icon"><Icon size={20} /></span><h3>{t(k(`inc.${i + 1}.title`))}</h3><p>{t(k(`inc.${i + 1}.body`))}</p><ul>{t(k(`inc.${i + 1}.items`)).split('|').map(x => <li key={x}><Check size={14} />{x}</li>)}</ul></article></Reveal>)}</div>
+        <div className={`sv-inc sv-inc-${c.icons.length}`}>{c.icons.map((Icon, i) => <Reveal key={i} delay={i * 60}><article className="home-card sv-inc-card"><span className="ait-big-icon"><Icon size={42} /></span><h3>{t(k(`inc.${i + 1}.title`))}</h3><p>{t(k(`inc.${i + 1}.body`))}</p><ul>{t(k(`inc.${i + 1}.items`)).split('|').map(x => <li key={x}><Check size={14} />{x}</li>)}</ul></article></Reveal>)}</div>
         {c.tools && <Reveal><div className="sv-tools"><h3>{t('sv.tools')}</h3><ul>{t(k('tools')).split('|').map(x => <li key={x}>{x}</li>)}</ul></div></Reveal>}
       </div></section>
 
