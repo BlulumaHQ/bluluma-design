@@ -210,3 +210,4 @@
 }
 
 html[lang^="zh"] .ait-hero h1 span { white-space: nowrap; }
+.home-final h2 { white-space: pre-line; }

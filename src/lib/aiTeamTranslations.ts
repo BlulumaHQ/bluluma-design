@@ -186,4 +186,8 @@ export const aiTeamTranslations: Record<string, Record<Lang, string>> = {
   'journey.4.body': { en: 'Invoices, bookkeeping and reports handled, with one dashboard for you.', zh: '發票、記帳和報表自動處理，你看一個儀表板就好。' },
   'journey.4.items': { en: 'Invoices & payments|Bookkeeping|Morning report|Business dashboard', zh: '發票與收款|記帳|每日晨報|老闆儀表板' },
   'journey.link': { en: 'See all services →', zh: '查看所有服務 →' },
+  // Thank-you page band
+  'cta.thanks.title': { en: 'While you wait, meet your AI team.', zh: '等待回覆的同時，\n先認識你的 AI 團隊。' },
+  'cta.thanks.body': { en: 'See the five AI employees that take over calls, follow-ups, marketing and admin.', zh: '看看接手接電話、跟進、行銷和行政的五位 AI 員工。' },
+  'cta.thanks.btn': { en: 'See how the AI team works', zh: '看 AI 團隊怎麼運作' },
 };

@@ -58,7 +58,7 @@ const ThankYou = () => {
           </div>
         </div>
       </section>
-      <SiteFinalCTA />
+      <SiteFinalCTA afterSubmit />
     </div>
   );
 };
