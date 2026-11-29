@@ -58,7 +58,7 @@ export default function Home() {
     <section className="home-trust"><div className="site-container"><span>{t('home.trust')}</span><p>Tsai Orthodontics <i>·</i> Eric Kim Realty <i>·</i> TTOP Chicken <i>·</i> K. Chen Construction <i>·</i> Bisou Hair Salon</p></div></section>
 
     <section className="home-section"><div className="site-container ait-pain">
-      <Reveal><h2 className="home-h2">{t('ait.pain.title')}</h2><p className="home-section-description">{t('ait.pain.body')}</p></Reveal>
+      <Reveal><h2 className="home-h2 ait-lines">{t('ait.pain.title')}</h2><p className="home-section-description">{t('ait.pain.body')}</p></Reveal>
       <Reveal delay={100}><ul className="ait-jobs">{[1, 2, 3, 4, 5, 6].map(i => <li key={i}>{t(`ait.pain.j${i}`)}</li>)}</ul><p className="ait-pain-closing">{t('ait.pain.closing')}</p></Reveal>
     </div></section>
 

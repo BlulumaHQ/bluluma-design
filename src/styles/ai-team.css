@@ -96,3 +96,5 @@
 .consult-chip span { display: inline-block; padding: 10px 16px; border-radius: 999px; border: 1px solid hsl(var(--border)); font-size: 14px; font-weight: 600; cursor: pointer; transition: background .15s, border-color .15s, color .15s; }
 .consult-chip input:checked + span { background: hsl(var(--primary)); border-color: hsl(var(--primary)); color: hsl(var(--primary-foreground)); }
 .consult-chip input:focus-visible + span { outline: 2px solid hsl(var(--ring)); outline-offset: 2px; }
+
+.ait-lines { white-space: pre-line; }

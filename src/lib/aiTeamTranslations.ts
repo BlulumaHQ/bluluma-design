@@ -10,7 +10,7 @@ export const aiTeamTranslations: Record<string, Record<Lang, string>> = {
 
   // Hero
   'ait.hero.eyebrow': { en: 'AI TEAM FOR ONE-PERSON COMPANIES', zh: '一人公司的 AI 團隊' },
-  'ait.hero.title1': { en: 'Run a one-person company', zh: '一個人開公司，' },
+  'ait.hero.title1': { en: 'Run a one\u2011person company', zh: '一個人開公司，' },
   'ait.hero.title2': { en: 'like you have a full team.', zh: '也像有一整個團隊。' },
   'ait.hero.body': {
     en: 'We set up AI employees that answer your calls, follow up with leads, post your marketing and keep your books — so you only make the decisions.',
@@ -39,7 +39,7 @@ export const aiTeamTranslations: Record<string, Record<Lang, string>> = {
   'ait.dash.aria': { en: 'Example dashboard of an AI team at work', zh: 'AI 團隊工作中的儀表板範例' },
 
   // Pain
-  'ait.pain.title': { en: 'How many jobs are you doing right now?', zh: '你現在一個人在做幾份工作？' },
+  'ait.pain.title': { en: 'How many jobs are you doing right now?', zh: '你現在一個人\n在做幾份工作？' },
   'ait.pain.body': {
     en: 'You started a business to do the work you are good at. Instead, most of your day goes to everything around it.',
     zh: '你開公司，是想做自己擅長的事。結果每天大部分時間，都花在其他雜事上。',
