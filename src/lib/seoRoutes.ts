@@ -18,11 +18,11 @@ export const seoRoutes: RouteMeta[] = [
     updated: "2026-11-29",
     en: {
       title: "AI Team for One-Person Companies — Automate Your Business | Bluluma",
-      description: "Run a one-person company like you have a full team. Bluluma sets up AI employees that answer calls, follow up leads, post your marketing and keep your books. Free consultation.",
+      description: "More customers, fewer hours, no new hires. Bluluma builds an AI team for one-person companies: calls answered, leads followed up, marketing posted, books kept. Free consultation.",
     },
     zh: {
       title: "一人公司的 AI 團隊・幫你的公司自動化｜Bluluma",
-      description: "一個人開公司，也像有一整個團隊。Bluluma 幫你建立 AI 員工：接電話、跟進客人、發行銷貼文、整理帳目。免費諮詢。",
+      description: "多接客人、少做雜事、不用請人。Bluluma 幫一人公司建立 AI 團隊：接電話、跟進客人、發行銷貼文、整理帳目。免費諮詢。",
     },
   },
   {

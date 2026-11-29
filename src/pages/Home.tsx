@@ -1,7 +1,8 @@
 import { Link } from 'react-router-dom';
-import { PhoneCall, Users, Megaphone, FileText, LayoutDashboard, ArrowRight, Check } from 'lucide-react';
+import { PhoneCall, Users, Megaphone, FileText, LayoutDashboard, ArrowRight, Check, Search, UserCheck, HeartHandshake, BarChart3 } from 'lucide-react';
 import { useLang } from '@/lib/i18n';
 import HomeTestimonials from '@/components/HomeTestimonials';
+import CostCalculator from '@/components/CostCalculator';
 import { SONY_PHOTO } from '@/components/MeetSony';
 import { IndustryReveal as Reveal } from '@/components/IndustryReveal';
 import { Button } from '@/components/ui/button';
@@ -13,6 +14,8 @@ const TEAM = [
   { icon: FileText, tone: 'violet' },
   { icon: LayoutDashboard, tone: 'ink' },
 ] as const;
+
+const JOURNEY = [Search, UserCheck, HeartHandshake, BarChart3];
 
 function TeamDashboard() {
   const { t } = useLang();
@@ -57,9 +60,9 @@ export default function Home() {
 
     <section className="home-trust"><div className="site-container"><span>{t('home.trust')}</span><p>Tsai Orthodontics <i>·</i> Eric Kim Realty <i>·</i> TTOP Chicken <i>·</i> K. Chen Construction <i>·</i> Bisou Hair Salon</p></div></section>
 
-    <section className="home-section"><div className="site-container ait-pain">
-      <Reveal><h2 className="home-h2 ait-lines">{t('ait.pain.title')}</h2><p className="home-section-description">{t('ait.pain.body')}</p></Reveal>
-      <Reveal delay={100}><ul className="ait-jobs">{[1, 2, 3, 4, 5, 6].map(i => <li key={i}>{t(`ait.pain.j${i}`)}</li>)}</ul><p className="ait-pain-closing">{t('ait.pain.closing')}</p></Reveal>
+    <section className="home-section" id="cost"><div className="site-container">
+      <Reveal><h2 className="home-h2 ait-lines">{t('calc.title')}</h2><p className="home-section-description">{t('calc.body')}</p></Reveal>
+      <Reveal delay={100}><CostCalculator /></Reveal>
     </div></section>
 
     <section className="home-section home-soft" id="ai-team"><div className="site-container">
@@ -67,7 +70,13 @@ export default function Home() {
       <div className="ait-team-grid">{TEAM.map((m, i) => <Reveal key={i} delay={i * 60}><article className={`home-card ait-team-card ait-tone-${m.tone}`}><span className="ait-dash-avatar"><m.icon size={20} /></span><h3>{t(`ait.team.${i + 1}.title`)}</h3><p>{t(`ait.team.${i + 1}.body`)}</p></article></Reveal>)}</div>
     </div></section>
 
-    <section className="home-section"><div className="site-container ait-proof">
+    <section className="home-section"><div className="site-container">
+      <Reveal><h2 className="home-h2 ait-lines">{t('journey.title')}</h2><p className="home-section-description">{t('journey.body')}</p></Reveal>
+      <ol className="journey">{JOURNEY.map((Icon, i) => <Reveal key={i} delay={i * 80}><li className="journey-step"><span className="journey-num">{i + 1}</span><Icon size={22} className="journey-icon" /><h3>{t(`journey.${i + 1}.title`)}</h3><p>{t(`journey.${i + 1}.body`)}</p><ul>{t(`journey.${i + 1}.items`).split('|').map(x => <li key={x}>{x}</li>)}</ul></li></Reveal>)}</ol>
+      <Reveal><Button asChild variant="link" className="home-text-link journey-link"><Link to="/services">{t('journey.link')}</Link></Button></Reveal>
+    </div></section>
+
+    <section className="home-section home-soft"><div className="site-container ait-proof">
       <Reveal className="ait-proof-photo"><img src={SONY_PHOTO} alt={t('sony.alt')} width={800} height={800} loading="lazy" decoding="async" /></Reveal>
       <Reveal delay={100}>
         <h2 className="home-h2">{t('ait.proof.title')}</h2>
@@ -82,7 +91,7 @@ export default function Home() {
       </Reveal>
     </div></section>
 
-    <section className="home-section home-soft"><div className="site-container">
+    <section className="home-section"><div className="site-container">
       <Reveal><h2 className="home-h2">{t('ait.process.title')}</h2></Reveal>
       <div className="home-grid-four">{[1, 2, 3, 4].map(i => <Reveal key={i} delay={i * 80}><article className="home-card"><span className="home-step-number">{i}</span><h3>{t(`ait.process.${i}.title`)}</h3><p>{t(`ait.process.${i}.body`)}</p></article></Reveal>)}</div>
     </div></section>
@@ -92,17 +101,6 @@ export default function Home() {
       <div className="ait-pricing-grid">
         {(['solo', 'owner'] as const).map((k, i) => <Reveal key={k} delay={i * 100}><div className="ait-pricing-card"><h3>{t(`ait.pricing.${k}.title`)}</h3><p>{t(`ait.pricing.${k}.body`)}</p><Button asChild variant={k === 'solo' ? 'siteLight' : 'siteOutline'}><Link to={k === 'owner' ? '/consultation?team=owner' : '/consultation'}>{t('ait.pricing.cta')}</Link></Button></div></Reveal>)}
       </div>
-    </div></section>
-
-    <section className="home-section"><div className="site-container ait-addons">
-      <Reveal><h2 className="home-h2">{t('ait.addons.title')}</h2><p className="home-section-description">{t('ait.addons.body')}</p></Reveal>
-      <Reveal delay={100}>
-        <ul className="ait-addon-list">{[1, 2, 3, 4, 5, 6].map(i => <li key={i}>{t(`ait.addons.${i}`)}</li>)}</ul>
-        <div className="ait-addon-links">
-          <Button asChild variant="link" className="home-text-link"><Link to="/portfolio">{t('ait.addons.work')}</Link></Button>
-          <Button asChild variant="link" className="home-text-link"><Link to="/services">{t('ait.addons.services')}</Link></Button>
-        </div>
-      </Reveal>
     </div></section>
 
     <section className="home-section home-soft"><div className="site-container"><Reveal><h2 className="home-h2">{t('home.testimonials.heading')}</h2></Reveal><HomeTestimonials /></div></section>
