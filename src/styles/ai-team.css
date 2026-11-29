@@ -100,7 +100,7 @@
 .ait-lines { white-space: pre-line; }
 /* Chinese hero: keep each title line whole on phones (no single character left on its own line). */
 @media (max-width: 640px) {
-  html[lang^="zh"] .ait-hero h1 { font-size: 34px; line-height: 1.25; }
+  html[lang^="zh"] .ait-hero h1 { font-size: clamp(26px, 8.6vw, 34px); line-height: 1.25; }
   html[lang^="zh"] .ait-hero h1 span { white-space: nowrap; }
 }
 
@@ -208,3 +208,5 @@
   .sv-core { padding: 24px 20px; }
   .sv-hero-sub { font-size: 17px; }
 }
+
+html[lang^="zh"] .ait-hero h1 span { white-space: nowrap; }

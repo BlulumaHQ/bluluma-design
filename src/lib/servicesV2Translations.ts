@@ -45,7 +45,7 @@ export const servicesV2Translations: Record<string, Record<Lang, string>> = {
 
   // ---------- AI Automation ----------
   'sv.ai.h1a': { en: 'Your AI team,', zh: '你的 AI 團隊，' },
-  'sv.ai.h1b': { en: 'set up and run for you.', zh: '我們幫你建好、幫你管。' },
+  'sv.ai.h1b': { en: 'set up and run for you.', zh: '我們建好、我們管。' },
   'sv.ai.sub': { en: 'We build AI employees around how your business actually works, then keep them running, improving and reporting every month. You keep the decisions. They take the busywork.', zh: '我們按照你公司實際的運作方式建立 AI 員工，之後每個月持續維護、優化和回報。決定權在你手上，雜事交給他們。' },
   'sv.ai.out': { en: 'Every call and message answered in seconds|Every lead followed up until they decide|Hours of admin off your plate every week', zh: '每通電話和訊息幾秒內回覆|每個客人都跟進到做出決定|每週少掉好幾個小時的行政工作' },
   'sv.ai.ba.count': { en: '5', zh: '5' },
@@ -82,8 +82,8 @@ export const servicesV2Translations: Record<string, Record<Lang, string>> = {
   'sv.ai.faq.5.a': { en: 'Every business runs differently, so we quote after a free consultation: a one-time setup fee plus a monthly plan based on the employees you need.', zh: '每間公司的運作方式都不一樣，所以會在免費諮詢後報價：一次性的導入費，加上依照你需要的 AI 員工計算的月費。' },
 
   // ---------- SEO & AEO ----------
-  'sv.seo.h1a': { en: 'Get found on Google,', zh: '讓客人在 Google 找到你，' },
-  'sv.seo.h1b': { en: 'and in AI answers.', zh: '也在 AI 的回答裡看到你。' },
+  'sv.seo.h1a': { en: 'Get found on Google,', zh: '讓 Google 找到你，' },
+  'sv.seo.h1b': { en: 'and in AI answers.', zh: '也讓 AI 推薦你。' },
   'sv.seo.sub': { en: 'More people now ask ChatGPT, Perplexity or Google AI instead of scrolling search results. We make sure your business shows up in both places — and that new visitors are handed straight to your AI team.', zh: '越來越多人直接問 ChatGPT、Perplexity 或 Google AI，而不是一頁一頁看搜尋結果。我們讓你的公司兩邊都找得到，新訪客也會直接交給你的 AI 團隊跟進。' },
   'sv.seo.out': { en: 'Climb for the searches that bring paying customers|Get named when people ask AI for a recommendation|A monthly report in plain language', zh: '在帶來付費客人的關鍵字上持續往前|有人問 AI 推薦時，會提到你|每月一份看得懂的報告' },
   'sv.seo.ba.count': { en: '3', zh: '3' },
@@ -143,7 +143,7 @@ export const servicesV2Translations: Record<string, Record<Lang, string>> = {
 
   // ---------- Social Media & Video ----------
   'sv.social.h1a': { en: 'Stay visible every week,', zh: '每週持續被看見，' },
-  'sv.social.h1b': { en: 'without living on social media.', zh: '不用整天掛在社群上。' },
+  'sv.social.h1b': { en: 'without living on social media.', zh: '不用整天顧社群。' },
   'sv.social.sub': { en: 'We plan, create and post your content — designs, short videos and captions in English and Chinese — and keep your pages active while you run the business.', zh: '我們幫你規劃、製作和發布內容，包含設計圖、短影片和中英文文案，你專心經營生意，專頁照樣保持活躍。' },
   'sv.social.out': { en: 'Posts that go out every week|Short videos that show what you do|Bilingual content in one post', zh: '每週固定發文|用短影片展現你的服務|一篇貼文同時有中英文' },
   'sv.social.ba.count': { en: '3', zh: '3' },
