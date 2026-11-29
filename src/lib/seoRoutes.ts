@@ -79,13 +79,53 @@ export const seoRoutes: RouteMeta[] = [
   {
     path: "/services",
     priority: 0.8,
+    updated: "2026-11-29",
     en: {
-      title: "Services — Web Design, Branding & AI | Bluluma",
-      description: "Website design and development, ecommerce, branding, AI automation and digital marketing for growing businesses.",
+      title: "Services — AI Automation, Marketing & Websites | Bluluma",
+      description: "AI automation first, then SEO & AEO, Google and Facebook ads, lead funnels, social media, video, websites and branding. One team runs it all. Free consultation.",
     },
     zh: {
-      title: "服務項目｜網站設計、品牌與 AI｜Bluluma",
-      description: "為成長中的企業提供網站設計與開發、電商、品牌、AI 自動化與數位行銷服務。",
+      title: "服務項目：AI 自動化、行銷與網站｜Bluluma",
+      description: "以 AI 自動化為核心，加上 SEO & AEO、Google 與 Facebook 廣告、Lead Funnel、社群經營、影片製作、網站與品牌設計。一個團隊全包，免費諮詢。",
+    },
+  },
+  {
+    path: "/services/seo-aeo",
+    priority: 0.8,
+    updated: "2026-11-29",
+    en: {
+      title: "SEO & AEO — Get Found on Google and in AI Answers | Bluluma",
+      description: "SEO audits, local SEO and Google Business Profile, plus AEO so ChatGPT, Perplexity and Google AI can find and recommend your business. Monthly reports.",
+    },
+    zh: {
+      title: "SEO 與 AEO：讓 Google 和 AI 都找得到你｜Bluluma",
+      description: "SEO 健檢、在地 SEO 與 Google 商家檔案，加上 AEO，讓 ChatGPT、Perplexity 和 Google AI 找得到並推薦你的公司。每月報告。",
+    },
+  },
+  {
+    path: "/services/ads-lead-funnels",
+    priority: 0.8,
+    updated: "2026-11-29",
+    en: {
+      title: "Google & Facebook Ads Management + Lead Funnels | Bluluma",
+      description: "Google Ads, Facebook and Instagram ads with landing pages, conversion tracking and instant AI follow-up, so every ad dollar has somewhere to land.",
+    },
+    zh: {
+      title: "Google 與 Facebook 廣告代操＋Lead Funnel｜Bluluma",
+      description: "Google Ads、Facebook 與 IG 廣告，搭配 landing page、轉換追蹤和 AI 即時跟進，讓每一塊廣告費都有地方接住。",
+    },
+  },
+  {
+    path: "/services/social-media-video",
+    priority: 0.8,
+    updated: "2026-11-29",
+    en: {
+      title: "Social Media Management & Video Production | Bluluma",
+      description: "Weekly bilingual posts, short videos for Reels and TikTok, video ads and comment and DM handling — planned, created and posted for you.",
+    },
+    zh: {
+      title: "社群經營與影片製作｜中英雙語｜Bluluma",
+      description: "每週中英雙語貼文、Reels 與 TikTok 短影片、影片廣告，以及留言和私訊回覆，全部幫你規劃、製作和發布。",
     },
   },
   {
@@ -128,15 +168,15 @@ export const seoRoutes: RouteMeta[] = [
   },
   {
     path: "/services/ai-automation",
-    priority: 0.7,
-    updated: "2026-11-19",
+    priority: 0.9,
+    updated: "2026-11-29",
     en: {
-      title: "AI Receptionist & Business Automation Vancouver | Bluluma",
-      description: "AI phone receptionist, missed-call text-back, instant lead follow-up, review requests, reminders and website chat — set up and fully managed for you. Get a quote.",
+      title: "AI Automation for Small Business — Your AI Team | Bluluma",
+      description: "Five AI employees — receptionist, sales follow-up, marketing, admin assistant and general manager — set up around your business and managed monthly. Free consultation.",
     },
     zh: {
-      title: "AI 接待員與商業自動化｜溫哥華｜Bluluma",
-      description: "AI 電話接待員、未接來電自動回訊、即時名單跟進、評價邀請、預約提醒與網站聊天助理，全部幫你建置與代管。歡迎索取報價。",
+      title: "AI 自動化：你的 AI 團隊｜小型企業與一人公司｜Bluluma",
+      description: "五位 AI 員工：接待員、業務跟進、行銷、行政助理和總經理，按照你的公司設定，每月持續管理。免費諮詢。",
     },
   },
   {

@@ -5,7 +5,7 @@ import { articlesZh, zhLabel } from "@/lib/articlesZh";
 import { useLang } from "@/lib/i18n";
 import BrandingDesignPage from "@/components/BrandingDesignPage";
 import ConversionWebsitesPage from "@/components/ConversionWebsitesPage";
-import AiAutomationPage from "@/components/AiAutomationPage";
+import ServiceLanding from "@/components/ServiceLanding";
 
 const RevealSection = ({ children, delay = 0, className = "" }: { children: React.ReactNode; delay?: number; className?: string }) => {
   const ref = useScrollReveal<HTMLDivElement>({ delay });
@@ -112,7 +112,10 @@ const ServiceDetail = () => {
 
   if (slug === "branding-design") return <BrandingDesignPage />;
   if (slug === "web-design") return <ConversionWebsitesPage />;
-  if (slug === "ai-automation") return <AiAutomationPage />;
+  if (slug === "ai-automation") return <ServiceLanding slug="ai" />;
+  if (slug === "seo-aeo") return <ServiceLanding slug="seo" />;
+  if (slug === "ads-lead-funnels") return <ServiceLanding slug="ads" />;
+  if (slug === "social-media-video") return <ServiceLanding slug="social" />;
 
   if (!service) {
     return (

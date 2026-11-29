@@ -2,6 +2,7 @@ import { createContext, useContext, useState, useEffect, type ReactNode } from "
 import { industryTranslations } from "./industryTranslations";
 import { homeTranslations } from "./homeTranslations";
 import { aiTeamTranslations } from "./aiTeamTranslations";
+import { servicesV2Translations } from "./servicesV2Translations";
 import { heroTranslations } from "./heroTranslations";
 import { freeConceptTranslations } from "./freeConceptTranslations";
 import { brandingTranslations } from "./brandingTranslations";
@@ -29,6 +30,7 @@ const translations: Record<string, Record<Lang, string>> = {
   ...industryTranslations,
   ...homeTranslations,
   ...aiTeamTranslations,
+  ...servicesV2Translations,
   ...heroTranslations,
   ...freeConceptTranslations,
   ...brandingTranslations,
