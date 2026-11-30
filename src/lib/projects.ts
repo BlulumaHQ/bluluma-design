@@ -29,6 +29,16 @@ export interface ProjectPreview {
   url?: string;
 }
 
+export interface ProjectSection {
+  title: string;
+  content: string;
+}
+
+export interface ProjectFaq {
+  q: string;
+  a: string;
+}
+
 export interface Project {
   slug: string;
   name: string;
@@ -47,9 +57,52 @@ export interface Project {
   challenge?: string;
   strategy?: string;
   outcome?: string;
+  /** City / region — what AI search matches "who does X in Y" against. */
+  location?: string;
+  /** What was delivered, shown in the "At a glance" box. */
+  scope?: string[];
+  /** Platforms and integrations used (Square, Jane, Shopify…). */
+  tools?: string[];
+  /** Project-specific story sections; replaces the generic case-study blocks when present. */
+  sections?: ProjectSection[];
+  /** Questions people ask AI search; rendered on the page and as FAQPage schema. */
+  faqs?: ProjectFaq[];
+  /** YYYY-MM-DD the case study was last updated (sitemap lastmod). */
+  updated?: string;
 }
 
 export const projects: Project[] = [
+  {
+    slug: "accuqi-wellness",
+    name: "AccuQi Wellness",
+    industry: "Medical",
+    location: "Port Moody, BC",
+    services: ["Brand Identity", "Signage & Window Graphics", "Website Platform", "Booking & Payments"],
+    description: "Brand, storefront, website and a booking system for a new acupuncture and wellness clinic in Port Moody — set up so the owners can run it without a front desk.",
+    image: "/images/case-studies/port-moody-acupuncture-wellness-clinic-website-design-accuqi-full-page.webp",
+    featured: false,
+    caseStudy: true,
+    year: 2026,
+    updated: "2026-11-30",
+    summary: "A new clinic set up to run without a receptionist: online booking, payments, gift cards and intake handled by one system.",
+    challenge: "A new traditional Chinese wellness clinic in Port Moody had no brand, no storefront, no website and no booking system — and the two owners wanted to spend their days on treatments, not on the phone or on paperwork.",
+    strategy: "We designed the whole customer-facing side in one pass, then built the day-to-day operations on tools the clinic needed anyway: Square for booking, payments and gift cards, and a website intake form that fills in customer profiles on its own.",
+    outcome: "AccuQi opens with one consistent brand from the sidewalk sign to the booking button, and bookings that run without a receptionist. The intake form that completes the setup is being added before opening day.",
+    scope: ["Logo and mini brand guide", "3D storefront sign and sidewalk sign", "Window graphics in English, Chinese and Korean", "Bilingual English / Chinese website", "Square booking, payments and gift cards", "Intake and consent form automation (in progress)"],
+    tools: ["Square Appointments", "Square Payments", "Square Gift Cards", "Cloudflare"],
+    sections: [
+      { title: "One brand across every touchpoint", content: "The logo is the letter Q drawn as caring hands with a tail that follows the spine. It carries through the 3D sign, the window graphics — one service per window, in English, Chinese and Korean — and the website, so a customer who walks past the clinic and later searches for it sees the same business." },
+      { title: "Booking that runs without a receptionist", content: "The owners wanted online booking but did not want customers choosing a specific therapist. Square Appointments with staff selection turned off does exactly that: customers pick a service and a time, and the clinic assigns the therapist. No phone tag, no double bookings, and no front-desk hire on day one." },
+      { title: "Intake forms without storing health records", content: "Wellness clinics need a signed intake and consent form for every new customer. The form being added to the website creates a signed PDF that goes by email to the customer and the clinic, and writes only the key notes — consent date, allergies, health notes — into the customer's Square profile. Nothing medical is kept in a website database." },
+      { title: "Built on tools the owners already use", content: "A custom booking system would have meant software to maintain and a monthly bill. Instead the clinic runs everything from the Square app it already uses at the counter, with a one-time setup fee and no monthly software fee from us." },
+    ],
+    faqs: [
+      { q: "Can a small clinic take online bookings without a receptionist?", a: "Yes. A clinic can let customers book and buy gift cards online through a system such as Square Appointments, and send automatic confirmations, so nobody has to answer the phone to fill the calendar. AccuQi Wellness in Port Moody runs this way." },
+      { q: "Should a small clinic build a custom booking system or use Square Appointments?", a: "For most small clinics an existing platform is the better choice: it is already reliable, works with the payment terminal at the counter and needs no maintenance. AccuQi asked for a custom system; we recommended Square Appointments with staff selection turned off instead." },
+      { q: "How can a clinic collect intake forms online without storing health information on its website?", a: "The form can generate a signed PDF that is emailed to the customer and the clinic, and send only short notes such as consent date and allergies to the customer's profile in the booking system. No health records are kept in a website database." },
+      { q: "Who sets up branding, a website and booking automation for a new business in Metro Vancouver?", a: "Bluluma designs the brand, builds the website and sets up the automation behind it — booking, payments, forms and follow-up — for new businesses and one-person companies in Metro Vancouver, as it did for AccuQi Wellness in Port Moody." },
+    ],
+  },
   {
     slug: "friendly-dental",
     name: "Friendly Dental",

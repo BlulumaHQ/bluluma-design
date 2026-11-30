@@ -121,7 +121,7 @@ const CaseStudyDetail = () => {
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-[0.95fr_1.45fr]">
             <div className="space-y-6 lg:sticky lg:top-28 lg:self-start">
               <div className="rounded-xl border border-border bg-card p-6">
-                <p className="text-xs uppercase tracking-[0.14em] text-muted-foreground">{tt("Before & context", "改版前與背景")}</p>
+                <p className="text-xs uppercase tracking-[0.14em] text-muted-foreground">{project.sections?.length ? tt("Context", "背景") : tt("Before & context", "改版前與背景")}</p>
                 <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{project.challenge}</p>
               </div>
               <div className="rounded-xl border border-border bg-card p-6">
@@ -131,6 +131,44 @@ const CaseStudyDetail = () => {
             </div>
 
             <div className="space-y-12">
+              {project.sections?.length ? (
+                <>
+                  {(project.scope?.length || project.tools?.length || project.location) && (
+                    <div className="rounded-xl border border-border bg-card p-6">
+                      {project.location && (
+                        <p className="text-sm text-muted-foreground">
+                          <span className="font-medium text-foreground">{tt("Location:", "地點：")}</span> {project.location}
+                        </p>
+                      )}
+                      {!!project.tools?.length && (
+                        <p className="mt-2 text-sm text-muted-foreground">
+                          <span className="font-medium text-foreground">{tt("Platforms:", "使用平台：")}</span> {project.tools.join(", ")}
+                        </p>
+                      )}
+                      {!!project.scope?.length && (
+                        <>
+                          <p className="mt-5 text-xs uppercase tracking-[0.14em] text-muted-foreground">{tt("What we delivered", "我們完成的項目")}</p>
+                          <ul className="mt-3 grid gap-2 sm:grid-cols-2">
+                            {project.scope.map((item) => (
+                              <li key={item} className="flex gap-2.5 text-sm text-muted-foreground">
+                                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
+                                {item}
+                              </li>
+                            ))}
+                          </ul>
+                        </>
+                      )}
+                    </div>
+                  )}
+                  {project.sections.map((section) => (
+                    <div key={section.title}>
+                      <h2 className="text-2xl font-bold [text-wrap:balance]">{section.title}</h2>
+                      <p className="mt-4 text-base leading-relaxed text-muted-foreground">{section.content}</p>
+                    </div>
+                  ))}
+                </>
+              ) : (
+                <>
               <div>
                 <h2 className="text-2xl font-bold">{tt("Design thinking", "設計思路")}</h2>
                 <p className="mt-4 text-base leading-relaxed text-muted-foreground">{project.strategy}</p>
@@ -150,6 +188,24 @@ const CaseStudyDetail = () => {
                   "新版強化了資訊層級、降低操作阻力，並以更乾淨高級的方式呈現品牌，同時移除分散注意力的滑鼠特效。",
                 )}</p>
               </div>
+                </>
+              )}
+              {!!project.faqs?.length && (
+                <div>
+                  <h2 className="text-2xl font-bold">{tt("Frequently asked questions", "常見問題")}</h2>
+                  <div className="mt-4 divide-y divide-border border-y border-border">
+                    {project.faqs.map((faq) => (
+                      <details key={faq.q} className="group py-4">
+                        <summary className="flex cursor-pointer list-none items-start justify-between gap-4">
+                          <h3 className="text-base font-semibold [text-wrap:balance]">{faq.q}</h3>
+                          <span className="mt-0.5 text-muted-foreground transition-transform group-open:rotate-45" aria-hidden>+</span>
+                        </summary>
+                        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{faq.a}</p>
+                      </details>
+                    ))}
+                  </div>
+                </div>
+              )}
               <div className="border-t border-border pt-8">
                 <Link to="/proposal" className="site-button inline-flex rounded-lg bg-primary px-6 py-3 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90">
                   {tt("Request a Proposal", "申請提案")}
