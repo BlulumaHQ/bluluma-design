@@ -7,6 +7,8 @@ import path from "node:path";
 import type { Plugin, ResolvedConfig } from "vite";
 import { seoRoutes } from "../src/lib/seoRoutes";
 import { articles, localizeArticle } from "../src/lib/articles";
+import { projects } from "../src/lib/projects";
+import { localizeProject, INDUSTRY_ZH } from "../src/lib/projectsZh";
 
 type Lang = "en" | "zh";
 const SITE = "https://bluluma.com";
@@ -125,8 +127,73 @@ function collectPages(assetImage: (slug: string) => string | undefined): Page[] 
         body: `<main><article><h1>${esc(a.title)}</h1><p>${esc(a.excerpt)}</p>${articleBody(a.content)}</article></main>`,
       });
     }
+    pages.push(...caseStudyPages(lang as "en" | "zh"));
   }
   return pages;
+}
+
+// Case studies: full text in the static HTML (so AI search can read and quote it)
+// plus Article / FAQPage / Breadcrumb structured data.
+function caseStudyPages(lang: "en" | "zh"): Page[] {
+  const zh = lang === "zh";
+  return projects
+    .filter((p) => p.caseStudy && p.sections?.length)
+    .map((raw) => {
+      const p = localizeProject(raw, lang);
+      const path = `/case-studies/${p.slug}`;
+      const description = p.summary || p.description;
+      const image = /^\//.test(p.image) ? `${SITE}${p.image}` : undefined;
+      const industry = zh ? INDUSTRY_ZH[p.industry] ?? p.industry : p.industry;
+      const jsonLd: object[] = [
+        {
+          "@type": "Article",
+          headline: zh ? `${p.name} 案例研究` : `${p.name} Case Study`,
+          description,
+          ...(p.updated ? { datePublished: p.updated, dateModified: p.updated } : {}),
+          inLanguage: HREFLANG[lang],
+          mainEntityOfPage: abs(path, lang),
+          ...(image ? { image } : {}),
+          about: [industry, p.location].filter(Boolean).join(", "),
+          author: { "@id": `${SITE}/#organization` },
+          publisher: { "@id": `${SITE}/#organization` },
+        },
+        crumbs(lang, [
+          { name: zh ? "首頁" : "Home", path: "/" },
+          { name: zh ? "案例研究" : "Case Studies", path: "/case-studies" },
+          { name: p.name, path },
+        ]),
+      ];
+      if (p.faqs?.length) {
+        jsonLd.push({
+          "@type": "FAQPage",
+          mainEntity: p.faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+        });
+      }
+      const body = [
+        `<main><article><h1>${esc(p.name)}</h1>`,
+        `<p>${esc([industry, p.location].filter(Boolean).join(" · "))}</p>`,
+        `<p>${esc(p.description)}</p>`,
+        `<h2>${zh ? "背景" : "Context"}</h2><p>${esc(p.challenge ?? "")}</p>`,
+        `<h2>${zh ? "做法" : "Approach"}</h2><p>${esc(p.strategy ?? "")}</p>`,
+        p.scope?.length ? `<h2>${zh ? "我們完成的項目" : "What we delivered"}</h2><ul>${p.scope.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : "",
+        p.tools?.length ? `<p>${zh ? "使用平台：" : "Platforms: "}${esc(p.tools.join(", "))}</p>` : "",
+        (p.sections ?? []).map((sec) => `<h2>${esc(sec.title)}</h2><p>${esc(sec.content)}</p>`).join(""),
+        `<h2>${zh ? "成果" : "Result"}</h2><p>${esc(p.outcome ?? "")}</p>`,
+        p.faqs?.length ? `<h2>${zh ? "常見問題" : "Frequently asked questions"}</h2>${p.faqs.map((f) => `<h3>${esc(f.q)}</h3><p>${esc(f.a)}</p>`).join("")}` : "",
+        `</article></main>`,
+      ].join("");
+      return {
+        path,
+        lang,
+        title: zh ? `${p.name} 案例研究｜Bluluma` : `${p.name} Case Study | Bluluma`,
+        description,
+        body,
+        image,
+        lastmod: p.updated,
+        priority: 0.7,
+        jsonLd,
+      } as Page;
+    });
 }
 
 function sitemap(pages: Page[]) {
