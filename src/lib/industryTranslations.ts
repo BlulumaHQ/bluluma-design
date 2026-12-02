@@ -141,25 +141,69 @@ export const industryTranslations: Record<string, Record<Lang, string>> = {
     "en": "View More Realtor Insights",
     "zh": "查看更多房仲文章"
   },
+  "rt.processTitle": {
+    "en": "One system, from first click to closing.",
+    "zh": "從第一次點擊，一路到成交。"
+  },
+  "ind.hvFrom": {
+    "en": "Home Match",
+    "zh": "Home Match"
+  },
+  "ind.hvOn": {
+    "en": "AI follow-up on",
+    "zh": "AI 跟進已啟用"
+  },
+  "ind.hvLabel": {
+    "en": "New lead · profile built automatically",
+    "zh": "新名單 · 自動建檔"
+  },
+  "ind.hvTagLead": {
+    "en": "LEAD",
+    "zh": "名單"
+  },
+  "ind.hvLead": {
+    "en": "Relocating from Toronto · $1.2M · 2 kids · Burnaby schools",
+    "zh": "從多倫多搬來 · 預算 $120 萬 · 兩個小孩 · 本拿比學區"
+  },
+  "ind.hvTagMatch": {
+    "en": "MATCH",
+    "zh": "配對"
+  },
+  "ind.hvMatch": {
+    "en": "3 CREA listings sent that fit her budget and school area",
+    "zh": "已寄出 3 間符合預算與學區的 CREA 房源"
+  },
+  "ind.hvTagNext": {
+    "en": "TODAY",
+    "zh": "今天"
+  },
+  "ind.hvNext": {
+    "en": "Call back: she opened the listings twice",
+    "zh": "回電：她已經打開房源兩次"
+  },
+  "ind.hvBottom": {
+    "en": "Every lead followed up, automatically",
+    "zh": "每筆名單都有人跟進，全自動"
+  },
   "rt.featureNav": {
-    "en": "CREA Auto-Listings",
-    "zh": "CREA 自動房源同步"
+    "en": "Housvis AI",
+    "zh": "Housvis AI 助理"
   },
   "rt.badge": {
-    "en": "REALTOR® WEBSITES · CREA DDF® AUTO-LISTINGS",
-    "zh": "REALTOR® 網站 · CREA DDF® 自動房源同步"
+    "en": "REALTOR® LEAD-TO-CLOSE SYSTEM · ADS · WEBSITE · AI CRM",
+    "zh": "房仲一條龍獲客系統 · 廣告 · 網站 · AI CRM"
   },
   "rt.heroTitle": {
-    "en": "Your listings update themselves.",
-    "zh": "房源自動更新。"
+    "en": "More buyers.",
+    "zh": "更多買家，"
   },
   "rt.heroAccent": {
-    "en": "You just sell.",
-    "zh": "您只需專心成交。"
+    "en": "Less chasing.",
+    "zh": "少追一點。"
   },
   "rt.heroDescription": {
-    "en": "A personal-brand website for REALTORS® and teams, with listings pulled straight from CREA DDF®. New listings appear, prices update and sold homes move to Sold — without you ever logging in.",
-    "zh": "為 REALTOR® 與房仲團隊打造個人品牌網站，直接從 CREA DDF® 匯入房源。新房源自動刊登、價格自動更新、已售物件移至已售頁面，完全不必登入操作。"
+    "en": "Ads that reach buyers moving to Vancouver, a website that captures them, and Housvis, an AI assistant that follows up until they close. One system, one monthly bill.",
+    "zh": "廣告找到準備搬來溫哥華的買家，網站接住他們，Housvis AI 助理一路跟進到成交。一套系統，一個月費。"
   },
   "rt.see": {
     "en": "See Realtor Websites",
@@ -186,28 +230,28 @@ export const industryTranslations: Record<string, Record<Lang, string>> = {
     "zh": "我們服務過的房仲"
   },
   "rt.problemTitle": {
-    "en": "Your website should win you clients — not give you homework.",
-    "zh": "您的網站應該帶來客戶，而不是增加工作。"
+    "en": "You don't need another website. You need more closings.",
+    "zh": "你缺的不是網站，是成交。"
   },
   "rt.featureLabel": {
-    "en": "CREA DDF® AUTO-LISTINGS",
-    "zh": "CREA DDF® 自動房源同步"
+    "en": "HOUSVIS AI CRM",
+    "zh": "HOUSVIS AI CRM"
   },
   "rt.featureTitle": {
-    "en": "Never edit a listing on your website again.",
-    "zh": "從此不必再手動編輯網站房源。"
+    "en": "An AI assistant for every client you meet.",
+    "zh": "每位客人，都有 AI 幫你記。"
   },
   "rt.featureBody": {
-    "en": "We connect your site to the CREA Data Distribution Facility (DDF®). Your active listings sync automatically every day — photos, price, open houses and status.",
-    "zh": "我們將您的網站串接至 CREA Data Distribution Facility (DDF®)。在售房源每天自動同步，包括照片、價格、開放看屋資訊與銷售狀態。"
+    "en": "Every lead from your ads, website and Home Match questionnaire lands in Housvis. It remembers each client, matches listings and tells you who to call today.",
+    "zh": "廣告、網站、Home Match 問卷進來的每筆名單都進 Housvis。它記住每位客人、配對房源，每天告訴你今天該打給誰。"
   },
   "rt.buildTitle": {
-    "en": "A personal brand that keeps working while you show homes.",
-    "zh": "您帶客戶看房時，個人品牌仍持續為您工作。"
+    "en": "Everything it takes to turn strangers into clients.",
+    "zh": "獲客到成交，一次到位。"
   },
   "rt.buildBody": {
-    "en": "Built around how buyers and sellers choose an agent — trust first, then listings, then an easy way to reach you.",
-    "zh": "圍繞買賣方選擇房仲的方式打造：先建立信任，再展示房源，最後提供便捷的聯絡管道。"
+    "en": "One team runs the whole pipeline, so nothing falls between your website company, your CRM and your ad agency.",
+    "zh": "同一個團隊負責整條流程，網站、CRM、廣告不再三家公司互相推。"
   },
   "rt.workTitle": {
     "en": "Realtor websites we've designed.",
@@ -230,12 +274,12 @@ export const industryTranslations: Record<string, Record<Lang, string>> = {
     "zh": "查看預售建案網站"
   },
   "rt.finalTitle": {
-    "en": "Ready for a website that updates itself?",
-    "zh": "準備好擁有自動更新的網站了嗎？"
+    "en": "Ready for more buyers and less chasing?",
+    "zh": "準備好多一些買家、少追一點了嗎？"
   },
   "rt.finalBody": {
-    "en": "Tell us about your business. You'll get a clear proposal and next steps.",
-    "zh": "告訴我們您的業務需求，我們會提供清楚的提案與下一步。"
+    "en": "Book a free strategy call. We look at where your leads come from today and map the system to your market.",
+    "zh": "預約免費策略諮詢。看看你現在的客人從哪裡來，再把系統對到你的市場。"
   },
   "ps.featureNav": {
     "en": "Pre-sale Launch",
@@ -334,28 +378,28 @@ export const industryTranslations: Record<string, Record<Lang, string>> = {
     "zh": "告訴我們您的上市時程，我們會提供清楚的提案與下一步。"
   },
   "rt.problem.1.title": {
-    "en": "Listings go stale",
-    "zh": "房源資訊過時"
+    "en": "Leads go quiet",
+    "zh": "名單不回"
   },
   "rt.problem.1.body": {
-    "en": "Updating listings by hand means sold homes stay up and new ones show up late — or never.",
-    "zh": "手動更新房源，容易讓已售物件持續刊登，新房源卻延遲上架，甚至完全沒有出現。"
+    "en": "Most leads never reply. Not from lack of interest, but because nobody followed up at the right moment.",
+    "zh": "大部分名單都不會回你。不是沒興趣，是沒人在對的時間跟進。"
   },
   "rt.problem.2.title": {
-    "en": "You look like every other agent",
-    "zh": "與其他房仲缺乏區別"
+    "en": "Your next buyer isn't local yet",
+    "zh": "下一位買家還不在本地"
   },
   "rt.problem.2.body": {
-    "en": "Brokerage templates make it hard for buyers and sellers to remember why they should call you.",
-    "zh": "制式仲介網站讓買賣方難以記住您的特色，更不知道為何應該選擇您。"
+    "en": "New clients often come from out of town. They start searching months ahead and talk to whoever shows up first.",
+    "zh": "新客人常常是外地來的。他們提早好幾個月開始看房，誰先出現就跟誰聊。"
   },
   "rt.problem.3.title": {
-    "en": "Leads slip through",
-    "zh": "潛在客戶悄悄流失"
+    "en": "You pay three companies",
+    "zh": "你在付三家公司的錢"
   },
   "rt.problem.3.body": {
-    "en": "Visitors browse and leave because there is no clear way to book a showing or ask for a valuation.",
-    "zh": "沒有清楚的看屋預約與估價申請管道，訪客瀏覽後就離開。"
+    "en": "A website platform, a CRM and a funnel tool, each with its own bill and login, and none of them talk to each other.",
+    "zh": "網站平台、CRM、名單漏斗工具，各收各的月費、各有各的帳號，彼此還不互通。"
   },
   "ps.problem.1.title": {
     "en": "Registrations go nowhere",
@@ -382,16 +426,16 @@ export const industryTranslations: Record<string, Record<Lang, string>> = {
     "zh": "買家與房仲需要清楚的網站連結與戶型圖，幾秒內就能分享出去。"
   },
   "rt.feature.1": {
-    "en": "New listings published automatically",
-    "zh": "新房源自動刊登"
+    "en": "Profiles that remember kids, pets, budget and dream neighbourhood",
+    "zh": "客人檔案記住小孩、寵物、預算和想住的區"
   },
   "rt.feature.2": {
-    "en": "Price and status changes sync daily",
-    "zh": "價格與狀態變更每日同步"
+    "en": "CREA listings matched to each client automatically",
+    "zh": "自動為每位客人配對 CREA 房源"
   },
   "rt.feature.3": {
-    "en": "Sold homes move to your Sold page as proof of results",
-    "zh": "已售物件自動移至已售頁面，展示成交實績"
+    "en": "Birthday and holiday greetings on time, Google and Apple Calendar in sync",
+    "zh": "生日、節日問候準時送出，Google 和 Apple 行事曆同步"
   },
   "ps.feature.1": {
     "en": "VIP registration with unit-type tagging",
@@ -406,36 +450,36 @@ export const industryTranslations: Record<string, Record<Lang, string>> = {
     "zh": "登記名單即時送到銷售團隊"
   },
   "rt.build.1": {
+    "en": "Google and Meta ads for relocating buyers",
+    "zh": "鎖定外地買家的 Google 與 Meta 廣告"
+  },
+  "rt.build.2": {
+    "en": "Home Match questionnaire landing pages",
+    "zh": "Home Match 問卷 landing page"
+  },
+  "rt.build.3": {
     "en": "Personal brand website",
     "zh": "個人品牌網站"
   },
-  "rt.build.2": {
+  "rt.build.4": {
     "en": "CREA DDF® listing sync",
     "zh": "CREA DDF® 房源同步"
   },
-  "rt.build.3": {
-    "en": "Sold & testimonials pages",
-    "zh": "已售實績與客戶推薦頁面"
-  },
-  "rt.build.4": {
-    "en": "Neighbourhood guides",
-    "zh": "社區生活指南"
-  },
   "rt.build.5": {
-    "en": "Home valuation request",
-    "zh": "房屋估價申請"
+    "en": "Housvis AI CRM",
+    "zh": "Housvis AI CRM"
   },
   "rt.build.6": {
-    "en": "Book-a-showing forms",
-    "zh": "看屋預約表單"
+    "en": "Automatic follow-up and greetings",
+    "zh": "自動跟進與節日問候"
   },
   "rt.build.7": {
     "en": "Bilingual EN / 中文 / 한국어",
     "zh": "多語支援：英語／中文／韓語"
   },
   "rt.build.8": {
-    "en": "Logo & branding if needed",
-    "zh": "依需求打造標誌與品牌"
+    "en": "Monthly tuning from closing feedback",
+    "zh": "依成交回饋每月優化"
   },
   "ps.build.1": {
     "en": "Project website & teaser page",
@@ -470,36 +514,36 @@ export const industryTranslations: Record<string, Record<Lang, string>> = {
     "zh": "建案品牌與標誌"
   },
   "rt.process.1.title": {
-    "en": "Discovery call",
-    "zh": "需求諮詢"
+    "en": "Find",
+    "zh": "找客人"
   },
   "rt.process.1.body": {
-    "en": "Your brand, your farm area and your goals. We also confirm your CREA DDF® access.",
-    "zh": "了解您的品牌、主要服務區域與目標，並確認 CREA DDF® 存取權限。"
+    "en": "Google and Meta ads aimed at buyers relocating to Vancouver, before they pick a realtor.",
+    "zh": "Google 和 Meta 廣告，鎖定準備搬來溫哥華、還沒找經紀的買家。"
   },
   "rt.process.2.title": {
-    "en": "Custom design",
-    "zh": "客製設計"
+    "en": "Capture",
+    "zh": "接客人"
   },
   "rt.process.2.body": {
-    "en": "A homepage designed around your personal brand. Once you approve it, we build the full site.",
-    "zh": "以個人品牌為核心設計首頁，您確認後才開始完整建置。"
+    "en": "A Home Match questionnaire and your own website with CREA listings that update themselves.",
+    "zh": "Home Match 問卷，加上你自己的網站，CREA 房源自動更新。"
   },
   "rt.process.3.title": {
-    "en": "Build, sync & launch",
-    "zh": "製作、同步與上線"
+    "en": "Follow up",
+    "zh": "跟到成交"
   },
   "rt.process.3.body": {
-    "en": "Full site built, listings connected, tested on mobile and launched.",
-    "zh": "完成全站製作與房源串接，通過手機測試後正式上線。"
+    "en": "Every lead goes straight into Housvis. AI remembers each client, matches listings and keeps the conversation going.",
+    "zh": "名單直接進 Housvis。AI 記住每位客人、配對房源、持續跟進。"
   },
   "rt.process.4.title": {
-    "en": "Grow",
-    "zh": "持續成長"
+    "en": "Improve",
+    "zh": "越跑越準"
   },
   "rt.process.4.body": {
-    "en": "SEO, neighbourhood content and lead follow-up as your business grows.",
-    "zh": "隨業務成長提供 SEO、社區內容與潛在客戶跟進支援。"
+    "en": "Which leads actually closed is fed back into the ads, so each month the budget works harder.",
+    "zh": "哪些名單真的成交，回饋給廣告，每個月的廣告費都更有效。"
   },
   "ps.process.1.title": {
     "en": "Discovery call",
