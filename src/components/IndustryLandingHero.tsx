@@ -58,9 +58,14 @@ export default function IndustryLandingHero({ variant, title, accent, descriptio
             <div className="lp-plan">
               <div className="lp-plan-price">
                 <span className="lp-plan-label">{tx(p.name).toUpperCase()}</span>
-                <span className="lp-plan-setup">{p.setupPrefix ? `${tx(p.setupPrefix)} ` : ""}{p.setup}</span>
-                <span className="lp-plan-monthly">{variant === "presale" ? "+ " : `${t("hv.setup")} + `}<strong>{p.monthly}{t("hv.perMonth")}</strong>{variant === "presale" ? ` · ${tx(p.monthlyNote)}` : ""}</span>
-                <span className="lp-plan-note">{variant === "presale" ? t("lp.planHint") : tx(p.monthlyNote)}</span>
+                {p.quoteOnly ? <>
+                  <span className="lp-plan-setup">{zh ? "依建案報價" : "Custom quote"}</span>
+                  <span className="lp-plan-note">{tx(p.term)}</span>
+                </> : <>
+                  <span className="lp-plan-setup">{p.setupPrefix ? `${tx(p.setupPrefix)} ` : ""}{p.setup}</span>
+                  <span className="lp-plan-monthly">{`${t("hv.setup")} + `}<strong>{p.monthly}{t("hv.perMonth")}</strong></span>
+                  <span className="lp-plan-note">{tx(p.monthlyNote)}</span>
+                </>}
               </div>
               <div className="lp-plan-divider" aria-hidden="true" />
               <ul>{p.highlights.map((h) => <li key={h.en}><Check size={16} strokeWidth={2.6} aria-hidden="true" />{tx(h)}</li>)}</ul>
