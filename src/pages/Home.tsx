@@ -115,10 +115,10 @@ export default function Home() {
         <h2 className="home-h2">{t('ait.proof.title')}</h2>
         <p className="home-section-description">{t('ait.proof.body')}</p>
         <dl className="ait-proof-stats">
-          <div><dt>4</dt><dd>{t('ait.proof.s1')}</dd></div>
+          <div><dt>10+</dt><dd>{t('ait.proof.s1')}</dd></div>
           <div><dt>1</dt><dd>{t('ait.proof.s2')}</dd></div>
           <div><dt>10</dt><dd>{t('ait.proof.s3')}</dd></div>
-          <div><dt>24/7</dt><dd>{t('ait.proof.s4')}</dd></div>
+          <div><dt>35</dt><dd>{t('ait.proof.s4')}</dd></div>
         </dl>
         <Button asChild variant="link" className="home-text-link"><Link to="/agency">{t('ait.proof.link')}</Link></Button>
       </Reveal>
