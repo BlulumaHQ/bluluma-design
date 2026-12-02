@@ -57,6 +57,9 @@
 .ait-proof-photo img { width: 100%; height: auto; border-radius: 20px; aspect-ratio: 1; object-fit: cover; }
 .ait-proof-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin: 32px 0 8px; }
 .ait-proof-stats dt { font-size: 36px; font-weight: 800; line-height: 1; color: hsl(var(--primary)); }
+.ait-proof-shot { margin: 56px 0 0; }
+.ait-proof-shot img { display: block; width: 100%; height: auto; }
+.ait-proof-shot figcaption { margin-top: 12px; font-size: 14px; color: hsl(var(--site-label)); text-align: center; }
 .ait-proof-stats dd { margin: 8px 0 0; font-size: 14px; color: hsl(var(--site-label)); }
 
 /* Pricing */

@@ -15,7 +15,7 @@ export const seoRoutes: RouteMeta[] = [
   {
     path: "/",
     priority: 1.0,
-    updated: "2026-11-29",
+    updated: "2026-12-02",
     en: {
       title: "AI Team for One-Person Companies — Automate Your Business | Bluluma",
       description: "More customers, fewer hours, no new hires. Bluluma builds an AI team for one-person companies: calls answered, leads followed up, marketing posted, books kept. Free consultation.",
