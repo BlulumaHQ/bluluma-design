@@ -4,7 +4,7 @@ import { useNavigate, Link } from "react-router-dom";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 import { Check, X } from "lucide-react";
 import { useLang } from "@/lib/i18n";
-import { INDUSTRY_LABEL, INDUSTRY_ORDER, PACKAGE_NAME, PACKAGES } from "@/lib/packagePricing";
+import { INDUSTRY_LABEL, INDUSTRY_ORDER, PACKAGE_NAME, PACKAGES, priceText } from "@/lib/packagePricing";
 
 const Reveal = ({ children, delay = 0, className = "" }: { children: React.ReactNode; delay?: number; className?: string }) => {
   const ref = useScrollReveal<HTMLDivElement>({ delay });
@@ -228,7 +228,7 @@ const Start = () => {
                   {INDUSTRY_ORDER.map((v) => (
                     <li key={v} className="flex items-baseline justify-between gap-3 text-sm">
                       <span className="font-semibold text-foreground">{tx(INDUSTRY_LABEL[v])}</span>
-                      <span className="text-muted-foreground whitespace-nowrap">{PACKAGES[v].setupPrefix ? `${tx(PACKAGES[v].setupPrefix!)} ` : ""}{PACKAGES[v].setup} + {PACKAGES[v].monthly}{tt("/mo", "／月")}</span>
+                      <span className="text-muted-foreground whitespace-nowrap">{priceText(v, zh)}</span>
                     </li>
                   ))}
                 </ul>

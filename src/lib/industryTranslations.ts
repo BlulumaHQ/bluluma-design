@@ -281,13 +281,17 @@ export const industryTranslations: Record<string, Record<Lang, string>> = {
     "en": "Book a free strategy call. We look at where your leads come from today and map the system to your market.",
     "zh": "預約免費策略諮詢。看看你現在的客人從哪裡來，再把系統對到你的市場。"
   },
+  "ps.processTitle": {
+    "en": "One system, from first ad to sold out.",
+    "zh": "從第一則廣告，一路到完售。"
+  },
   "ps.featureNav": {
-    "en": "Pre-sale Launch",
-    "zh": "預售建案上市"
+    "en": "VIP System",
+    "zh": "VIP 獲客系統"
   },
   "ps.badge": {
-    "en": "PRE-SALE & DEVELOPMENT MARKETING · VANCOUVER",
-    "zh": "預售與建案行銷 · 溫哥華"
+    "en": "PRE-SALE VIP SYSTEM · ADS · WEBSITE · LEAD ROUTING",
+    "zh": "預售 VIP 獲客系統 · 廣告 · 網站 · 名單分派"
   },
   "ps.heroTitle": {
     "en": "Fill your VIP list",
@@ -298,8 +302,8 @@ export const industryTranslations: Record<string, Record<Lang, string>> = {
     "zh": "在建案上市之前。"
   },
   "ps.heroDescription": {
-    "en": "Project websites for developers and pre-sale marketing teams. A premium first impression, floorplans buyers can actually use, and a registration funnel that hands your sales team qualified leads.",
-    "zh": "專為開發商與預售行銷團隊打造建案網站。以高質感形象建立第一印象，提供實用的戶型平面圖，並透過登記流程為銷售團隊帶來符合需求的潛在買家。"
+    "en": "Ads that reach the right buyers and agents, a project website and VIP registration that captures them, and leads routed to your sales team the moment they arrive. One team, from teaser to sold out.",
+    "zh": "廣告找到對的買家和房仲，建案網站與 VIP 登記接住他們，名單一進來就送到銷售團隊。從預告到完售，同一個團隊負責。"
   },
   "ps.see": {
     "en": "See Pre-sale Websites",
@@ -326,8 +330,8 @@ export const industryTranslations: Record<string, Record<Lang, string>> = {
     "zh": "我們協助上線的建案"
   },
   "ps.problemTitle": {
-    "en": "Your project deserves more than a holding page.",
-    "zh": "您的建案值得的不只是一頁即將推出。"
+    "en": "A launch is won on the VIP list, not the website.",
+    "zh": "預售勝負在 VIP 名單，不在網站。"
   },
   "ps.featureLabel": {
     "en": "PRE-SALE LAUNCH KIT",
@@ -335,19 +339,19 @@ export const industryTranslations: Record<string, Record<Lang, string>> = {
   },
   "ps.featureTitle": {
     "en": "One site from teaser to sold out.",
-    "zh": "從預告到完售，一個網站全程支援。"
+    "zh": "一個網站，從預告到完售。"
   },
   "ps.featureBody": {
     "en": "Launch with a teaser and VIP registration, switch to full floorplans and pricing at release, then keep it running through completion — without rebuilding.",
     "zh": "先以預告頁面與 VIP 登記啟動行銷，正式開售時加入完整戶型與價格資訊，再持續使用至交屋完成，無須重新建站。"
   },
   "ps.buildTitle": {
-    "en": "Built for every stage of a pre-sale launch.",
-    "zh": "為預售建案的每個階段打造。"
+    "en": "Everything between the first ad and the last unit.",
+    "zh": "廣告到完售，全部包辦。"
   },
   "ps.buildBody": {
-    "en": "From the first teaser to the last unit, the site grows with the campaign and keeps your sales team in control.",
-    "zh": "從首波預告到最後一戶成交，網站隨行銷活動成長，讓銷售團隊隨時掌握進度。"
+    "en": "One team runs ads, registration, follow-up and releases, so your sales team only talks to qualified buyers.",
+    "zh": "廣告、登記、跟進、分批釋出由同一個團隊負責，銷售團隊只需要面對合格的買家。"
   },
   "ps.workTitle": {
     "en": "Pre-sale & development sites we've designed.",
@@ -374,8 +378,8 @@ export const industryTranslations: Record<string, Record<Lang, string>> = {
     "zh": "您的建案即將上市嗎？"
   },
   "ps.finalBody": {
-    "en": "Tell us about your timeline. You'll get a clear proposal and next steps.",
-    "zh": "告訴我們您的上市時程，我們會提供清楚的提案與下一步。"
+    "en": "Tell us your timeline and unit count. You'll get a clear plan and a quote for your project.",
+    "zh": "告訴我們上市時程和戶數，我們會提供清楚的規劃與建案報價。"
   },
   "rt.problem.1.title": {
     "en": "Leads go quiet",
@@ -410,12 +414,12 @@ export const industryTranslations: Record<string, Record<Lang, string>> = {
     "zh": "登記資料寄到一般信箱，卻沒有房型偏好標記，讓銷售團隊在開售首週忙於整理，而非成交。"
   },
   "ps.problem.2.title": {
-    "en": "Renderings without a story",
-    "zh": "效果圖缺乏完整故事"
+    "en": "Ad spend with no answers",
+    "zh": "廣告費花了，卻沒有答案"
   },
   "ps.problem.2.body": {
-    "en": "Beautiful images, but buyers still can't picture the neighbourhood, the floorplans or why this project.",
-    "zh": "圖片雖然精美，買家卻仍無法理解周邊生活、戶型規劃，以及選擇這個建案的理由。"
+    "en": "You pay for ads, but nobody can say which ones produced real registrations or buyers.",
+    "zh": "廣告一直在花，卻沒人說得出哪些帶來真正的登記和買家。"
   },
   "ps.problem.3.title": {
     "en": "Agents can't easily share it",
@@ -482,36 +486,36 @@ export const industryTranslations: Record<string, Record<Lang, string>> = {
     "zh": "依成交回饋每月優化"
   },
   "ps.build.1": {
+    "en": "Google and Meta ads for buyers and agents",
+    "zh": "鎖定買家與房仲的 Google 和 Meta 廣告"
+  },
+  "ps.build.2": {
+    "en": "VIP registration with unit-type tagging",
+    "zh": "依房型標記的 VIP 登記"
+  },
+  "ps.build.3": {
     "en": "Project website & teaser page",
     "zh": "建案網站與預告頁面"
   },
-  "ps.build.2": {
-    "en": "VIP registration funnel",
-    "zh": "VIP 登記流程"
-  },
-  "ps.build.3": {
+  "ps.build.4": {
     "en": "Floorplans & PDF downloads",
     "zh": "戶型平面圖與 PDF 下載"
-  },
-  "ps.build.4": {
-    "en": "Neighbourhood & amenities story",
-    "zh": "周邊生活與設施介紹"
   },
   "ps.build.5": {
     "en": "Automatic email follow-up for registrants",
     "zh": "登記者自動 email 跟進"
   },
   "ps.build.6": {
-    "en": "Lead routing to CRM & inbox",
-    "zh": "潛在客戶資料分派至 CRM 與信箱"
+    "en": "Leads routed to your sales team & CRM",
+    "zh": "名單分派到銷售團隊與 CRM"
   },
   "ps.build.7": {
     "en": "Bilingual EN / 中文",
     "zh": "英語／中文雙語網站"
   },
   "ps.build.8": {
-    "en": "Project branding & logo",
-    "zh": "建案品牌與標誌"
+    "en": "Weekly registration and ad report",
+    "zh": "每週登記與廣告報告"
   },
   "rt.process.1.title": {
     "en": "Find",
@@ -546,36 +550,36 @@ export const industryTranslations: Record<string, Record<Lang, string>> = {
     "zh": "哪些名單真的成交，回饋給廣告，每個月的廣告費都更有效。"
   },
   "ps.process.1.title": {
-    "en": "Discovery call",
-    "zh": "需求諮詢"
+    "en": "Plan",
+    "zh": "規劃"
   },
   "ps.process.1.body": {
-    "en": "Project, buyer profile, launch timeline and how your sales team handles leads.",
-    "zh": "了解建案、目標買家、上市時程，以及銷售團隊處理潛在客戶的方式。"
+    "en": "Buyer profile, unit mix, launch timeline and how your sales team handles leads.",
+    "zh": "目標買家、戶型組合、上市時程，以及銷售團隊如何處理名單。"
   },
   "ps.process.2.title": {
-    "en": "Custom design",
-    "zh": "客製設計"
+    "en": "Build",
+    "zh": "建置"
   },
   "ps.process.2.body": {
-    "en": "A homepage built around your renderings and brand. Once you approve it, we build the full site.",
-    "zh": "以建案效果圖與品牌為核心設計首頁，您確認後才開始完整建置。"
+    "en": "Teaser and VIP registration go live first, connected to your sales team. Or we plug them into your existing site.",
+    "zh": "預告頁和 VIP 登記先上線並接上銷售團隊，或直接接到你現有的網站。"
   },
   "ps.process.3.title": {
-    "en": "Build & launch",
-    "zh": "製作與上市"
+    "en": "Fill the list",
+    "zh": "填滿名單"
   },
   "ps.process.3.body": {
-    "en": "Teaser and registration go live first; floorplans and pricing follow at release.",
-    "zh": "先上線預告與登記頁面，正式開售時再推出戶型與價格資訊。"
+    "en": "Google and Meta ads bring in buyers and agents, tagged by unit type and followed up automatically.",
+    "zh": "Google 和 Meta 廣告帶進買家和房仲，依房型標記並自動跟進。"
   },
   "ps.process.4.title": {
     "en": "Through to sold out",
-    "zh": "全程支援至完售"
+    "zh": "全程到完售"
   },
   "ps.process.4.body": {
-    "en": "Updates for each phase, new releases and completion — on the same site.",
-    "zh": "在同一網站更新各階段、新一批單位釋出與交屋資訊。"
+    "en": "Weekly reports tune the ads, and floorplan and pricing releases happen on the same site.",
+    "zh": "每週報告回頭優化廣告，戶型與價格釋出都在同一個網站完成。"
   },
   "rt.article.realtor-websites-fail-to-generate-leads.title": {
     "en": "",

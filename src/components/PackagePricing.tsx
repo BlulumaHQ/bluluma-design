@@ -31,6 +31,7 @@ export function PlanPrice({ variant, size = "lg" }: { variant: IndustryVariant; 
   const p = PACKAGES[variant];
   const tx = (b: Bi) => (zh ? b.zh : b.en);
   const big = size === "lg" ? "text-4xl md:text-5xl" : "text-3xl";
+  if (p.quoteOnly) return <div className={`${big} font-extrabold text-foreground`}>{zh ? "依建案報價" : "Custom quote"}</div>;
   return (
     <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 text-foreground">
       <span className="inline-flex items-baseline gap-2 whitespace-nowrap">
