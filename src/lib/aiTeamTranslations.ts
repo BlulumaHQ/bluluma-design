@@ -74,6 +74,8 @@ export const aiTeamTranslations: Record<string, Record<Lang, string>> = {
   'ait.proof.s3': { en: 'AI departments', zh: '個 AI 部門' },
   'ait.proof.s4': { en: 'AI employees', zh: '位 AI 員工' },
   'ait.proof.link': { en: 'Meet Sony →', zh: '認識 Sony →' },
+  'ait.proof.shot.alt': { en: 'Bluluma HQ AI office dashboard: 35 AI employees at their desks across 10 departments, from research and marketing to sales, support and finance', zh: 'Bluluma HQ AI 辦公室畫面：35 位 AI 員工分布在研發、行銷、業務、客服、財務等 10 個部門' },
+  'ait.proof.shot.caption': { en: 'Inside Bluluma HQ, our AI office. Client details hidden; figures are illustrative.', zh: 'Bluluma HQ 裡的 AI 辦公室。已隱藏客戶資料，數字為示意。' },
 
   // Process
   'ait.process.title': { en: 'How it works', zh: '合作流程' },

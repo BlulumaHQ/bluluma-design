@@ -1,3 +1,4 @@
+import SiteBrowserFrame from '@/components/SiteBrowserFrame';
 import { Link } from 'react-router-dom';
 import { IconReceptionist as PhoneCall, IconSales as Users, IconMarketing as Megaphone, IconAssistant as FileText, IconManager as LayoutDashboard, IconArrow as ArrowRight, IconCheck as Check, IconFound as Search, IconWin as UserCheck, IconServe as HeartHandshake, IconOffice as BarChart3, IconCheck as CheckIcon } from '@/components/BrandIcons';
 import { useLang } from '@/lib/i18n';
@@ -121,6 +122,19 @@ export default function Home() {
           <div><dt>35</dt><dd>{t('ait.proof.s4')}</dd></div>
         </dl>
         <Button asChild variant="link" className="home-text-link"><Link to="/agency">{t('ait.proof.link')}</Link></Button>
+      </Reveal>
+    </div>
+    <div className="site-container">
+      <Reveal delay={150}>
+        <figure className="ait-proof-shot">
+          <SiteBrowserFrame>
+            <img src="/images/home/bluluma-ai-team-office-dashboard.webp"
+              srcSet="/images/home/bluluma-ai-team-office-dashboard-sm.webp 800w, /images/home/bluluma-ai-team-office-dashboard.webp 1600w"
+              sizes="(max-width: 1200px) 100vw, 1200px" width={1600} height={938}
+              alt={t('ait.proof.shot.alt')} loading="lazy" decoding="async" />
+          </SiteBrowserFrame>
+          <figcaption>{t('ait.proof.shot.caption')}</figcaption>
+        </figure>
       </Reveal>
     </div></section>
 
