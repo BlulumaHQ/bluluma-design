@@ -59,30 +59,30 @@ export const PACKAGES: Record<IndustryVariant, IndustryPackage> = {
   },
   realtor: {
     setup: "$1,288",
-    monthly: "$68",
+    monthly: "$98",
     monthlyNote: { en: "12-month plan", zh: "12 個月方案" },
-    name: { en: "Realtor Plan", zh: "房仲方案" },
+    name: { en: "Lead-to-Close Essentials", zh: "一條龍獲客 Essentials" },
     highlights: [
-      { en: "Custom design, not a template", zh: "客製設計，不是套版" },
-      { en: "CREA DDF® listings that update themselves", zh: "CREA DDF® 房源自動更新" },
-      { en: "Pre-sale listings and sold homes, auto-posted", zh: "預售房源與成交物件自動發佈" },
-      { en: "Fully managed — you never log in", zh: "全程代管，你完全不用登入" },
+      { en: "Your own website with live CREA DDF® listings", zh: "個人網站＋CREA DDF® 房源自動更新" },
+      { en: "Home Match questionnaire that captures buyers", zh: "Home Match 問卷，接住每位買家" },
+      { en: "Housvis AI CRM follows up for you", zh: "Housvis AI CRM 自動幫你跟進" },
+      { en: "Hosting, care and updates — one bill", zh: "主機、維護與更新，一個月費全包" },
     ],
     launch: [
-      { en: "Custom personal-brand design", zh: "客製個人品牌設計" },
+      { en: "Custom personal-brand website", zh: "客製個人品牌網站" },
       { en: "CREA DDF® auto-listings, synced daily", zh: "CREA DDF® 自動房源，每日同步" },
+      { en: "Home Match questionnaire and landing page", zh: "Home Match 問卷與 landing page" },
+      { en: "Housvis AI CRM set up with your contacts", zh: "Housvis AI CRM 建置，匯入你的聯絡人" },
       { en: "Sold listings move to Sold automatically", zh: "成交物件自動移至「已售出」" },
-      { en: "Pre-sale listing manager for projects not on CREA", zh: "預售房源管理，放上 CREA 沒有的建案" },
-      { en: "Lead forms with instant auto-reply", zh: "詢問表單即時自動回覆" },
       { en: "Mobile-first build, tested on every device", zh: "行動裝置優先，各種裝置完整測試" },
     ],
     monthlyItems: [
+      { en: "Housvis AI CRM and follow-up", zh: "Housvis AI CRM 與自動跟進" },
       { en: "Hosting, SSL, backups and security updates", zh: "主機代管、SSL、備份與安全更新" },
       { en: "CREA DDF® sync monitoring", zh: "CREA DDF® 同步監控" },
-      { en: "Pre-sale and sold listing updates", zh: "預售與成交物件更新" },
       { en: "Up to 30 minutes of content updates", zh: "每月最多 30 分鐘內容更新" },
     ],
-    term: { en: "12-month plan, then month-to-month. SEO available as an add-on.", zh: "12 個月方案，之後按月續約。SEO 可另外加購。" },
+    term: { en: "12-month plan, then month-to-month. Google and Meta ads are in the Growth plan.", zh: "12 個月方案，之後按月續約。Google 與 Meta 廣告在 Growth 方案。" },
     href: "/real-estate",
   },
   presale: {
@@ -140,4 +140,58 @@ export const CUSTOM_QUOTE_ITEMS: Bi[] = [
   { en: "Google Ads and Meta Ads management", zh: "Google Ads 與 Meta 廣告代操" },
   { en: "Social media management and video", zh: "社群媒體經營與影片製作" },
   { en: "Businesses outside our three industries", zh: "三大產業以外的其他行業" },
+];
+
+/** Realtor Lead-to-Close plans (Dec 2026). Essentials mirrors PACKAGES.realtor. */
+export interface RealtorPlan {
+  id: "connect" | "essentials" | "growth";
+  name: Bi;
+  fit: Bi;
+  setup: string;
+  monthly: string;
+  items: Bi[];
+  featured?: boolean;
+}
+
+export const REALTOR_PLANS: RealtorPlan[] = [
+  {
+    id: "connect",
+    name: { en: "Connect", zh: "Connect 串接" },
+    fit: { en: "Keep your current website", zh: "保留你現在的網站" },
+    setup: "$488",
+    monthly: "$98",
+    items: [
+      { en: "Home Match landing page on your own domain", zh: "你自己網域上的 Home Match landing page" },
+      { en: "Button or embed added to your current site", zh: "在現有網站加按鈕或嵌入問卷" },
+      { en: "Your existing contact form connected to Housvis", zh: "現有網站的聯絡表單接進 Housvis" },
+      { en: "Housvis AI CRM", zh: "Housvis AI CRM" },
+    ],
+  },
+  {
+    id: "essentials",
+    name: { en: "Essentials", zh: "Essentials 基本" },
+    fit: { en: "Website and CRM in one bill", zh: "網站和 CRM 一個月費" },
+    setup: PACKAGES.realtor.setup,
+    monthly: PACKAGES.realtor.monthly,
+    items: [
+      { en: "Personal website with live CREA DDF® listings", zh: "個人網站＋CREA DDF® 房源自動更新" },
+      { en: "Home Match questionnaire", zh: "Home Match 問卷" },
+      { en: "Housvis AI CRM", zh: "Housvis AI CRM" },
+      { en: "Hosting, care and updates", zh: "主機、維護與更新" },
+    ],
+  },
+  {
+    id: "growth",
+    name: { en: "Growth", zh: "Growth 成長" },
+    fit: { en: "We bring you the buyers", zh: "我們幫你把買家帶進來" },
+    setup: "$1,888",
+    monthly: "$388",
+    featured: true,
+    items: [
+      { en: "Everything in Essentials", zh: "包含 Essentials 全部" },
+      { en: "Google and Meta ads, managed", zh: "Google 和 Meta 廣告代管" },
+      { en: "Dedicated landing pages", zh: "專屬 landing page" },
+      { en: "Monthly tuning from closing feedback", zh: "依成交回饋每月優化" },
+    ],
+  },
 ];

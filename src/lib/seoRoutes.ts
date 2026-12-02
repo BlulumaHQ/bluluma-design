@@ -31,7 +31,7 @@ export const seoRoutes: RouteMeta[] = [
     updated: "2026-11-23",
     en: {
       title: "Dental & Medical Clinic Website Design Vancouver | Bluluma",
-      description: "Get a free homepage concept for your dental or orthodontic clinic, designed by hand in 2 business days. Clinic websites with booking and local SEO in Vancouver.",
+      description: "Get a free homepage concept for your dental or orthodontic clinic, designed by hand in 2 business days. Clinic websites with booking and local SEO from $1,688 setup.",
     },
     zh: {
       title: "溫哥華牙醫與醫療診所網站設計｜Bluluma",
@@ -41,14 +41,14 @@ export const seoRoutes: RouteMeta[] = [
   {
     path: "/real-estate",
     priority: 0.9,
-    updated: "2026-11-21",
+    updated: "2026-12-02",
     en: {
-      title: "Vancouver Realtor Website Design with CREA Listings | Bluluma",
-      description: "Custom REALTOR® websites with CREA DDF® listings that update themselves, auto-posted sold homes and pre-sale listings. $1,288 setup + $68/month, fully managed.",
+      title: "Realtor Lead-to-Close System: Ads, Website & AI CRM | Bluluma",
+      description: "Ads that reach buyers moving to Vancouver, a CREA-powered website and the Housvis AI CRM in one system. From $488 setup + $98/month, fully managed.",
     },
     zh: {
-      title: "溫哥華房仲網站設計・CREA 房源自動同步｜Bluluma",
-      description: "客製 REALTOR® 個人品牌網站，CREA DDF® 房源自動更新、成交物件自動發佈。建置費 $1,288＋每月 $68，全程代管。",
+      title: "房仲一條龍獲客系統：廣告、網站、AI CRM｜Bluluma",
+      description: "廣告找到準備搬來溫哥華的買家、CREA 房源網站接住名單、Housvis AI CRM 跟進到成交。建置費 $488 起＋每月 $98，全程代管。",
     },
   },
   {
@@ -231,14 +231,14 @@ export const seoRoutes: RouteMeta[] = [
   {
     path: "/pricing",
     priority: 0.6,
-    updated: "2026-11-19",
+    updated: "2026-12-02",
     en: {
       title: "Website Design Pricing for Clinics, Realtors & Developers | Bluluma",
-      description: "Clear plans by industry: clinics $1,688 + $149/mo, Realtors $1,288 + $68/mo, pre-sale projects from $6,888. Other projects get a custom quote.",
+      description: "Clear plans by industry: clinics $1,688 + $149/mo, Realtors from $488 + $98/mo, pre-sale projects from $6,888. Other projects get a custom quote.",
     },
     zh: {
       title: "網站設計價格｜診所、房仲與建商方案｜Bluluma",
-      description: "各產業方案價格公開：診所 $1,688＋每月 $149、房仲 $1,288＋每月 $68、預售建案 $6,888 起。其他專案依需求報價。",
+      description: "各產業方案價格公開：診所 $1,688＋每月 $149、房仲 $488 起＋每月 $98、預售建案 $6,888 起。其他專案依需求報價。",
     },
   },
   {
