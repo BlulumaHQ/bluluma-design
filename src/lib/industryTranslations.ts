@@ -247,7 +247,7 @@ export const industryTranslations: Record<string, Record<Lang, string>> = {
   },
   "rt.buildTitle": {
     "en": "Everything it takes to turn strangers into clients.",
-    "zh": "從陌生人到客戶，一次到位。"
+    "zh": "獲客到成交，一次到位。"
   },
   "rt.buildBody": {
     "en": "One team runs the whole pipeline, so nothing falls between your website company, your CRM and your ad agency.",
