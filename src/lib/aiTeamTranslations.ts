@@ -64,7 +64,7 @@ export const aiTeamTranslations: Record<string, Record<Lang, string>> = {
   'ait.team.5.body': { en: 'Know your numbers in one minute. A morning report on your phone shows what happened and what needs your approval.', zh: '一分鐘掌握公司狀況。每天早上手機收到晨報：發生了什麼、哪些事需要你批准。' },
 
   // Proof
-  'ait.proof.title': { en: 'We run our own company this way.', zh: '我們自己的公司就是這樣運作的。' },
+  'ait.proof.title': { en: 'We run our own company this way.', zh: '我們自己的公司\u200b就是這樣運作的。' },
   'ait.proof.body': {
     en: 'Bluluma is run by one founder, Sony Lin, with an AI team handling support, marketing, research, quality checks and bookkeeping across 10+ brands, including companies run entirely by AI. What we set up for you is what we use every day.',
     zh: 'Bluluma 由創辦人 Sony Lin 一個人經營，客服、行銷、研發、品管和記帳都交給 AI 團隊，橫跨 10 個以上的品牌，其中包括完全由 AI 經營的公司。我們幫你建的系統，就是我們自己每天在用的。',

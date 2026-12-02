@@ -48,7 +48,8 @@ function TeamDashboard() {
 }
 
 export default function Home() {
-  const { t } = useLang();
+  const { t, lang } = useLang();
+  const shotLang = lang === 'zh' ? 'zh' : 'en';
   const { items } = usePortfolioFeed();
   const sites = useMemo(() => selectHomepageProjects(items).slice(0, 3), [items]);
   return <div className="home-page industry-theme ait-page">
@@ -128,8 +129,8 @@ export default function Home() {
       <Reveal delay={150}>
         <figure className="ait-proof-shot">
           <SiteBrowserFrame>
-            <img src="/images/home/bluluma-ai-team-office-dashboard.webp"
-              srcSet="/images/home/bluluma-ai-team-office-dashboard-sm.webp 800w, /images/home/bluluma-ai-team-office-dashboard.webp 1600w"
+            <img src={`/images/home/bluluma-ai-team-office-dashboard-${shotLang}.webp`}
+              srcSet={`/images/home/bluluma-ai-team-office-dashboard-${shotLang}-sm.webp 800w, /images/home/bluluma-ai-team-office-dashboard-${shotLang}.webp 1600w`}
               sizes="(max-width: 1200px) 100vw, 1200px" width={1600} height={938}
               alt={t('ait.proof.shot.alt')} loading="lazy" decoding="async" />
           </SiteBrowserFrame>
