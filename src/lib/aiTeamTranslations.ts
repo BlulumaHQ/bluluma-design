@@ -9,7 +9,7 @@ export const aiTeamTranslations: Record<string, Record<Lang, string>> = {
   'nav.consult': { en: 'Free Consultation', zh: '免費諮詢' },
 
   // Hero
-  'ait.hero.eyebrow': { en: 'AI TEAM FOR ONE-PERSON COMPANIES', zh: '一人公司的 AI 團隊' },
+  'ait.hero.eyebrow': { en: 'AI DEPARTMENTS FOR SOLO BUSINESS', zh: '一人公司的 AI 部門' },
   'ait.hero.title1': { en: 'More customers. Fewer hours.', zh: '多接客人、少做雜事，' },
   'ait.hero.title2': { en: 'No new hires.', zh: '不用請人。' },
   'ait.hero.body': { en: 'Bluluma builds an AI team for one-person companies. It answers every call, follows up every lead, posts your marketing and keeps your books — so you win more business without working longer or hiring staff.', zh: 'Bluluma 幫一人公司建立 AI 團隊：每通電話都接、每個客人都跟進、行銷照常發、帳目自動整理。不用加班，也不用請人，生意照樣變多。' },
