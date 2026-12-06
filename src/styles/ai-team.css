@@ -289,3 +289,18 @@ html[lang^="zh"] .ait-hero h1 span { white-space: nowrap; }
 
 /* Chinese proof title breaks only at the marked phrase (U+200B in the string) */
 :lang(zh) .ait-proof .home-h2 { word-break: keep-all; overflow-wrap: normal; }
+
+/* Hero "I am…" role selector */
+.ait-roles { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 22px; }
+.ait-roles-label { font-size: 14px; font-weight: 600; color: hsl(var(--dark-muted)); margin-right: 4px; }
+.ait-role { font: inherit; font-size: 13px; font-weight: 600; padding: 7px 12px; border-radius: 999px; border: 1px solid hsl(var(--site-control-border)); background: transparent; color: hsl(var(--dark-fg)); cursor: pointer; transition: background .2s, border-color .2s, color .2s; }
+.ait-role:hover { border-color: hsl(var(--site-blue-light)); }
+.ait-role[aria-pressed="true"] { background: hsl(var(--dark-fg)); border-color: hsl(var(--dark-fg)); color: hsl(var(--dark-bg)); }
+.ait-role:focus-visible { outline: 2px solid hsl(var(--site-blue-light)); outline-offset: 2px; }
+.ait-role-body { animation: ait-in .4s ease both; }
+@media (max-width: 760px) {
+  .ait-roles { flex-wrap: nowrap; overflow-x: auto; margin-left: -20px; margin-right: -20px; padding: 0 20px 4px; scrollbar-width: none; }
+  .ait-roles::-webkit-scrollbar { display: none; }
+  .ait-role { flex: none; font-size: 13px; padding: 7px 14px; }
+  .ait-roles-label { flex: none; }
+}

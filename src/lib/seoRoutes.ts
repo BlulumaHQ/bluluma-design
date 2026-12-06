@@ -15,14 +15,14 @@ export const seoRoutes: RouteMeta[] = [
   {
     path: "/",
     priority: 1.0,
-    updated: "2026-12-03",
+    updated: "2026-12-06",
     en: {
       title: "AI Departments for Solo Business — Automate Your Business | Bluluma",
-      description: "More customers, fewer hours, no new hires. Bluluma builds an AI team for one-person companies: calls answered, leads followed up, marketing posted, books kept. Free consultation.",
+      description: "More customers, fewer hours, no new hires. Bluluma builds an AI team for one-person companies: calls answered, leads followed up, marketing posted, books kept. Also for owners with staff, clinics, Realtors and developers. Free consultation.",
     },
     zh: {
       title: "一人公司的 AI 部門・幫你的公司自動化｜Bluluma",
-      description: "多接客人、少做雜事、不用請人。Bluluma 幫一人公司建立 AI 團隊：接電話、跟進客人、發行銷貼文、整理帳目。免費諮詢。",
+      description: "多接客人、少做雜事、不用請人。Bluluma 幫一人公司建立 AI 團隊：接電話、跟進客人、發行銷貼文、整理帳目。也服務有員工的老闆、診所、房地產經紀和建商。免費諮詢。",
     },
   },
   {

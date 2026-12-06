@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { IconReceptionist as PhoneCall, IconSales as Users, IconMarketing as Megaphone, IconAssistant as FileText, IconManager as LayoutDashboard, IconArrow as ArrowRight, IconCheck as Check, IconFound as Search, IconWin as UserCheck, IconServe as HeartHandshake, IconOffice as BarChart3, IconCheck as CheckIcon } from '@/components/BrandIcons';
 import { useLang } from '@/lib/i18n';
 import HomeTestimonials from '@/components/HomeTestimonials';
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import FeedPortfolioCard from '@/components/FeedPortfolioCard';
 import { usePortfolioFeed } from '@/lib/portfolioFeed';
 import { selectHomepageProjects } from '@/lib/homepagePortfolio';
@@ -25,16 +25,22 @@ const TEAM = [
 
 const JOURNEY = [Search, UserCheck, HeartHandshake, BarChart3];
 
-function TeamDashboard() {
+/** Hero "I am…" selector: swaps hero copy, dashboard stats and the second CTA per visitor type. */
+const ROLES = ['solo', 'owner', 'clinic', 'realtor', 'presale'] as const;
+type Role = typeof ROLES[number];
+const ROLE_LINK: Record<Role, string> = { solo: '#ai-team', owner: '#ai-team', clinic: '/healthcare', realtor: '/real-estate', presale: '/presale' };
+const ROLE_CONSULT: Record<Role, string> = { solo: '/consultation', owner: '/consultation?team=owner', clinic: '/consultation?team=owner', realtor: '/consultation', presale: '/consultation?team=owner' };
+
+function TeamDashboard({ role }: { role: Role }) {
   const { t } = useLang();
   return (
     <div className="ait-dash" role="img" aria-label={t('ait.dash.aria')}>
       <div className="ait-dash-bar"><i /><i /><i /><span>{t('ait.dash.title')}</span><em><b />{t('ait.dash.live')}</em></div>
       <ul className="ait-dash-rows">
         {TEAM.map((m, i) => (
-          <li key={i} className={`ait-tone-${m.tone}`} style={{ animationDelay: `${0.15 + i * 0.12}s` }}>
+          <li key={`${role}-${i}`} className={`ait-tone-${m.tone}`} style={{ animationDelay: `${0.15 + i * 0.12}s` }}>
             <span className="ait-dash-avatar"><m.icon size={26} /></span>
-            <span className="ait-dash-text"><strong>{t(`ait.dash.r${i + 1}.role`)}</strong><small>{t(`ait.dash.r${i + 1}.stat`)}</small></span>
+            <span className="ait-dash-text"><strong>{t(`ait.dash.r${i + 1}.role`)}</strong><small>{t(role === 'solo' ? `ait.dash.r${i + 1}.stat` : `role.${role}.r${i + 1}`)}</small></span>
             <Check size={16} className="ait-dash-check" />
           </li>
         ))}
@@ -49,6 +55,7 @@ function TeamDashboard() {
 
 export default function Home() {
   const { t, lang } = useLang();
+  const [role, setRole] = useState<Role>('solo');
   const shotLang = lang === 'zh' ? 'zh' : 'en';
   const { items } = usePortfolioFeed();
   const sites = useMemo(() => selectHomepageProjects(items).slice(0, 3), [items]);
@@ -57,15 +64,21 @@ export default function Home() {
       <div className="site-container ait-hero-grid">
         <div className="ait-hero-copy">
           <span className="site-eyebrow">{t('ait.hero.eyebrow')}</span>
+          <div className="ait-roles" role="group" aria-label={t('role.label')}>
+            <span className="ait-roles-label">{t('role.label')}</span>
+            {ROLES.map(r => <button key={r} type="button" className="ait-role" aria-pressed={role === r} onClick={() => setRole(r)}>{t(`role.${r}`)}</button>)}
+          </div>
           <h1>{t('ait.hero.title1')}<br /><span>{t('ait.hero.title2')}</span></h1>
-          <p>{t('ait.hero.body')}</p>
+          <p key={role} className="ait-role-body">{t(role === 'solo' ? 'ait.hero.body' : `role.${role}.body`)}</p>
           <div className="ait-hero-actions">
-            <Button asChild variant="siteLight"><Link to="/consultation">{t('ait.hero.cta')}</Link></Button>
-            <a href="#ai-team" className="ait-hero-link">{t('ait.hero.cta2')} <ArrowRight size={16} /></a>
+            <Button asChild variant="siteLight"><Link to={ROLE_CONSULT[role]}>{t('ait.hero.cta')}</Link></Button>
+            {ROLE_LINK[role].startsWith('#')
+              ? <a href={ROLE_LINK[role]} className="ait-hero-link">{t(role === 'solo' ? 'ait.hero.cta2' : `role.${role}.cta2`)} <ArrowRight size={16} /></a>
+              : <Link to={ROLE_LINK[role]} className="ait-hero-link">{t(`role.${role}.cta2`)} <ArrowRight size={16} /></Link>}
           </div>
           <small className="ait-hero-note">{t('ait.hero.note')}</small>
         </div>
-        <TeamDashboard />
+        <TeamDashboard role={role} />
       </div>
     </section>
 
