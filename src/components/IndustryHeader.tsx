@@ -17,6 +17,7 @@ const INDUSTRIES = [
   { path: "/healthcare", key: "hc.healthcare" },
   { path: "/real-estate", key: "ind.realtors" },
   { path: "/presale", key: "ind.developers" },
+  { path: "/accounting", key: "ind.accounting" },
 ];
 
 const IndustryHeader = ({ dotColor, anchors, cta }: Props) => {

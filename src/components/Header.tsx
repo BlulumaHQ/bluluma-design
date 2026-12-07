@@ -5,7 +5,7 @@ import { useLang } from '@/lib/i18n';
 import { Button } from './ui/button';
 import { Sheet, SheetContent, SheetTrigger, SheetTitle } from './ui/sheet';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from './ui/dropdown-menu';
-const industries = [{ to: '/portfolio', key: 'work.tab.websites' }, { to: '/branding', key: 'nav.branding' }, { to: '/healthcare', key: 'hc.healthcare' }, { to: '/real-estate', key: 'ind.realtors' }, { to: '/presale', key: 'ind.developers' }, { to: '/proposal', key: 'nav.websiteServices' }];
+const industries = [{ to: '/portfolio', key: 'work.tab.websites' }, { to: '/branding', key: 'nav.branding' }, { to: '/healthcare', key: 'hc.healthcare' }, { to: '/real-estate', key: 'ind.realtors' }, { to: '/presale', key: 'ind.developers' }, { to: '/accounting', key: 'ind.accounting' }, { to: '/proposal', key: 'nav.websiteServices' }];
 const links = [{ to: '/', key: 'nav.aiTeam' }, { to: '/services', key: 'nav.services' }, { to: '/insights', key: 'nav.insights' }, { to: '/consultation', key: 'nav.contact' }];
 export default function Header() {
   const { lang, setLang, t } = useLang();

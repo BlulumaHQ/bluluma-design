@@ -30,6 +30,7 @@ import NotFound from "./pages/NotFound";
 import Realtor from "./pages/Realtor";
 import Dentist from "./pages/Dentist";
 import Presale from "./pages/Presale";
+import Accounting from "./pages/Accounting";
 import PortfolioDetail from "./pages/PortfolioDetail";
 import PageLoader from "./components/PageLoader";
 import { portfolioCategoryRedirects } from "./lib/portfolioRedirects";
@@ -89,6 +90,7 @@ export const AppContent = () => (
       <Route path="/real-estate" element={<Realtor />} />
       <Route path="/presale" element={<Presale />} />
       <Route path="/healthcare" element={<Dentist />} />
+      <Route path="/accounting" element={<Accounting />} />
       {/* Permanent redirects from old industry URLs */}
       <Route path="/realtor" element={<Navigate to="/real-estate" replace />} />
       <Route path="/dentist" element={<Navigate to="/healthcare" replace />} />
