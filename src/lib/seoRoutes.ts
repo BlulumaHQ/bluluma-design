@@ -65,6 +65,19 @@ export const seoRoutes: RouteMeta[] = [
     },
   },
   {
+    path: "/accounting",
+    priority: 0.9,
+    updated: "2026-12-07",
+    en: {
+      title: "AI Automation for Accounting Firms: Document Chasing & Bilingual Replies | Bluluma",
+      description: "Automatic document chasing, receipt capture, bilingual AI email drafts and deadline reminders, set up in your own accounts. Free guide: 5 AI tools for accounting firms.",
+    },
+    zh: {
+      title: "會計事務所 AI 自動化：自動催件、中英回信草稿｜Bluluma",
+      description: "自動催件、收據辨識、中英雙語 AI 回信草稿和截止日提醒，裝在你自己的帳號裡。免費下載《會計事務所的 5 個 AI 工具》指南。",
+    },
+  },
+  {
     path: "/portfolio",
     priority: 0.8,
     en: {
