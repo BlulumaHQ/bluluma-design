@@ -1,0 +1,26 @@
+/* Homepage accents: title type, keyword marquee, horizontal AI team. */
+.home-page .ait-hero h1, .home-page .home-h2 { font-family: 'Inter Tight', 'Inter', 'Noto Sans TC', sans-serif; letter-spacing: -0.035em; }
+.home-page .ait-hero h1 { font-weight: 700; }
+.home-page .ait-hero h1 span { font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-weight: 400; letter-spacing: -0.01em; }
+:lang(zh) .ait-hero h1 span { font-family: 'Noto Serif TC', serif; font-style: normal; font-weight: 700; }
+:lang(zh) .ait-hero h1, :lang(zh) .home-page .home-h2 { letter-spacing: 0; }
+
+/* Marquee */
+.hm-marquee { overflow: hidden; padding: 40px 0; background: hsl(var(--background)); border-bottom: 1px solid hsl(var(--border)); }
+.hm-marquee-row { display: flex; width: max-content; white-space: nowrap; animation: hm-marquee 36s linear infinite; }
+.hm-marquee-row span { font-family: 'Inter Tight', 'Inter', 'Noto Sans TC', sans-serif; font-weight: 700; font-size: clamp(40px, 6vw, 96px); line-height: 1.05; letter-spacing: -0.04em !important; color: hsl(var(--foreground)); padding-right: .4em; }
+.hm-marquee-row span.is-outline { color: transparent; -webkit-text-stroke: 1px hsl(var(--foreground) / .45); font-family: 'Instrument Serif', 'Noto Serif TC', serif; font-style: italic; font-weight: 400; letter-spacing: -0.01em !important; }
+.hm-marquee-row b { font-size: .35em; vertical-align: middle; margin-left: .4em; color: hsl(var(--primary)); font-weight: 400; -webkit-text-stroke: 0; }
+.hm-marquee:hover .hm-marquee-row { animation-play-state: paused; }
+@keyframes hm-marquee { to { transform: translateX(-50%); } }
+
+/* AI team: one row of cards that slides sideways while pinned (desktop) */
+.hm-team { overflow: hidden; }
+.hm-team-track { display: flex; gap: 20px; width: max-content; padding: 44px max(24px, calc((100vw - 1200px) / 2)) 0; }
+.hm-team-card { position: relative; width: clamp(300px, 28vw, 380px); flex: 0 0 auto; min-height: 340px; }
+.hm-team-num { position: absolute; top: 20px; right: 24px; font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-size: 56px; line-height: 1; color: hsl(var(--foreground) / .12); }
+@media (max-width: 1023px) {
+  .hm-team-track { width: auto; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 12px; }
+  .hm-team-card { width: 80vw; scroll-snap-align: start; min-height: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .hm-marquee-row { animation: none; } }

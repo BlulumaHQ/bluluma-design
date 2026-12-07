@@ -12,6 +12,9 @@ import CostCalculator from '@/components/CostCalculator';
 import { SONY_PHOTO } from '@/components/MeetSony';
 import { IndustryReveal as Reveal } from '@/components/IndustryReveal';
 import { Button } from '@/components/ui/button';
+import HomeMarquee from '@/components/HomeMarquee';
+import { useHomeMotion } from '@/hooks/useHomeMotion';
+import '@/styles/home-motion.css';
 
 const TIMEBACK = ['one-person-business-owner-leaving-studio-early', 'small-business-owner-client-meeting-cafe', 'business-owner-weekend-with-kids-seawall'];
 
@@ -59,7 +62,8 @@ export default function Home() {
   const shotLang = lang === 'zh' ? 'zh' : 'en';
   const { items } = usePortfolioFeed();
   const sites = useMemo(() => selectHomepageProjects(items).slice(0, 3), [items]);
-  return <div className="home-page industry-theme ait-page">
+  const root = useHomeMotion(lang);
+  return <div ref={root} className="home-page industry-theme ait-page">
     <section className="ait-hero site-dark">
       <div className="site-container ait-hero-grid">
         <div className="ait-hero-copy">
@@ -84,15 +88,17 @@ export default function Home() {
 
     <section className="home-trust"><div className="site-container"><span>{t('home.trust')}</span><p>Tsai Orthodontics <i>·</i> Eric Kim Realty <i>·</i> TTOP Chicken <i>·</i> K. Chen Construction <i>·</i> Bisou Hair Salon</p></div></section>
 
+    <HomeMarquee />
+
     <section className="home-section" id="cost"><div className="site-container">
       <Reveal><h2 className="home-h2 ait-lines">{t('calc.title')}</h2><p className="home-section-description">{t('calc.body')}</p></Reveal>
       <Reveal delay={100}><CostCalculator /></Reveal>
     </div></section>
 
-    <section className="home-section home-soft" id="ai-team"><div className="site-container">
-      <Reveal><h2 className="home-h2">{t('ait.team.title')}</h2><p className="home-section-description">{t('ait.team.body')}</p></Reveal>
-      <div className="ait-team-grid">{TEAM.map((m, i) => <Reveal key={i} delay={i * 60}><article className={`home-card ait-team-card ait-tone-${m.tone}`}><span className="ait-big-icon"><m.icon size={42} /></span><h3>{t(`ait.team.${i + 1}.title`)}</h3><p>{t(`ait.team.${i + 1}.body`)}</p></article></Reveal>)}</div>
-    </div></section>
+    <section className="home-section home-soft hm-team" id="ai-team">
+      <div className="site-container"><h2 className="home-h2">{t('ait.team.title')}</h2><p className="home-section-description">{t('ait.team.body')}</p></div>
+      <div className="hm-team-track">{TEAM.map((m, i) => <article key={i} className={`home-card ait-team-card hm-team-card ait-tone-${m.tone}`}><span className="hm-team-num">0{i + 1}</span><span className="ait-big-icon"><m.icon size={42} /></span><h3>{t(`ait.team.${i + 1}.title`)}</h3><p>{t(`ait.team.${i + 1}.body`)}</p></article>)}</div>
+    </section>
 
     <section className="home-section" id="time-back"><div className="site-container">
       <Reveal><h2 className="home-h2 ait-lines">{t('tb.title')}</h2><p className="home-section-description">{t('tb.body')}</p></Reveal>

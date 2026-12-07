@@ -8,7 +8,7 @@ import { LangProvider } from "@/lib/i18n";
 import { ZH_PREFIX, langFromPath } from "@/lib/locale";
 import LocaleHead from "./components/LocaleHead";
 import Layout from "./components/Layout";
-import Home from "./pages/HomeMotion";
+import Home from "./pages/Home";
 import Work from "./pages/Work";
 import { CaseStudyList, CaseStudyDetail } from "./pages/CaseStudies";
 import { IndustriesList, IndustryDetail } from "./pages/Industries";
