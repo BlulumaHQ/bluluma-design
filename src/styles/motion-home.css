@@ -230,7 +230,7 @@
 .mh-light .mh-legacy h2, .mh-light .mh-legacy h3 { color: var(--mh-ink); }
 
 /* Header goes dark over the motion homepage */
-body:has(.mh) .site-header { background: rgba(8, 9, 13, .72); border-color: rgba(238, 236, 231, .1); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+body:has(.mh) .site-header { background: #08090d; border-color: rgba(238, 236, 231, .1); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
 body:has(.mh) .site-header .site-logo-full { content: url(/images/bluluma-logo-on-dark.svg); }
 body:has(.mh) .site-header .site-nav-link, body:has(.mh) .site-header .site-languages, body:has(.mh) .site-header .site-languages button, body:has(.mh) .site-header .site-mobile-trigger { color: #eeece7; }
 body:has(.mh) .site-header .site-nav-link[aria-current="page"] { color: #7fa2ec; }
