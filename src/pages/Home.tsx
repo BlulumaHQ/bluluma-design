@@ -90,6 +90,21 @@ export default function Home() {
 
     <HomeMarquee />
 
+    <section className="home-section" id="work-with-sony"><div className="site-container ait-proof">
+      <Reveal className="ait-proof-photo"><img src={SONY_PHOTO} alt={t('sony.alt')} width={800} height={800} loading="lazy" decoding="async" /></Reveal>
+      <Reveal delay={100}>
+        <h2 className="home-h2">{t('ait.proof.title')}</h2>
+        <p className="home-section-description">{t('ait.proof.body')}</p>
+        <dl className="ait-proof-stats">
+          <div><dt>500+</dt><dd>{t('ait.proof.s1')}</dd></div>
+          <div><dt>20+</dt><dd>{t('ait.proof.s2')}</dd></div>
+          <div><dt>1</dt><dd>{t('ait.proof.s3')}</dd></div>
+          <div><dt>10+</dt><dd>{t('ait.proof.s4')}</dd></div>
+        </dl>
+        <Button asChild variant="link" className="home-text-link"><Link to="/agency">{t('ait.proof.link')}</Link></Button>
+      </Reveal>
+    </div></section>
+
     <section className="home-section" id="cost"><div className="site-container">
       <Reveal><h2 className="home-h2 ait-lines">{t('calc.title')}</h2><p className="home-section-description">{t('calc.body')}</p></Reveal>
       <Reveal delay={100}><CostCalculator /></Reveal>
@@ -98,6 +113,22 @@ export default function Home() {
     <section className="home-section home-soft hm-team" id="ai-team">
       <div className="site-container"><h2 className="home-h2">{t('ait.team.title')}</h2><p className="home-section-description">{t('ait.team.body')}</p></div>
       <div className="hm-team-track">{TEAM.map((m, i) => <article key={i} className={`home-card ait-team-card hm-team-card ait-tone-${m.tone}`}><span className="hm-team-num">0{i + 1}</span><span className="ait-big-icon"><m.icon size={42} /></span><h3>{t(`ait.team.${i + 1}.title`)}</h3><p>{t(`ait.team.${i + 1}.body`)}</p></article>)}</div>
+    </section>
+
+    <section className="home-section home-soft hm-team-shot">
+    <div className="site-container">
+      <Reveal>
+        <figure className="ait-proof-shot">
+          <SiteBrowserFrame>
+            <img src={`/images/home/bluluma-ai-team-office-dashboard-${shotLang}.webp`}
+              srcSet={`/images/home/bluluma-ai-team-office-dashboard-${shotLang}-sm.webp 800w, /images/home/bluluma-ai-team-office-dashboard-${shotLang}.webp 1600w`}
+              sizes="(max-width: 1200px) 100vw, 1200px" width={1600} height={938}
+              alt={t('ait.proof.shot.alt')} loading="lazy" decoding="async" />
+          </SiteBrowserFrame>
+          <figcaption>{t('ait.proof.shot.caption')}</figcaption>
+        </figure>
+      </Reveal>
+    </div>
     </section>
 
     <section className="home-section" id="time-back"><div className="site-container">
@@ -128,34 +159,6 @@ export default function Home() {
         {['friendly-dental', 'kchen-construction', 'secret-builders-society'].map((slug, i) => <Reveal key={slug} delay={(i + 3) * 50}><BrandCard slug={slug} /></Reveal>)}
       </div>
       <div className="ait-addon-links"><Button asChild variant="link" className="home-text-link"><Link to="/portfolio">{t('work.home.allSites')}</Link></Button><Button asChild variant="link" className="home-text-link"><Link to="/branding">{t('work.home.allBrands')}</Link></Button></div>
-    </div></section>
-
-    <section className="home-section"><div className="site-container ait-proof">
-      <Reveal className="ait-proof-photo"><img src={SONY_PHOTO} alt={t('sony.alt')} width={800} height={800} loading="lazy" decoding="async" /></Reveal>
-      <Reveal delay={100}>
-        <h2 className="home-h2">{t('ait.proof.title')}</h2>
-        <p className="home-section-description">{t('ait.proof.body')}</p>
-        <dl className="ait-proof-stats">
-          <div><dt>10+</dt><dd>{t('ait.proof.s1')}</dd></div>
-          <div><dt>1</dt><dd>{t('ait.proof.s2')}</dd></div>
-          <div><dt>10</dt><dd>{t('ait.proof.s3')}</dd></div>
-          <div><dt>35</dt><dd>{t('ait.proof.s4')}</dd></div>
-        </dl>
-        <Button asChild variant="link" className="home-text-link"><Link to="/agency">{t('ait.proof.link')}</Link></Button>
-      </Reveal>
-    </div>
-    <div className="site-container">
-      <Reveal delay={150}>
-        <figure className="ait-proof-shot">
-          <SiteBrowserFrame>
-            <img src={`/images/home/bluluma-ai-team-office-dashboard-${shotLang}.webp`}
-              srcSet={`/images/home/bluluma-ai-team-office-dashboard-${shotLang}-sm.webp 800w, /images/home/bluluma-ai-team-office-dashboard-${shotLang}.webp 1600w`}
-              sizes="(max-width: 1200px) 100vw, 1200px" width={1600} height={938}
-              alt={t('ait.proof.shot.alt')} loading="lazy" decoding="async" />
-          </SiteBrowserFrame>
-          <figcaption>{t('ait.proof.shot.caption')}</figcaption>
-        </figure>
-      </Reveal>
     </div></section>
 
     <section className="home-section home-soft"><div className="site-container">

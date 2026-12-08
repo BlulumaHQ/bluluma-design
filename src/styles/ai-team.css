@@ -304,3 +304,5 @@ html[lang^="zh"] .ait-hero h1 span { white-space: nowrap; }
   .ait-role { flex: none; font-size: 13px; padding: 7px 14px; }
   .ait-roles-label { flex: none; }
 }
+.hm-team-shot { padding-top: 0; }
+.hm-team-shot .ait-proof-shot { margin: 0; }
