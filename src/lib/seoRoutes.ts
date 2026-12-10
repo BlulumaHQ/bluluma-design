@@ -30,11 +30,11 @@ export const seoRoutes: RouteMeta[] = [
     priority: 0.9,
     updated: "2026-12-02",
     en: {
-      title: "Dental Clinic Patient Growth System: Ads, SEO & AI Follow-up | Bluluma",
-      description: "Google Ads, SEO, your website and an AI patient inquiry system for dental clinics in Vancouver. Free growth plan in 2 business days. From $888 setup + $168/month.",
+      title: "Dental Website Design Vancouver + Ads, SEO & AI Follow-up | Bluluma",
+      description: "Dental website design in Vancouver plus Google Ads, SEO and AI patient follow-up. Free growth plan in 2 business days. From $888 setup + $168/month.",
     },
     zh: {
-      title: "牙醫診所病人獲客系統：廣告、SEO、AI 跟進｜Bluluma",
+      title: "溫哥華牙醫網站設計與病人獲客系統：廣告、SEO、AI 跟進｜Bluluma",
       description: "溫哥華牙醫診所的 Google 廣告、SEO、網站與 AI 病人詢問系統。2 個工作天內免費提供獲客規劃。建置費 $888 起＋每月 $168。",
     },
   },
@@ -43,11 +43,11 @@ export const seoRoutes: RouteMeta[] = [
     priority: 0.9,
     updated: "2026-12-02",
     en: {
-      title: "Realtor Lead-to-Close System: Ads, Website & AI CRM | Bluluma",
-      description: "Ads that reach buyers moving to Vancouver, a CREA-powered website and the Housvis AI CRM in one system. From $488 setup + $98/month, fully managed.",
+      title: "Realtor Website Design Vancouver + Ads & AI CRM | Bluluma",
+      description: "Realtor website design in Vancouver: a CREA-powered website, ads that reach buyers moving here and the Housvis AI CRM. From $488 setup + $98/month.",
     },
     zh: {
-      title: "房仲一條龍獲客系統：廣告、網站、AI CRM｜Bluluma",
+      title: "溫哥華房仲網站設計與獲客系統：廣告、AI CRM｜Bluluma",
       description: "廣告找到準備搬來溫哥華的買家、CREA 房源網站接住名單、Housvis AI CRM 跟進到成交。建置費 $488 起＋每月 $98，全程代管。",
     },
   },
@@ -56,11 +56,11 @@ export const seoRoutes: RouteMeta[] = [
     priority: 0.9,
     updated: "2026-12-02",
     en: {
-      title: "Pre-Sale VIP System: Ads, Project Website & Lead Routing | Bluluma",
-      description: "Fill your VIP list before launch: Google and Meta ads, a project website, VIP registration and leads routed to your sales team in real time. Quoted per project.",
+      title: "Presale Marketing Website Vancouver: Ads & VIP Leads | Bluluma",
+      description: "Presale marketing in Vancouver: a project website, Google and Meta ads and VIP registration, with leads routed to your sales team. Quoted per project.",
     },
     zh: {
-      title: "預售 VIP 獲客系統：廣告、建案網站、名單分派｜Bluluma",
+      title: "溫哥華預售建案網站與 VIP 獲客系統｜Bluluma",
       description: "開賣前填滿 VIP 名單：Google 與 Meta 廣告、建案網站、VIP 登記，名單即時送到銷售團隊。依建案報價。",
     },
   },
@@ -133,12 +133,12 @@ export const seoRoutes: RouteMeta[] = [
     priority: 0.7,
     updated: "2026-11-19",
     en: {
-      title: "Conversion Websites Vancouver — Custom Design + Monthly Care | Bluluma",
-      description: "Custom websites built to turn visitors into bookings and leads: clear offer, instant auto-reply forms, SEO foundation and monthly care. Packages for Healthcare, Realtors and Pre-sale.",
+      title: "Web Design Agency Vancouver — Conversion Websites | Bluluma",
+      description: "Vancouver web design agency building custom websites that turn visitors into bookings and leads: clear offer, auto-reply forms, SEO and monthly care.",
     },
     zh: {
-      title: "溫哥華高轉換率網站｜客製設計與每月代管｜Bluluma",
-      description: "把訪客變成預約與名單的客製網站：清楚訴求、即時自動回覆表單、SEO 基礎與每月代管。提供醫療、房仲與預售專屬方案。",
+      title: "溫哥華網站設計｜高轉換率客製網站與每月代管｜Bluluma",
+      description: "溫哥華網站設計：把訪客變成預約與名單的客製網站，清楚訴求、即時自動回覆表單、SEO 基礎與每月代管，提供醫療、房仲與預售方案。",
     },
   },
   {
@@ -171,11 +171,11 @@ export const seoRoutes: RouteMeta[] = [
     priority: 0.9,
     updated: "2026-11-29",
     en: {
-      title: "AI Automation for Small Business — Your AI Team | Bluluma",
-      description: "Five AI employees — receptionist, sales follow-up, marketing, admin assistant and general manager — set up around your business and managed monthly. Free consultation.",
+      title: "AI Automation for Small Business in Vancouver | Bluluma",
+      description: "AI automation for Vancouver small businesses: five AI employees (receptionist, sales, marketing, admin, manager) set up and managed monthly. Free consult.",
     },
     zh: {
-      title: "AI 自動化：你的 AI 團隊｜小型企業與一人公司｜Bluluma",
+      title: "溫哥華 AI 自動化：你的 AI 團隊｜小型企業與一人公司｜Bluluma",
       description: "五位 AI 員工：接待員、業務跟進、行銷、行政助理和總經理，按照你的公司設定，每月持續管理。免費諮詢。",
     },
   },
