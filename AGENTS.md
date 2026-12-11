@@ -16,5 +16,6 @@
 - Hero/marketing images live in public/images/<section>/ with descriptive, hyphenated SEO filenames (e.g. tsai-orthodontics-vancouver-website-design.webp), WebP, with width/height and meaningful alt text. Never use CMS/Supabase screenshot URLs for hero images.
 - Every static route must ship real body text in the pre-rendered HTML (scripts/prerenderPlugin.ts), not an empty #root, so non-JS crawlers and AI search can read it.
 - All copy is bilingual: add the zh (Traditional Chinese, Taiwan wording) string for every new en string.
+- Languages: EN at `/…`, Traditional (Taiwan wording) at `/zh/…`, Simplified at `/zh-cn/…`. `/zh-cn` is generated, never hand-written: write only EN + zh strings; scripts/prerenderPlugin.ts converts every zh page with OpenCC (`opencc-js`, `twp` -> `cn`) at build time (hreflang en/zh-Hant/zh-Hans/x-default + sitemap come from it), and the browser loads the converter lazily on `/zh-cn` (src/main.tsx, `t()`, src/lib/hansDom.ts catches inline strings). URL/variant helpers live in src/lib/locale.ts.
 - Homepage hero slides and industry landing heroes share components in src/components/HeroVisuals.tsx and IndustryLandingHero.tsx; styles in src/styles/hero.css.
 

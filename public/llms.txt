@@ -4,7 +4,7 @@
 
 Every business runs differently, so there is no fixed price: each AI team is scoped after a free consultation. Existing business owners with a small team (2–5+ people) can also book a consultation to automate the work their staff repeat every day. Websites, branding, SEO and advertising are part of the same one-stop service.
 
-The full site is available in Traditional Chinese (Taiwan wording) under the /zh/ path, e.g. https://bluluma.com/zh/.
+The full site is available in Traditional Chinese (Taiwan wording) under the /zh/ path, e.g. https://bluluma.com/zh/. A Simplified Chinese version of every page is under /zh-cn/, e.g. https://bluluma.com/zh-cn/.
 
 ## What the AI team does
 

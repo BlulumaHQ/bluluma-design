@@ -8,11 +8,11 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigge
 const industries = [{ to: '/portfolio', key: 'work.tab.websites' }, { to: '/branding', key: 'nav.branding' }, { to: '/healthcare', key: 'hc.healthcare' }, { to: '/real-estate', key: 'ind.realtors' }, { to: '/presale', key: 'ind.developers' }, { to: '/proposal', key: 'nav.websiteServices' }];
 const links = [{ to: '/', key: 'nav.aiTeam' }, { to: '/services', key: 'nav.services' }, { to: '/insights', key: 'nav.insights' }, { to: '/consultation', key: 'nav.contact' }];
 export default function Header() {
-  const { lang, setLang, t } = useLang();
+  const { variant, setLang, t } = useLang();
   const location = useLocation();
   const [open, setOpen] = useState(false);
   useEffect(() => setOpen(false), [location.pathname]);
-  const languages = <div className="site-languages" aria-label={t('hc.language')}><Button variant="ghost" onClick={() => setLang('en')} aria-pressed={lang === 'en'}>EN</Button><span aria-hidden="true">/</span><Button variant="ghost" onClick={() => setLang('zh')} aria-pressed={lang === 'zh'}>中文</Button></div>;
+  const languages = <div className="site-languages" aria-label={t('hc.language')} data-keep-script><Button variant="ghost" onClick={() => setLang('en')} aria-pressed={variant === 'en'} lang="en" aria-label="English">EN</Button><span aria-hidden="true">/</span><Button variant="ghost" onClick={() => setLang('zh')} aria-pressed={variant === 'zh'} lang="zh-Hant" aria-label="繁體中文">繁</Button><span aria-hidden="true">/</span><Button variant="ghost" onClick={() => setLang('zh-cn')} aria-pressed={variant === 'zh-cn'} lang="zh-Hans" aria-label="简体中文">简</Button></div>;
   const navLink = (link: typeof links[number]) => <Link key={link.to} to={link.to} aria-current={location.pathname === link.to ? 'page' : undefined} className="site-nav-link">{t(link.key)}</Link>;
   return <header className="site-header"><div className="site-container site-header-inner"><Link to="/" className="site-brand" aria-label="Bluluma Design"><img src="/images/bluluma-logo.svg" alt="Bluluma — AI Operations" className="site-logo-full" width="532" height="212" /></Link>
     <nav className="site-desktop-nav" aria-label={t('site.navigation')}>{links.slice(0,2).map(navLink)}<DropdownMenu modal={false}><DropdownMenuTrigger asChild><Button variant="ghost" className="site-nav-link">{t('nav.work')}<ChevronDown size={14} /></Button></DropdownMenuTrigger><DropdownMenuContent className="site-industry-menu" align="start">{industries.map(link => <DropdownMenuItem key={link.to} asChild><Link to={link.to}>{t(link.key)}</Link></DropdownMenuItem>)}</DropdownMenuContent></DropdownMenu>{links.slice(2).map(navLink)}</nav>

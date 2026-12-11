@@ -5,7 +5,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route, useLocation, Navigate } from "react-router-dom";
 import { useEffect } from "react";
 import { LangProvider } from "@/lib/i18n";
-import { ZH_PREFIX, langFromPath } from "@/lib/locale";
+import { variantFromPath, variantPrefix } from "@/lib/locale";
 import LocaleHead from "./components/LocaleHead";
 import Layout from "./components/Layout";
 import Home from "./pages/Home";
@@ -107,7 +107,7 @@ const App = () => (
         <Toaster />
         <Sonner />
         <PageLoader />
-        <BrowserRouter basename={typeof window !== "undefined" && langFromPath(window.location.pathname) === "zh" ? ZH_PREFIX : undefined}>
+        <BrowserRouter basename={typeof window !== "undefined" ? variantPrefix(variantFromPath(window.location.pathname)) || undefined : undefined}>
           <AppContent />
         </BrowserRouter>
       </TooltipProvider>

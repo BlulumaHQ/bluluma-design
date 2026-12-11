@@ -20,15 +20,17 @@ const INDUSTRIES = [
 ];
 
 const IndustryHeader = ({ dotColor, anchors, cta }: Props) => {
-  const { lang, setLang, t } = useLang();
+  const { variant, setLang, t } = useLang();
   const { pathname } = useLocation();
   const current = INDUSTRIES.find((i) => i.path === pathname) ?? INDUSTRIES[0];
   const dot = <span className="industry-dot" style={{ "--industry-dot": dotColor } as CSSProperties} />;
   const languages = (mobile = false) => (
-    <div className={`industry-languages ${mobile ? "industry-languages--mobile" : "industry-desktop"}`} aria-label={t("hc.language")}>
-      <Button variant="ghost" size="sm" aria-pressed={lang === "en"} onClick={() => setLang("en")}>EN</Button>
+    <div className={`industry-languages ${mobile ? "industry-languages--mobile" : "industry-desktop"}`} aria-label={t("hc.language")} data-keep-script>
+      <Button variant="ghost" size="sm" aria-pressed={variant === "en"} onClick={() => setLang("en")} lang="en" aria-label="English">EN</Button>
       <span aria-hidden="true">/</span>
-      <Button variant="ghost" size="sm" aria-pressed={lang === "zh"} onClick={() => setLang("zh")}>中文</Button>
+      <Button variant="ghost" size="sm" aria-pressed={variant === "zh"} onClick={() => setLang("zh")} lang="zh-Hant" aria-label="繁體中文">繁</Button>
+      <span aria-hidden="true">/</span>
+      <Button variant="ghost" size="sm" aria-pressed={variant === "zh-cn"} onClick={() => setLang("zh-cn")} lang="zh-Hans" aria-label="简体中文">简</Button>
     </div>
   );
   return (

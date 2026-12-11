@@ -1,29 +1,36 @@
 // Build-time pre-render: after `vite build`, write a static HTML file for every
-// indexable route in English and Traditional Chinese (/zh/...), each with its own
-// <title>, description, canonical, hreflang alternates and (for articles) the full
-// article text, plus a bilingual sitemap.xml. The SPA still boots on top of it.
+// indexable route in English, Traditional Chinese (/zh/...) and Simplified Chinese
+// (/zh-cn/..., the Traditional text converted with OpenCC "twp" at build time), each with
+// its own <title>, description, canonical, hreflang alternates and (for articles) the full
+// article text, plus a sitemap.xml. The SPA still boots on top of it.
 import fs from "node:fs";
 import path from "node:path";
 import type { Plugin, ResolvedConfig } from "vite";
 import { seoRoutes } from "../src/lib/seoRoutes";
 import { articles, localizeArticle } from "../src/lib/articles";
+import { HREFLANG, variantPrefix, type Lang, type Variant } from "../src/lib/locale";
+import { Converter } from "opencc-js/t2cn";
 
-type Lang = "en" | "zh";
+// Traditional (Taiwan wording) -> Simplified, same dictionary the browser uses on /zh-cn/.
+const hansConvert = Converter({ from: "twp", to: "cn" });
+const toHans = (s: string) => hansConvert(s);
 const SITE = "https://bluluma.com";
 const DEFAULT_IMAGE = `${SITE}/og/bluluma-og.jpg`;
 const CMS_URL = "https://uzdjwpkgldzhnoxjeyrw.supabase.co";
 const CMS_KEY = "sb_publishable_ifsg2zxajGqu19GsJ2X4RQ_KHBHGIvi"; // public, read-only (RLS)
-const HREFLANG: Record<Lang, string> = { en: "en", zh: "zh-Hant" };
 
 const esc = (s: string) =>
   s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
-const localPath = (p: string, lang: Lang) => (lang === "zh" ? (p === "/" ? "/zh" : `/zh${p}`) : p);
-const abs = (p: string, lang: Lang) => `${SITE}${localPath(p, lang)}`;
+const localPath = (p: string, v: Variant) => {
+  const prefix = variantPrefix(v);
+  return prefix ? (p === "/" ? prefix : `${prefix}${p}`) : p;
+};
+const abs = (p: string, v: Variant) => `${SITE}${localPath(p, v)}`;
 
 interface Page {
   path: string; // language-neutral path, e.g. /insights/foo
-  lang: Lang;
+  lang: Variant;
   title: string;
   description: string;
   body: string; // HTML placed inside #root until React mounts
@@ -40,7 +47,7 @@ const setTag = (html: string, re: RegExp, tag: string) =>
 function renderPage(template: string, p: Page) {
   const t = esc(p.title);
   const d = esc(p.description);
-  let html = template.replace(/<html lang="[^"]*">/, `<html lang="${p.lang === "zh" ? "zh-Hant" : "en"}">`);
+  let html = template.replace(/<html lang="[^"]*">/, `<html lang="${HREFLANG[p.lang]}">`);
   html = setTag(html, /<title>[\s\S]*?<\/title>/, `<title>${t}</title>`);
   html = setTag(html, /<meta name="description"[^>]*>/, `<meta name="description" content="${d}">`);
   html = setTag(html, /<meta property="og:title"[^>]*>/, `<meta property="og:title" content="${t}">`);
@@ -59,8 +66,9 @@ function renderPage(template: string, p: Page) {
   const alternates = [
     `<link rel="alternate" hreflang="${HREFLANG.en}" href="${abs(p.path, "en")}" />`,
     `<link rel="alternate" hreflang="${HREFLANG.zh}" href="${abs(p.path, "zh")}" />`,
+    `<link rel="alternate" hreflang="${HREFLANG["zh-cn"]}" href="${abs(p.path, "zh-cn")}" />`,
     `<link rel="alternate" hreflang="x-default" href="${abs(p.path, "en")}" />`,
-    `<meta property="og:locale" content="${p.lang === "zh" ? "zh_TW" : "en_CA"}" />`,
+    `<meta property="og:locale" content="${p.lang === "zh-cn" ? "zh_CN" : p.lang === "zh" ? "zh_TW" : "en_CA"}" />`,
   ].join("\n    ");
   html = html.replace("</head>", `    ${alternates}\n  </head>`);
   html = html.replace('<div id="root"></div>', `<div id="root">${p.body}</div>`);
@@ -80,7 +88,7 @@ function articleBody(content: string) {
     .join("");
 }
 
-const crumbs = (lang: Lang, items: { name: string; path: string }[]) => ({
+const crumbs = (lang: Variant, items: { name: string; path: string }[]) => ({
   "@type": "BreadcrumbList",
   itemListElement: items.map((it, i) => ({ "@type": "ListItem", position: i + 1, name: it.name, item: abs(it.path, lang) })),
 });
@@ -129,6 +137,24 @@ function collectPages(assetImage: (slug: string) => string | undefined): Page[] 
   return pages;
 }
 
+/** Convert Traditional page text to Simplified; keeps the language switcher's own labels. */
+const hansHtml = (html: string) => toHans(html).replace('aria-label="繁体中文"', 'aria-label="繁體中文"');
+
+/** /zh-cn/ twin of every Traditional page: same text run through OpenCC, own URL, own canonical. */
+function hansPages(pages: Page[]): Page[] {
+  const toCn = (s: string) => s.replace(/https:\/\/bluluma\.com\/zh(?![-\w])/g, `${SITE}/zh-cn`);
+  return pages
+    .filter((p) => p.lang === "zh")
+    .map((p) => ({
+      ...p,
+      lang: "zh-cn" as Variant,
+      title: toHans(p.title),
+      description: toHans(p.description),
+      body: p.body ? hansHtml(p.body).replace(/href="\/zh(?=[\/"#?])/g, 'href="/zh-cn') : "",
+      jsonLd: p.jsonLd && JSON.parse(toCn(toHans(JSON.stringify(p.jsonLd))).replace(/"zh-Hant"/g, '"zh-Hans"')),
+    }));
+}
+
 function sitemap(pages: Page[]) {
   const prio = new Map(seoRoutes.map((r) => [r.path, r.priority]));
   const urls = pages.map((p) => {
@@ -139,6 +165,7 @@ function sitemap(pages: Page[]) {
       `    <loc>${abs(p.path, p.lang)}</loc>`,
       `    <xhtml:link rel="alternate" hreflang="${HREFLANG.en}" href="${abs(p.path, "en")}"/>`,
       `    <xhtml:link rel="alternate" hreflang="${HREFLANG.zh}" href="${abs(p.path, "zh")}"/>`,
+      `    <xhtml:link rel="alternate" hreflang="${HREFLANG["zh-cn"]}" href="${abs(p.path, "zh-cn")}"/>`,
       `    <xhtml:link rel="alternate" hreflang="x-default" href="${abs(p.path, "en")}"/>`,
       lastmod ? `    <lastmod>${lastmod}</lastmod>` : "",
       `    <priority>${priority.toFixed(1)}</priority>`,
@@ -292,7 +319,7 @@ async function createSsrRenderer(root: string) {
     resolve: { alias: { "@": path.resolve(root, "src") } },
     optimizeDeps: { noDiscovery: true, include: [] },
   });
-  const mod = (await server.ssrLoadModule("/src/entry-server.tsx")) as { render: (p: string, l: Lang) => string };
+  const mod = (await server.ssrLoadModule("/src/entry-server.tsx")) as { render: (p: string, v: Variant) => string };
   return {
     render: mod.render,
     close: async () => {
@@ -343,13 +370,15 @@ export default function prerenderPlugin(): Plugin {
       } catch (e) {
         config.logger.warn(`bluluma-prerender: portfolio skipped (${(e as Error).message})`);
       }
+      pages.push(...hansPages(pages));
       try {
         const ssr = await createSsrRenderer(config.root);
         let rendered = 0;
         for (const p of pages) {
           if (p.body || !seoRoutes.some((r) => r.path === p.path)) continue;
           try {
-            p.body = cleanSsrHtml(ssr.render(p.path, p.lang));
+            const html = cleanSsrHtml(ssr.render(p.path, p.lang));
+            p.body = p.lang === "zh-cn" ? hansHtml(html) : html;
             rendered++;
           } catch (e) {
             config.logger.warn(`bluluma-prerender: SSR failed for ${localPath(p.path, p.lang)} (${(e as Error).message})`);

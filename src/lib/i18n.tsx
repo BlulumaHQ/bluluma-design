@@ -8,18 +8,21 @@ import { freeConceptTranslations } from "./freeConceptTranslations";
 import { brandingTranslations } from "./brandingTranslations";
 import { servicePagesTranslations } from "./servicePagesTranslations";
 import { motionHomeTranslations } from "./motionHomeTranslations";
-import { langFromPath, localizePath, type Lang as UrlLang } from "./locale";
+import { variantFromPath, variantLang, localizePath, toHans, type Lang as UrlLang, type Variant } from "./locale";
 
 export type Lang = UrlLang;
 
 interface LangContextType {
   lang: Lang;
-  setLang: (l: Lang) => void;
+  /** URL variant: "zh-cn" is the Traditional content converted to Simplified. */
+  variant: Variant;
+  setLang: (l: Variant) => void;
   t: (key: string) => string;
 }
 
 const LangContext = createContext<LangContextType>({
   lang: "en",
+  variant: "en",
   setLang: () => {},
   t: (k) => k,
 });
@@ -712,19 +715,22 @@ const translations: Record<string, Record<Lang, string>> = {
   "svc.mkt.s4.b": { en: "Every marketing dollar should be accountable. We set up comprehensive tracking and deliver clear reports that show what's working, what's not, and where to invest next.", zh: "每一分行銷預算都應可被追蹤。我們建立完整追蹤機制並提供清楚報表，說明哪些有效、哪些無效以及下一步該投資何處。" },
 };
 
-export const LangProvider = ({ children, initialLang }: { children: ReactNode; initialLang?: Lang }) => {
-  // Language comes from the URL (/zh/... = Chinese). No on-site storage. initialLang is for the build-time pre-render.
-  const [lang] = useState<Lang>(() => initialLang ?? (typeof window === "undefined" ? "en" : langFromPath(window.location.pathname)));
+export const LangProvider = ({ children, initialVariant }: { children: ReactNode; initialVariant?: Variant }) => {
+  // Language comes from the URL (/zh/... = Traditional, /zh-cn/... = Simplified). No on-site storage.
+  // initialVariant is for the build-time pre-render.
+  const [variant] = useState<Variant>(() => initialVariant ?? (typeof window === "undefined" ? "en" : variantFromPath(window.location.pathname)));
+  const lang = variantLang(variant);
+  const hans = variant === "zh-cn";
 
-  const setLang = (l: Lang) => {
-    if (l === lang || typeof window === "undefined") return;
+  const setLang = (v: Variant) => {
+    if (v === variant || typeof window === "undefined") return;
     const { pathname, search, hash } = window.location;
-    window.location.assign(`${localizePath(pathname, l)}${search}${hash}`);
+    window.location.assign(`${localizePath(pathname, v)}${search}${hash}`);
   };
 
   // Reflect language on <html lang="..."> so :lang(zh) styles apply
   if (typeof document !== "undefined") {
-    const htmlLang = lang === "zh" ? "zh-Hant" : "en";
+    const htmlLang = hans ? "zh-Hans" : lang === "zh" ? "zh-Hant" : "en";
     if (document.documentElement.lang !== htmlLang) {
       document.documentElement.lang = htmlLang;
     }
@@ -733,11 +739,12 @@ export const LangProvider = ({ children, initialLang }: { children: ReactNode; i
   const t = (key: string): string => {
     const entry = translations[key];
     if (!entry) return key;
-    return entry[lang] || entry.en || key;
+    const out = entry[lang] || entry.en || key;
+    return hans ? toHans(out) : out;
   };
 
   return (
-    <LangContext.Provider value={{ lang, setLang, t }}>
+    <LangContext.Provider value={{ lang, variant, setLang, t }}>
       {children}
     </LangContext.Provider>
   );

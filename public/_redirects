@@ -53,4 +53,5 @@
 
 # SPA fallbacks (pre-rendered files are served first)
 /zh/*  /zh.html  200
+/zh-cn/*  /zh-cn.html  200
 /*     /index.html     200
