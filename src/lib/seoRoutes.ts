@@ -397,6 +397,19 @@ export const seoRoutes: RouteMeta[] = [
     },
   },
   {
+    path: "/install",
+    priority: 0.4,
+    updated: "2026-12-12",
+    en: {
+      title: "Add a Web App to Your Home Screen: iPhone, Android, Computer | Bluluma",
+      description: "Step-by-step guide to add a Bluluma web app to your home screen: iPhone Safari (Share, Add to Home Screen), Android Chrome (Install app) and desktop Chrome or Edge.",
+    },
+    zh: {
+      title: "如何把網頁 App 加到主畫面：iPhone、Android、電腦｜Bluluma",
+      description: "一步步教你把 Bluluma 的網頁 App 加到主畫面：iPhone Safari（分享、加入主畫面）、Android Chrome（安裝應用程式）與電腦版 Chrome、Edge。",
+    },
+  },
+  {
     path: "/proposal",
     priority: 0.7,
     en: {

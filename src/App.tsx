@@ -26,6 +26,7 @@ import Branding from "./pages/Branding";
 import BrandingDetail from "./pages/BrandingDetail";
 import ThankYou from "./pages/ThankYou";
 import { Terms, Privacy } from "./pages/Legal";
+import Install from "./pages/Install";
 import NotFound from "./pages/NotFound";
 import Realtor from "./pages/Realtor";
 import Dentist from "./pages/Dentist";
@@ -85,6 +86,7 @@ export const AppContent = () => (
         <Route path="/thank-you" element={<ThankYou />} />
         <Route path="/privacy" element={<Privacy />} />
         <Route path="/terms" element={<Terms />} />
+        <Route path="/install" element={<Install />} />
       </Route>
       <Route path="/real-estate" element={<Realtor />} />
       <Route path="/presale" element={<Presale />} />
