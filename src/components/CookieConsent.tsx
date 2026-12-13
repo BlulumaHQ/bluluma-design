@@ -56,7 +56,7 @@ const CookieConsent = () => {
             <button
               onClick={() => save({ essential: true, analytics: true, marketing: true })}
               className="px-4 py-2.5 text-sm font-medium rounded-lg w-full sm:w-auto"
-              style={{ background: "#5887DA", color: "#fff" }}
+              style={{ background: "#D7F25C", color: "#0E1220" }}
             >
               {tt("Accept All", "全部接受")}
             </button>
@@ -107,7 +107,7 @@ const CookieConsent = () => {
             <button
               onClick={() => save(prefs)}
               className="mt-6 w-full py-2.5 text-sm font-medium rounded-lg"
-              style={{ background: "#5887DA", color: "#fff" }}
+              style={{ background: "#D7F25C", color: "#0E1220" }}
             >
               {tt("Save Preferences", "儲存偏好設定")}
             </button>

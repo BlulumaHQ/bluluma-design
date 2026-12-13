@@ -81,11 +81,11 @@ canvas {
     --radius: 0.5rem;
 
     /* Dark section tokens */
-    --dark-bg: 234.545 21.569% 10.000%;
+    --dark-bg: 227 39% 9%;
     --dark-fg: 0 0% 100%;
     --dark-muted: 225.000 15.686% 80.000%;
     --dark-border: 230.000 14.634% 16.078%;
-    --site-surface: 233.333 23.077% 15.294%;
+    --site-surface: 225 44% 20%;
     --site-panel-border: 230.000 16.364% 21.569%;
     --site-control-border: 226.667 13.433% 26.275%;
     --site-blue-light: 220.734 74.150% 71.176%;
@@ -107,6 +107,9 @@ canvas {
     --preview-hint-background: 0 0% 100% / 0.9;
     --preview-shadow: 0 1px 3px hsl(var(--foreground) / 0.08);
     --preview-shadow-hover: 0 16px 36px -12px hsl(var(--foreground) / 0.2);
+    --cta: 71 85% 65%;
+    --cta-foreground: 227 39% 9%;
+    --cta-dark: 70 72% 56%;
     --preview-hint-shadow: 0 2px 8px hsl(var(--foreground) / 0.12);
   }
 }
@@ -755,11 +758,12 @@ html:has(.hc-page) { scroll-behavior: smooth; }
 
 /* Pass 1: shared chrome and homepage, without overriding industry page selectors. */
 .site-container { width: 100%; max-width: 1200px; padding: 0 24px; margin: 0 auto; }
-.site-button { height: auto; min-height: 50px; border-radius: 8px; padding: 15px 24px; font-size: 15px; line-height: 1.35; font-weight: 600; background: hsl(var(--primary)); color: hsl(var(--primary-foreground)); white-space: normal; text-align: center; }
-.site-button:hover { background: hsl(var(--primary-dark)); color: hsl(var(--primary-foreground)); }
+.site-button { height: auto; min-height: 50px; border-radius: 8px; padding: 15px 24px; font-size: 15px; line-height: 1.35; font-weight: 600; background: hsl(var(--cta)); color: hsl(var(--cta-foreground)); white-space: normal; text-align: center; }
+.site-button:hover { background: hsl(var(--cta-dark)); color: hsl(var(--cta-foreground)); }
 .site-button-outline { background: transparent; border: 1px solid hsl(var(--site-control-border)); color: hsl(var(--dark-fg)); }
 .site-button-outline:hover { background: hsl(var(--site-surface)); color: hsl(var(--dark-fg)); }
-.site-button-light, .site-button-light:hover { background: hsl(var(--background)); color: hsl(var(--dark-bg)); }
+.site-button-light { background: hsl(var(--cta)); color: hsl(var(--cta-foreground)); }
+.site-button-light:hover { background: hsl(var(--cta-dark)); color: hsl(var(--cta-foreground)); }
 .site-header { position: sticky; top: 0; z-index: 50; height: 76px; background: hsl(var(--background)); border-bottom: 1px solid hsl(var(--border)); }
 .site-header-inner { display: flex; height: 100%; align-items: center; justify-content: space-between; gap: 22px; }
 .site-brand { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
