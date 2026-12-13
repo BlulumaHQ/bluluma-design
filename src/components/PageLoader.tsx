@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import logo from "/images/bluluma-logo-white.svg";
+import logo from "@/assets/bluluma-logo.svg";
 
 const SESSION_KEY = "blulumaLoaderShown";
 

@@ -57,57 +57,59 @@ canvas {
 
 @layer base {
   :root {
-    color-scheme: dark;
-    --background: 227 39% 9%;
-    --foreground: 220 30% 96%;
-    --card: 225 44% 20%;
-    --card-foreground: 220 30% 96%;
-    --popover: 225 44% 20%;
-    --popover-foreground: 220 30% 96%;
-    --primary: 71 85% 65%;
-    --primary-foreground: 227 39% 9%;
-    --primary-dark: 70 72% 56%;
-    --primary-glow: 218 64% 60%;
-    --secondary: 225 44% 20%;
-    --secondary-foreground: 220 30% 96%;
-    --muted: 225 44% 20%;
-    --muted-foreground: 220 21% 72%;
-    --accent: 224 41% 23%;
-    --accent-foreground: 220 30% 96%;
+    --background: 0 0% 100%;
+    --foreground: 222.857 25.926% 15.882%;
+    --card: 0 0% 100%;
+    --card-foreground: 222.857 25.926% 15.882%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.857 25.926% 15.882%;
+    --primary: 221.221 51.779% 49.608%;
+    --primary-foreground: 0 0% 100%;
+    --primary-dark: 221.579 56.436% 39.608%;
+    --primary-glow: 220.734 74.150% 71.176%;
+    --secondary: 220.000 50.000% 97.647%;
+    --secondary-foreground: 220 15% 15%;
+    --muted: 220 10% 94%;
+    --muted-foreground: 223.636 10.891% 39.608%;
+    --accent: 220 15% 93%;
+    --accent-foreground: 220 15% 15%;
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 100%;
-    --border: 224 38% 25%;
-    --input: 224 38% 25%;
-    --ring: 71 85% 65%;
+    --border: 225.000 19.048% 91.765%;
+    --input: 225.000 19.048% 91.765%;
+    --ring: 221.221 51.779% 49.608%;
     --radius: 0.5rem;
 
     /* Dark section tokens */
-    --dark-bg: 225 44% 20%;
+    --dark-bg: 227 39% 9%;
     --dark-fg: 0 0% 100%;
-    --dark-muted: 220 21% 72%;
-    --dark-border: 224 38% 25%;
-    --site-surface: 224 46% 16%;
-    --site-panel-border: 224 38% 25%;
-    --site-control-border: 224 38% 30%;
-    --site-blue-light: 218 64% 60%;
-    --site-body: 221 22% 81%;
-    --site-nav: 220 32% 93%;
-    --site-wordmark: 0 0% 100%;
-    --site-label: 221 20% 67%;
-    --site-caption: 221 17% 62%;
-    --site-client: 220 27% 87%;
-    --site-mint: 218 64% 60%;
-    --site-mint-wash: 224 46% 16%;
-    --site-gold: 71 85% 65%;
-    --site-gold-wash: 224 46% 16%;
-    --site-gold-dark: 71 85% 65%;
-    --site-blue-wash: 224 46% 16%;
+    --dark-muted: 225.000 15.686% 80.000%;
+    --dark-border: 230.000 14.634% 16.078%;
+    --site-surface: 225 44% 20%;
+    --site-panel-border: 230.000 16.364% 21.569%;
+    --site-control-border: 226.667 13.433% 26.275%;
+    --site-blue-light: 220.734 74.150% 71.176%;
+    --site-body: 223.200 14.451% 33.922%;
+    --site-nav: 224.000 14.851% 19.804%;
+    --site-wordmark: 221.053 38.776% 19.216%;
+    --site-label: 222.857 8.936% 46.078%;
+    --site-caption: 220.909 11.000% 60.784%;
+    --site-client: 222.500 17.143% 27.451%;
+    --site-mint: 164.483 56.863% 60.000%;
+    --site-mint-wash: 160.000 47.368% 92.549%;
+    --site-gold: 42.000 78.431% 60.000%;
+    --site-gold-wash: 42.353 80.952% 91.765%;
+    --site-gold-dark: 39.130 100.000% 27.059%;
+    --site-blue-wash: 221.538 61.905% 95.882%;
     --site-card-shadow: 0 16px 36px -16px hsl(var(--dark-bg) / .16);
-    --preview-scroll-thumb: 0 0% 100% / 0.22;
-    --preview-scroll-thumb-hover: 0 0% 100% / 0.45;
-    --preview-hint-background: 225 44% 20% / 0.9;
+    --preview-scroll-thumb: 0 0% 0% / 0.18;
+    --preview-scroll-thumb-hover: 0 0% 0% / 0.4;
+    --preview-hint-background: 0 0% 100% / 0.9;
     --preview-shadow: 0 1px 3px hsl(var(--foreground) / 0.08);
     --preview-shadow-hover: 0 16px 36px -12px hsl(var(--foreground) / 0.2);
+    --cta: 71 85% 65%;
+    --cta-foreground: 227 39% 9%;
+    --cta-dark: 70 72% 56%;
     --preview-hint-shadow: 0 2px 8px hsl(var(--foreground) / 0.12);
   }
 }
@@ -445,59 +447,6 @@ html[lang="zh-TW"] body,
   .feed-portfolio-card:hover, .feed-portfolio-card:hover .feed-portfolio-arrow { transform: none; }
 }
 
-
-/* Industry landing pages (healthcare, realtor, pre-sale) keep their light theme — 2026-12 brand refresh is site-wide dark elsewhere */
-.hc-page, .industry-menu {
-  color-scheme: light;
-    --background: 0 0% 100%;
-    --foreground: 222.857 25.926% 15.882%;
-    --card: 0 0% 100%;
-    --card-foreground: 222.857 25.926% 15.882%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 222.857 25.926% 15.882%;
-    --primary: 221.221 51.779% 49.608%;
-    --primary-foreground: 0 0% 100%;
-    --primary-dark: 221.579 56.436% 39.608%;
-    --primary-glow: 220.734 74.150% 71.176%;
-    --secondary: 220.000 50.000% 97.647%;
-    --secondary-foreground: 220 15% 15%;
-    --muted: 220 10% 94%;
-    --muted-foreground: 223.636 10.891% 39.608%;
-    --accent: 220 15% 93%;
-    --accent-foreground: 220 15% 15%;
-    --destructive: 0 84% 60%;
-    --destructive-foreground: 0 0% 100%;
-    --border: 225.000 19.048% 91.765%;
-    --input: 225.000 19.048% 91.765%;
-    --ring: 221.221 51.779% 49.608%;
-    --dark-bg: 234.545 21.569% 10.000%;
-    --dark-fg: 0 0% 100%;
-    --dark-muted: 225.000 15.686% 80.000%;
-    --dark-border: 230.000 14.634% 16.078%;
-    --site-surface: 233.333 23.077% 15.294%;
-    --site-panel-border: 230.000 16.364% 21.569%;
-    --site-control-border: 226.667 13.433% 26.275%;
-    --site-blue-light: 220.734 74.150% 71.176%;
-    --site-body: 223.200 14.451% 33.922%;
-    --site-nav: 224.000 14.851% 19.804%;
-    --site-wordmark: 221.053 38.776% 19.216%;
-    --site-label: 222.857 8.936% 46.078%;
-    --site-caption: 220.909 11.000% 60.784%;
-    --site-client: 222.500 17.143% 27.451%;
-    --site-mint: 164.483 56.863% 60.000%;
-    --site-mint-wash: 160.000 47.368% 92.549%;
-    --site-gold: 42.000 78.431% 60.000%;
-    --site-gold-wash: 42.353 80.952% 91.765%;
-    --site-gold-dark: 39.130 100.000% 27.059%;
-    --site-blue-wash: 221.538 61.905% 95.882%;
-    --site-card-shadow: 0 16px 36px -16px hsl(var(--dark-bg) / .16);
-    --preview-scroll-thumb: 0 0% 0% / 0.18;
-    --preview-scroll-thumb-hover: 0 0% 0% / 0.4;
-    --preview-hint-background: 0 0% 100% / 0.9;
-    --preview-shadow: 0 1px 3px hsl(var(--foreground) / 0.08);
-    --preview-shadow-hover: 0 16px 36px -12px hsl(var(--foreground) / 0.2);
-    --preview-hint-shadow: 0 2px 8px hsl(var(--foreground) / 0.12);
-}
 /* Shared industry palette; healthcare-theme and hc-* remain compatible aliases. */
 html:has(.hc-page) { scroll-behavior: smooth; }
 .industry-theme, .healthcare-theme {
@@ -809,12 +758,12 @@ html:has(.hc-page) { scroll-behavior: smooth; }
 
 /* Pass 1: shared chrome and homepage, without overriding industry page selectors. */
 .site-container { width: 100%; max-width: 1200px; padding: 0 24px; margin: 0 auto; }
-.site-button { height: auto; min-height: 50px; border-radius: 8px; padding: 15px 24px; font-size: 15px; line-height: 1.35; font-weight: 600; background: hsl(var(--primary)); color: hsl(var(--primary-foreground)); white-space: normal; text-align: center; }
-.site-button:hover { background: hsl(var(--primary-dark)); color: hsl(var(--primary-foreground)); }
+.site-button { height: auto; min-height: 50px; border-radius: 8px; padding: 15px 24px; font-size: 15px; line-height: 1.35; font-weight: 600; background: hsl(var(--cta)); color: hsl(var(--cta-foreground)); white-space: normal; text-align: center; }
+.site-button:hover { background: hsl(var(--cta-dark)); color: hsl(var(--cta-foreground)); }
 .site-button-outline { background: transparent; border: 1px solid hsl(var(--site-control-border)); color: hsl(var(--dark-fg)); }
 .site-button-outline:hover { background: hsl(var(--site-surface)); color: hsl(var(--dark-fg)); }
-.site-button-light { background: hsl(var(--primary)); color: hsl(var(--primary-foreground)); }
-.site-button-light:hover { background: hsl(var(--primary-dark)); color: hsl(var(--primary-foreground)); }
+.site-button-light { background: hsl(var(--cta)); color: hsl(var(--cta-foreground)); }
+.site-button-light:hover { background: hsl(var(--cta-dark)); color: hsl(var(--cta-foreground)); }
 .site-header { position: sticky; top: 0; z-index: 50; height: 76px; background: hsl(var(--background)); border-bottom: 1px solid hsl(var(--border)); }
 .site-header-inner { display: flex; height: 100%; align-items: center; justify-content: space-between; gap: 22px; }
 .site-brand { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }

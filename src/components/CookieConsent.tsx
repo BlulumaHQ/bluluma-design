@@ -43,13 +43,13 @@ const CookieConsent = () => {
       <div
         className="fixed bottom-0 left-0 right-0 z-[9999] animate-in fade-in slide-in-from-bottom-4 duration-500"
         style={{
-          background: "#1C2748",
-          borderTop: "1px solid #273457",
+          background: "#fff",
+          borderTop: "1px solid #E5E7EB",
           boxShadow: "0 -2px 10px rgba(0,0,0,0.05)",
         }}
       >
         <div className="max-w-7xl mx-auto px-4 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-          <p className="text-sm leading-relaxed" style={{ color: "#C3CAD9" }}>
+          <p className="text-sm leading-relaxed" style={{ color: "#333" }}>
             {tt("We use cookies to improve your experience and analyze traffic. You can accept all cookies or manage your preferences.", "我們使用 Cookie 來改善你的瀏覽體驗並分析流量。你可以接受所有 Cookie，或自行管理偏好設定。")}
           </p>
           <div className="flex items-center gap-3 shrink-0">
