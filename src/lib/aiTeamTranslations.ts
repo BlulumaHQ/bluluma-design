@@ -258,4 +258,18 @@ export const aiTeamTranslations: Record<string, Record<Lang, string>> = {
   'work.home.body': { en: 'Websites and brands we designed, built and still run for our clients.', zh: '我們為客戶設計、打造，而且持續經營的網站與品牌。' },
   'work.home.allSites': { en: 'All website work →', zh: '所有網站作品 →' },
   'work.home.allBrands': { en: 'All branding work →', zh: '所有品牌作品 →' },
+
+  // Homepage hero slider (Hero工廠 H04, Dec 2026)
+  'hs.owner.t1': { en: 'Your team,', zh: '你的團隊，' },
+  'hs.owner.t2': { en: 'plus AI departments.', zh: '再加 AI 部門。' },
+  'hs.owner.alt': { en: 'Small business owner in a client meeting at a cafe while his AI team handles messages', zh: '小老闆在咖啡店專心見客人，訊息交給 AI 團隊' },
+  'hs.clinic.t1': { en: 'Missed calls are', zh: '漏接一通電話，' },
+  'hs.clinic.t2': { en: 'missed patients.', zh: '就少一位病人。' },
+  'hs.clinic.alt': { en: 'Friendly Dental Centre website in Richmond, designed and run by Bluluma', zh: 'Bluluma 為列治文 Friendly Dental Centre 設計與經營的網站' },
+  'hs.realtor.t1': { en: 'Leads go cold', zh: '客人五分鐘沒回，' },
+  'hs.realtor.t2': { en: 'in five minutes.', zh: '就冷掉了。' },
+  'hs.realtor.alt': { en: 'Eric Kim Realty website for a Greater Vancouver realtor, designed by Bluluma', zh: 'Bluluma 為大溫哥華經紀人 Eric Kim 設計的網站' },
+  'hs.time.t1': { en: 'Weekends are', zh: '週末，' },
+  'hs.time.t2': { en: 'weekends again.', zh: '真的是週末。' },
+  'hs.time.body': { en: 'Reports and admin are done before Monday. You work with Sony directly, and hear back within 1 business day.', zh: '報表和行政，星期一打開就已經做好了。你直接跟 Sony 合作，1 個工作天內回覆。' },
 };
