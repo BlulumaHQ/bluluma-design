@@ -15,13 +15,13 @@ export const seoRoutes: RouteMeta[] = [
   {
     path: "/",
     priority: 1.0,
-    updated: "2026-12-08",
+    updated: "2026-12-14",
     en: {
-      title: "AI Departments for Solo Business — Automate Your Business | Bluluma",
+      title: "AI Business Systems — Run Your Business Like a Team of Ten | Bluluma",
       description: "More customers, fewer hours, no new hires. Sony Lin builds and runs an AI team for your business: calls answered, leads followed up, marketing posted, books kept, reviewed with you every month. English / 中文. Free strategy call.",
     },
     zh: {
-      title: "一人公司的 AI 部門・幫你的公司自動化｜Bluluma",
+      title: "AI 商業系統・一個人，也能像一間公司｜Bluluma",
       description: "多接客人、少做雜事、不用請人。Sony Lin 親自幫你建好並管理 AI 團隊：接電話、跟進客人、發行銷貼文、整理帳目，每月跟你一起檢討，中英文服務。免費策略諮詢。",
     },
   },
