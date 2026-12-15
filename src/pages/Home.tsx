@@ -58,16 +58,18 @@ function TeamDashboard({ role }: { role: Role }) {
 /* ───────── Homepage hero — Hero工廠 H04 Split Screen ─────────
    Slide 1 designed (flow canvas + live AI-team dashboard), slides 2–5 photos.
    Each slide: solid navy panel on the left, image visible on the right.
-   Header is sticky (76px) above the hero. */
-const HERO_H = 'h-[max(500px,min(600px,calc(100svh-196px)))] md:h-[min(70svh,640px)] lg:h-[max(520px,min(80svh,750px,calc(100svh-76px)))]';
+   Header is sticky (76px) above the hero.
+   Sizes (Hero工廠 round 2): phone max(440, min(560, 100svh − 76 − 120)), tablet portrait min(70svh, 640),
+   laptop/desktop min(80svh, 750, 100svh − 76 − 64) but never below 460, so the next section peeks. */
+const HERO_H = 'h-[max(440px,min(560px,calc(100svh-196px)))] md:h-[min(70svh,640px)] lg:h-[max(460px,min(80svh,750px,calc(100svh-140px)))]';
 
 type Cta = { to: string; label: string };
 function CtaLink({ to, children, className }: { to: string; children: ReactNode; className: string }) {
   return to.startsWith('#') ? <a href={to} className={className}>{children}</a> : <Link to={to} className={className}>{children}</Link>;
 }
 
-function SplitCopy({ eyebrow, t1, t2, body, primary, secondary, note, main = false, aside }: {
-  eyebrow: string; t1: string; t2: string; body: string; primary: Cta; secondary: Cta; note?: string; main?: boolean; aside?: ReactNode;
+function SplitCopy({ eyebrow, t1, t2, body, primary, secondary, extra, note, main = false, aside }: {
+  eyebrow: string; t1: string; t2: string; body: string; primary: Cta; secondary: Cta; extra?: Cta; note?: string; main?: boolean; aside?: ReactNode;
 }) {
   const H = main ? 'h1' : 'h2';
   return (
@@ -81,6 +83,7 @@ function SplitCopy({ eyebrow, t1, t2, body, primary, secondary, note, main = fal
           <div data-hero-in className="ait-hero-actions !mt-7">
             <Button asChild variant="siteLight"><CtaLink to={primary.to} className="">{primary.label}</CtaLink></Button>
             <CtaLink to={secondary.to} className="ait-hero-link">{secondary.label} <ArrowRight size={16} /></CtaLink>
+            {extra && <CtaLink to={extra.to} className="ait-hero-link">{extra.label} <ArrowRight size={16} /></CtaLink>}
           </div>
           {note && <small data-hero-in className="ait-hero-note">{note}</small>}
         </div>
@@ -114,7 +117,7 @@ function HomeHero() {
     {
       kind: 'photo', src: '/images/hero/eric-kim-realty-vancouver-realtor-website.webp', alt: t('hs.realtor.alt'), reveal: 'diagonal', textFx: 'blur',
       content: <SplitCopy eyebrow={t('role.realtor')} t1={t('hs.realtor.t1')} t2={t('hs.realtor.t2')} body={t('role.realtor.body')}
-        primary={consult} secondary={{ to: '/real-estate', label: t('role.realtor.cta2') }} />,
+        primary={consult} secondary={{ to: '/real-estate', label: t('role.realtor.cta2') }} extra={{ to: '/presale', label: t('role.presale.cta2') }} />,
     },
     {
       kind: 'photo', src: '/images/home/business-owner-weekend-with-kids-seawall.webp', alt: t('tb.3.alt'), reveal: 'zoom', textFx: 'chars',
