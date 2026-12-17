@@ -300,6 +300,33 @@ function portfolioPages(rows: FeedRow[]): Page[] {
 }
 
 
+/* ---------------- FAQPage JSON-LD from the visible FAQ ---------------- */
+// Every on-page FAQ renders as <details><summary>Q</summary><p>A</p></details>
+// (components/ConversionWebsitesPage Faq + IndustryPlans IndustryFAQ). Reading the Q&A back
+// from the server-rendered HTML keeps the schema identical to what visitors see.
+const decode = (s: string) =>
+  s
+    .replace(/<[^>]+>/g, "")
+    .replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">")
+    .replace(/&quot;/g, '"').replace(/&#x27;|&#39;/g, "'").replace(/&nbsp;/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+function faqJsonLd(body: string, url: string) {
+  const items: { q: string; a: string }[] = [];
+  const re = /<details[^>]*>\s*<summary[^>]*>([\s\S]*?)<\/summary>\s*<p[^>]*>([\s\S]*?)<\/p>\s*<\/details>/g;
+  for (const m of body.matchAll(re)) {
+    const q = decode(m[1].replace(/<span[^>]*aria-hidden="true"[^>]*>[\s\S]*?<\/span>/g, ""));
+    const a = decode(m[2]);
+    if (q && a) items.push({ q, a });
+  }
+  if (items.length < 2) return null;
+  return {
+    "@type": "FAQPage",
+    "@id": `${url}#faq`,
+    mainEntity: items.map((it) => ({ "@type": "Question", name: it.q, acceptedAnswer: { "@type": "Answer", text: it.a } })),
+  };
+}
+
 /* ---------------- Full-page SSR for static routes ---------------- */
 // Renders each seoRoutes page with React (src/entry-server.tsx) so the static HTML
 // carries the page's real text, not just meta. Browser JS still mounts on top.
@@ -385,6 +412,15 @@ export default function prerenderPlugin(): Plugin {
           }
         }
         await ssr.close();
+        let faqPages = 0;
+        for (const p of pages) {
+          if (!p.body) continue;
+          const faq = faqJsonLd(p.body, abs(p.path, p.lang));
+          if (!faq) continue;
+          p.jsonLd = [...(p.jsonLd ?? []), faq];
+          faqPages++;
+        }
+        config.logger.info(`bluluma-prerender: FAQPage schema on ${faqPages} pages`);
         config.logger.info(`bluluma-prerender: server-rendered ${rendered} static pages`);
       } catch (e) {
         config.logger.warn(`bluluma-prerender: SSR unavailable (${(e as Error).message})`);
