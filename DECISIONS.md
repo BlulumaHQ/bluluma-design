@@ -2,6 +2,7 @@
 
 新的放最上面。格式：`- YYYY-MM-DD：決定內容（為什麼）`。資料來源：roadmap.md、AGENTS.md 與 git commit 訊息。
 
+- 2026-12-18：`/realtor-kit`（+ `/zh/`、`/zh-cn/`）Realtor 小幫手包領取頁做成預覽：noindex（LocaleHead、Pages/Netlify middleware 的 X-Robots-Tag）、不進 sitemap／seoRoutes；表單為預覽狀態，`src/lib/realtorKit.ts` 的 `deliveryConnected=false` 時只驗證、不送出、不寄信。PDF 寄送、同意紀錄、跟進信排程尚未接，接好後才改 true 並移除 noindex（Claude 自己決定）。
 - 2026-12-14：品牌描述語改為「AI Business Systems」，hero eyebrow 改為「Run your business like a team of ten」／「一個人，也能像一間公司」。
 - 2026-12-14：首頁 hero 改用 Hero工廠 H04 重做，canvas 會跟著游標，依裝置調整大小。
 - 2026-12-13：品牌更新：深夜色 + lime 強調色。

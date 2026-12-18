@@ -951,6 +951,14 @@ html:has(.hc-page) { scroll-behavior: smooth; }
 .site-page .site-insight-card h3 { font-size: 20px; font-weight: 700; }
 .site-page .site-insight-card [class*="normal-case"] { font-size: 12px; color: hsl(var(--muted-foreground)); }
 .site-page .site-page-price { font-size: 48px; color: hsl(var(--primary)); line-height: 1.2; background: none; -webkit-text-fill-color: currentColor; }
+/* /realtor-kit: white form card inside the dark hero keeps its own text colours */
+.site-page .site-page-hero .rk-card, .site-page .site-page-hero .rk-card span, .site-page .site-page-hero .rk-card label { color: hsl(var(--foreground)); }
+.site-page .site-page-hero .rk-card p { font-size: 15px; color: hsl(var(--muted-foreground)); }
+.site-page .site-page-hero .rk-card p.rk-small { font-size: 13px; }
+.site-page .site-page-hero .rk-card p[role="alert"] { color: hsl(var(--destructive)); font-size: 14px; }
+.site-page .site-page-hero .rk-card a:not(.site-button) { color: hsl(var(--primary)); }
+.site-page .rk-card form { border: 0; padding: 0; background: none; box-shadow: none; border-radius: 0; }
+.site-page .rk-card h2 { font-size: 26px; line-height: 1.2; }
 .site-page-cta, .site-page-final { padding: 96px 24px; background: hsl(var(--background)); border: 0; }
 .site-page .site-page-cta > .section-container { max-width: 1152px; border-radius: 24px; padding: 72px 48px; background: hsl(var(--dark-bg)); }
 .site-page .site-page-inline-cta { border-radius: 24px; padding: 72px 48px; background: hsl(var(--dark-bg)); }

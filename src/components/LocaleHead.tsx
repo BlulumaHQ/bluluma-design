@@ -34,8 +34,8 @@ const CANONICAL_ALIASES: Record<string, string> = {
   "/work": "/portfolio",
   "/case-study": "/case-studies",
 };
-/** Pages that should never be indexed. */
-const NOINDEX = new Set(["/thank-you"]);
+/** Pages that should never be indexed. /realtor-kit is a preview until launch: remove it here, in functions/_middleware.ts and netlify/edge-functions/platform-noindex.ts when it goes live. */
+const NOINDEX = new Set(["/thank-you", "/realtor-kit"]);
 
 /** Canonical, og:url and hreflang alternates for every route, in all three language versions. */
 export default function LocaleHead() {
