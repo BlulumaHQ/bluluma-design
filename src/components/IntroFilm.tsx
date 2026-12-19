@@ -88,7 +88,7 @@ export default function IntroFilm() {
       </div>
       <div className="film-wrap" onPointerMove={follow} onPointerLeave={settle}>
         <div ref={stage} className="film-stage" data-state={state} onClick={state === 'idle' ? play : undefined}>
-          <video ref={film} className="film-video" preload="none" playsInline controls={state === 'playing'} tabIndex={state === 'playing' ? 0 : -1}
+          <video ref={film} className="film-video" preload="none" poster={state === 'playing' ? `${V}-poster.webp` : undefined} playsInline controls={state === 'playing'} tabIndex={state === 'playing' ? 0 : -1}
             aria-label={t('film.alt')} onEnded={() => { if (document.fullscreenElement) void document.exitFullscreen(); setState('ended'); }} />
           {state === 'idle' && <>
             <img className="film-poster" src={`${V}-poster.webp`} srcSet={`${V}-poster-sm.webp 800w, ${V}-poster.webp 1600w`} sizes="(max-width: 1248px) 100vw, 1200px"

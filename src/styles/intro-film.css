@@ -49,3 +49,5 @@
   .film-end { gap: 12px; padding: 12px; }
 }
 @media (prefers-reduced-motion: reduce) { .film-play, .film-play svg, .film-play-tri, .film-loop { transition: none; } .film-end { animation: none; } }
+
+.bh-stage .bh-eyebrow { text-wrap: balance; }
