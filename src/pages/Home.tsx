@@ -13,6 +13,7 @@ import CostCalculator from '@/components/CostCalculator';
 import { SONY_PHOTO } from '@/components/MeetSony';
 import { IndustryReveal as Reveal } from '@/components/IndustryReveal';
 import { Button } from '@/components/ui/button';
+import IntroFilm from '@/components/IntroFilm';
 import HomeMarquee from '@/components/HomeMarquee';
 import { useHomeMotion } from '@/hooks/useHomeMotion';
 import '@/styles/home-motion.css';
@@ -101,7 +102,7 @@ function HomeHero() {
     {
       kind: 'designed', canvas: 'flow', reveal: 'fade', textFx: 'words',
       content: <SplitCopy main eyebrow={t('ait.hero.eyebrow')} t1={t('ait.hero.title1')} t2={t('ait.hero.title2')} body={t('ait.hero.body')}
-        primary={consult} secondary={{ to: '#ai-team', label: t('ait.hero.cta2') }} note={t('ait.hero.note')}
+        primary={consult} secondary={{ to: '#film', label: t('film.play') }} note={t('ait.hero.note')}
         aside={<div data-hero-in className="bh-dash hidden lg:block"><TeamDashboard role="solo" /></div>} />,
     },
     {
@@ -147,6 +148,8 @@ export default function Home() {
     <HomeHero />
 
     <section className="home-trust"><div className="site-container"><span>{t('home.trust')}</span><p>Tsai Orthodontics <i>·</i> Eric Kim Realty <i>·</i> TTOP Chicken <i>·</i> K. Chen Construction <i>·</i> Bisou Hair Salon</p></div></section>
+
+    <IntroFilm />
 
     <HomeMarquee />
 

@@ -2,6 +2,7 @@
 
 新的放最上面。格式：`- YYYY-MM-DD：決定內容（為什麼）`。資料來源：roadmap.md、AGENTS.md 與 git commit 訊息。
 
+- 2026-12-19：首頁 hero 下面加 49 秒品牌影片（IntroFilm），hero 第二個按鈕改成「看 49 秒影片」，按了直接播放；影片檔自架在 public/video，平常只載入封面圖。
 - 2026-12-14：品牌描述語改為「AI Business Systems」，hero eyebrow 改為「Run your business like a team of ten」／「一個人，也能像一間公司」。
 - 2026-12-14：首頁 hero 改用 Hero工廠 H04 重做，canvas 會跟著游標，依裝置調整大小。
 - 2026-12-13：品牌更新：深夜色 + lime 強調色。

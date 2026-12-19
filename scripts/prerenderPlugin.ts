@@ -93,12 +93,25 @@ const crumbs = (lang: Variant, items: { name: string; path: string }[]) => ({
   itemListElement: items.map((it, i) => ({ "@type": "ListItem", position: i + 1, name: it.name, item: abs(it.path, lang) })),
 });
 
+/** Homepage intro film (src/components/IntroFilm.tsx). */
+const introFilm = (lang: Lang) => ({
+  "@type": "VideoObject",
+  name: lang === "zh" ? "Bluluma：一個人，也能像一間公司" : "Bluluma: run your business like a team",
+  description: lang === "zh" ? "49 秒看懂 Bluluma 怎麼用 AI 團隊幫小公司接電話、排預約、寄發票、跟進客人。" : "In 49 seconds: how Bluluma's AI team answers calls, books clients, sends invoices and follows up for small businesses.",
+  thumbnailUrl: [`${SITE}/video/bluluma-ai-business-systems-intro-poster.webp`],
+  contentUrl: `${SITE}/video/bluluma-ai-business-systems-intro-1080.mp4`,
+  uploadDate: "2026-12-19T12:00:00-08:00",
+  duration: "PT49S",
+  inLanguage: "en",
+  publisher: { "@id": `${SITE}/#organization` },
+});
+
 function collectPages(assetImage: (slug: string) => string | undefined): Page[] {
   const pages: Page[] = [];
   for (const lang of ["en", "zh"] as Lang[]) {
     for (const r of seoRoutes) {
       const m = r[lang];
-      pages.push({ path: r.path, lang, title: m.title, description: m.description, body: "", lastmod: r.updated });
+      pages.push({ path: r.path, lang, title: m.title, description: m.description, body: "", lastmod: r.updated, ...(r.path === "/" ? { jsonLd: [introFilm(lang)] } : {}) });
     }
     for (const raw of articles) {
       const a = localizeArticle(raw, lang);
