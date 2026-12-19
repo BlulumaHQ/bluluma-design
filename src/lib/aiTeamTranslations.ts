@@ -46,7 +46,7 @@ export const aiTeamTranslations: Record<string, Record<Lang, string>> = {
   'role.presale.r5': { en: 'Weekly sales report ready', zh: '每週銷售報表已準備好' },
 
   // Hero
-  'ait.hero.eyebrow': { en: 'RUN YOUR BUSINESS LIKE A TEAM OF TEN', zh: '一個人，也能像一間公司' },
+  'ait.hero.eyebrow': { en: 'RUN YOUR BUSINESS LIKE A TEAM OF THIRTY', zh: '一個人，也能像一間公司' },
   'ait.hero.title1': { en: 'More customers. Fewer hours.', zh: '多接客人、少做雜事，' },
   'ait.hero.title2': { en: 'No new hires.', zh: '不用請人。' },
   'ait.hero.body': { en: 'Bluluma builds an AI team that answers every call, follows up every lead, posts your marketing and keeps your books. Sony sets it up, runs it every month and is the one you call when you need something — in English or 中文.', zh: 'Bluluma 幫你建立 AI 團隊：每通電話都接、每個客人都跟進、行銷照常發、帳目自動整理。由 Sony 親自幫你建好、每個月幫你管理，有任何問題直接找他，中英文都可以。' },

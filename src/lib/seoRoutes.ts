@@ -17,7 +17,7 @@ export const seoRoutes: RouteMeta[] = [
     priority: 1.0,
     updated: "2026-12-19",
     en: {
-      title: "AI Business Systems — Run Your Business Like a Team of Ten | Bluluma",
+      title: "AI Business Systems — Run Your Business Like a Team of Thirty | Bluluma",
       description: "More customers, fewer hours, no new hires. Sony Lin builds and runs an AI team for your business: calls answered, leads followed up, marketing posted, books kept, reviewed with you every month. English / 中文. Free strategy call.",
     },
     zh: {
