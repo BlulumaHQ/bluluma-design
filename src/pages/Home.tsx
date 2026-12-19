@@ -1,10 +1,10 @@
 import SiteBrowserFrame from '@/components/SiteBrowserFrame';
 import { Link } from 'react-router-dom';
-import { IconReceptionist as PhoneCall, IconSales as Users, IconMarketing as Megaphone, IconAssistant as FileText, IconManager as LayoutDashboard, IconArrow as ArrowRight, IconCheck as Check, IconFound as Search, IconWin as UserCheck, IconServe as HeartHandshake, IconOffice as BarChart3, IconCheck as CheckIcon } from '@/components/BrandIcons';
+import { IconReceptionist as PhoneCall, IconSales as Users, IconMarketing as Megaphone, IconAssistant as FileText, IconManager as LayoutDashboard, IconFound as Search, IconWin as UserCheck, IconServe as HeartHandshake, IconOffice as BarChart3, IconCheck as CheckIcon } from '@/components/BrandIcons';
 import { useLang } from '@/lib/i18n';
 import HomeTestimonials from '@/components/HomeTestimonials';
-import { useMemo, type ReactNode } from 'react';
-import { HeroStage, type HeroSlide } from '@/components/hero-stage';
+import { useMemo } from 'react';
+import HomeHero from '@/components/HomeHero';
 import FeedPortfolioCard from '@/components/FeedPortfolioCard';
 import { usePortfolioFeed } from '@/lib/portfolioFeed';
 import { selectHomepageProjects } from '@/lib/homepagePortfolio';
@@ -29,114 +29,6 @@ const TEAM = [
 ] as const;
 
 const JOURNEY = [Search, UserCheck, HeartHandshake, BarChart3];
-
-/** TeamDashboard keeps its per-visitor stats; the homepage hero shows the solo-business view. */
-const ROLES = ['solo', 'owner', 'clinic', 'realtor', 'presale'] as const;
-type Role = typeof ROLES[number];
-
-function TeamDashboard({ role }: { role: Role }) {
-  const { t } = useLang();
-  return (
-    <div className="ait-dash" role="img" aria-label={t('ait.dash.aria')}>
-      <div className="ait-dash-bar"><i /><i /><i /><span>{t('ait.dash.title')}</span><em><b />{t('ait.dash.live')}</em></div>
-      <ul className="ait-dash-rows">
-        {TEAM.map((m, i) => (
-          <li key={`${role}-${i}`} className={`ait-tone-${m.tone}`} style={{ animationDelay: `${0.15 + i * 0.12}s` }}>
-            <span className="ait-dash-avatar"><m.icon size={26} /></span>
-            <span className="ait-dash-text"><strong>{t(`ait.dash.r${i + 1}.role`)}</strong><small>{t(role === 'solo' ? `ait.dash.r${i + 1}.stat` : `role.${role}.r${i + 1}`)}</small></span>
-            <Check size={16} className="ait-dash-check" />
-          </li>
-        ))}
-      </ul>
-      <div className="ait-dash-report">
-        <div><small>{t('ait.dash.report.time')}</small><strong>{t('ait.dash.report.body')}</strong></div>
-        <span className="ait-dash-approve">{t('ait.dash.report.btn')}</span>
-      </div>
-    </div>
-  );
-}
-
-/* ───────── Homepage hero — Hero工廠 H04 Split Screen ─────────
-   Slide 1 designed (flow canvas + live AI-team dashboard), slides 2–5 photos.
-   Each slide: solid navy panel on the left, image visible on the right.
-   Header is sticky (76px) above the hero.
-   Sizes (Hero工廠 round 2): phone max(440, min(560, 100svh − 76 − 120)), tablet portrait min(70svh, 640),
-   laptop/desktop min(80svh, 750, 100svh − 76 − 64) but never below 460, so the next section peeks. */
-const HERO_H = 'h-[max(440px,min(560px,calc(100svh-196px)))] md:h-[min(70svh,640px)] lg:h-[max(460px,min(80svh,750px,calc(100svh-140px)))]';
-
-type Cta = { to: string; label: string };
-function CtaLink({ to, children, className }: { to: string; children: ReactNode; className: string }) {
-  return to.startsWith('#') ? <a href={to} className={className}>{children}</a> : <Link to={to} className={className}>{children}</Link>;
-}
-
-function SplitCopy({ eyebrow, t1, t2, body, primary, secondary, extra, note, main = false, aside }: {
-  eyebrow: string; t1: string; t2: string; body: string; primary: Cta; secondary: Cta; extra?: Cta; note?: string; main?: boolean; aside?: ReactNode;
-}) {
-  const H = main ? 'h1' : 'h2';
-  return (
-    <div className="relative h-full">
-      <div aria-hidden className="bh-panel absolute inset-y-0 left-0 w-full lg:w-[54%]" />
-      <div className="site-container relative grid h-full items-center pb-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-16">
-        <div className="max-w-[560px]">
-          <span data-hero-in className="site-eyebrow bh-eyebrow">{eyebrow}</span>
-          <H data-hero-title className="bh-title">{t1}<br /><em>{t2}</em></H>
-          <p data-hero-in className="bh-body">{body}</p>
-          <div data-hero-in className="ait-hero-actions !mt-7">
-            <Button asChild variant="siteLight"><CtaLink to={primary.to} className="">{primary.label}</CtaLink></Button>
-            <CtaLink to={secondary.to} className="ait-hero-link">{secondary.label} <ArrowRight size={16} /></CtaLink>
-            {extra && <CtaLink to={extra.to} className="ait-hero-link">{extra.label} <ArrowRight size={16} /></CtaLink>}
-          </div>
-          {note && <small data-hero-in className="ait-hero-note">{note}</small>}
-        </div>
-        {aside}
-      </div>
-    </div>
-  );
-}
-
-function HomeHero() {
-  const { t } = useLang();
-  const consult: Cta = { to: '/consultation', label: t('ait.hero.cta') };
-  const ownerConsult: Cta = { to: '/consultation?team=owner', label: t('ait.hero.cta') };
-  const slides: HeroSlide[] = [
-    {
-      kind: 'designed', canvas: 'flow', reveal: 'fade', textFx: 'words',
-      content: <SplitCopy main eyebrow={t('ait.hero.eyebrow')} t1={t('ait.hero.title1')} t2={t('ait.hero.title2')} body={t('ait.hero.body')}
-        primary={consult} secondary={{ to: '#film', label: t('film.play') }} note={t('ait.hero.note')}
-        aside={<div data-hero-in className="bh-dash hidden lg:block"><TeamDashboard role="solo" /></div>} />,
-    },
-    {
-      kind: 'photo', src: '/images/home/small-business-owner-client-meeting-cafe.webp', alt: t('hs.owner.alt'), reveal: 'shutters', textFx: 'chars',
-      content: <SplitCopy eyebrow={t('role.owner')} t1={t('hs.owner.t1')} t2={t('hs.owner.t2')} body={t('role.owner.body')}
-        primary={ownerConsult} secondary={{ to: '#ai-team', label: t('role.owner.cta2') }} />,
-    },
-    {
-      kind: 'photo', src: '/images/hero/friendly-dental-centre-richmond-website-design.webp', alt: t('hs.clinic.alt'), reveal: 'circle', textFx: 'lines',
-      content: <SplitCopy eyebrow={t('role.clinic')} t1={t('hs.clinic.t1')} t2={t('hs.clinic.t2')} body={t('role.clinic.body')}
-        primary={ownerConsult} secondary={{ to: '/healthcare', label: t('role.clinic.cta2') }} />,
-    },
-    {
-      kind: 'photo', src: '/images/hero/eric-kim-realty-vancouver-realtor-website.webp', alt: t('hs.realtor.alt'), reveal: 'diagonal', textFx: 'blur',
-      content: <SplitCopy eyebrow={t('role.realtor')} t1={t('hs.realtor.t1')} t2={t('hs.realtor.t2')} body={t('role.realtor.body')}
-        primary={consult} secondary={{ to: '/real-estate', label: t('role.realtor.cta2') }} extra={{ to: '/presale', label: t('role.presale.cta2') }} />,
-    },
-    {
-      kind: 'photo', src: '/images/home/business-owner-weekend-with-kids-seawall.webp', alt: t('tb.3.alt'), reveal: 'zoom', textFx: 'chars',
-      content: <SplitCopy eyebrow={t('role.solo')} t1={t('hs.time.t1')} t2={t('hs.time.t2')} body={t('hs.time.body')}
-        primary={consult} secondary={{ to: '#ai-team', label: t('ait.hero.cta2') }} />,
-    },
-  ];
-  return (
-    <HeroStage
-      slides={slides}
-      className={`bh-stage site-dark ${HERO_H}`}
-      overlay="rgba(14,19,32,0.12)"
-      designedBg="radial-gradient(110% 90% at 80% 45%, #1f2a48 0%, #121828 55%, #0e1320 100%)"
-      canvasColor="#7FA2EC"
-      accent="#D6EF5F"
-    />
-  );
-}
 
 export default function Home() {
   const { t, lang } = useLang();

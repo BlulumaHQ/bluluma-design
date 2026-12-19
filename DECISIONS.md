@@ -2,6 +2,7 @@
 
 新的放最上面。格式：`- YYYY-MM-DD：決定內容（為什麼）`。資料來源：roadmap.md、AGENTS.md 與 git commit 訊息。
 
+- 2026-12-19：首頁 hero 重新設計（HomeHero）：第一張是影片的三個機器人放進 logo 六角形，後三張是專為這個版面拍的 21:9 照片。hero 不放網站截圖、不放左右分割和分隔線；照片主體要完整，不放大低解析度的圖。
 - 2026-12-19：首頁 hero eyebrow 和英文 title 改為「team of thirty」，跟影片一致；中文不變。
 - 2026-12-19：首頁 hero 下面加 49 秒品牌影片（IntroFilm），hero 第二個按鈕改成「看 49 秒影片」，按了直接播放；影片檔自架在 public/video，平常只載入封面圖。
 - 2026-12-14：品牌描述語改為「AI Business Systems」，hero eyebrow 改為「Run your business like a team of ten」／「一個人，也能像一間公司」。
