@@ -22,9 +22,9 @@ const ROBOTS = [
 ] as const;
 
 const PHOTOS = [
-  { key: 'clinic', src: 'dental-clinic-front-desk-after-hours', x: '93%', to: '/healthcare', cta: 'role.clinic.cta2', team: true },
-  { key: 'realtor', src: 'realtor-home-showing-west-vancouver-dusk', x: '89%', to: '/real-estate', cta: 'role.realtor.cta2', team: false },
-  { key: 'time', src: 'weekend-family-vancouver-seawall-evening', x: '92%', to: '#ai-team', cta: 'ait.hero.cta2', team: false },
+  { key: 'clinic', src: 'dental-clinic-receptionist-helping-patient-vancouver', x: '100%', to: '/healthcare', cta: 'role.clinic.cta2', team: true },
+  { key: 'realtor', src: 'realtor-welcoming-couple-home-showing-vancouver', x: '100%', to: '/real-estate', cta: 'role.realtor.cta2', team: false },
+  { key: 'time', src: 'father-daughter-first-bike-ride-vancouver-seawall', x: '94%', to: '#ai-team', cta: 'ait.hero.cta2', team: false },
 ] as const;
 
 const TABS = ['role.solo', 'role.clinic', 'role.realtor', 'hh.time.tab'];
