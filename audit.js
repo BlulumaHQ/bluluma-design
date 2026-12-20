@@ -2,9 +2,9 @@
 (async()=>{const W=m=>new Promise(r=>setTimeout(r,m)),P=location.href;
 document.documentElement.innerHTML='<body style="margin:0;background:#999;overflow:hidden"></body>';
 const V=innerWidth,H=innerHeight,F=[];
-const mk=(w,h,x,y,s)=>{const f=document.createElement('iframe');f.style.cssText=`position:absolute;left:${x}px;top:${y}px;width:${w}px;height:${h}px;border:0;transform:scale(${s});transform-origin:0 0`;f.src=P;document.body.append(f);F.push(f)};
+const mk=(w,h,x,y,s)=>{const f=document.createElement('iframe');f.style.cssText=`position:absolute;left:${x}px;top:${y}px;width:${w}px;height:${h}px;border:0;transform:scale(${s});transform-origin:0 0`;f.src=P;document.body.append(f);F.push(f);const t0=performance.now(),iv=setInterval(()=>{try{const w=f.contentWindow;if(w.location.href!=='about:blank'&&!w.__p){w.__p=1;w.requestAnimationFrame=cb=>w.setTimeout(()=>cb(w.performance.now()),16);w.cancelAnimationFrame=i=>w.clearTimeout(i)}if(performance.now()-t0>9000)clearInterval(iv)}catch(e){}},3)};
 const ds=(V/4-6)/1440,top=Math.round(860*ds)+6,ps=(H-top)/740;
-const L=P.includes('lite')||window.LITE;if(L){for(let i=0;i<2;i++)mk(1440,860,i*V/4,0,ds);for(let i=0;i<3;i++)mk(390,740,i*(390*ps+10),top,ps)}else{for(let i=0;i<4;i++)mk(1440,860,i*V/4,0,ds);
+const L=window.LITE;if(L){for(let i=0;i<2;i++)mk(1440,860,i*V/4,0,ds);for(let i=0;i<3;i++)mk(390,740,i*(390*ps+10),top,ps)}else{for(let i=0;i<4;i++)mk(1440,860,i*V/4,0,ds);
 for(let i=0;i<5;i++)mk(390,740,i*(390*ps+10),top,ps);}const ND=L?2:4;
 await W(L?7000:5000);
 const doc=f=>f.contentDocument;
