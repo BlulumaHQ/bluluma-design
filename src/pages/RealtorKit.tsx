@@ -72,10 +72,7 @@ const COPY = {
   name: { en: "Name", zh: "姓名" },
   email: { en: "Email", zh: "Email" },
   brokerage: { en: "Brokerage", zh: "所屬公司" },
-  consent: {
-    en: "Yes, email me the free kit and a few follow-up emails about Bluluma's realtor tools and services. I can unsubscribe at any time.",
-    zh: "是的，請寄給我免費小幫手包，以及幾封關於 Bluluma 地產工具與服務的後續 email。我可以隨時取消訂閱。",
-  },
+  consent: REALTOR_KIT.consentText,
   errName: { en: "Please enter your name", zh: "請輸入你的姓名" },
   errEmail: { en: "Please enter a valid email", zh: "請輸入有效的 email" },
   errBrokerage: { en: "Please enter your brokerage", zh: "請輸入你所屬的公司" },
@@ -88,10 +85,15 @@ const COPY = {
   privacy: { en: "Privacy policy", zh: "隱私權政策" },
   pendingH: { en: "Preview only: not connected yet", zh: "預覽版：尚未接上" },
   pendingP: {
-    en: "Your entries passed the checks, but this preview does not send the kit. Nothing was sent, saved or emailed.",
-    zh: "你填的內容通過了檢查，但這個預覽頁不會寄出小幫手包。沒有任何資料被送出、儲存或寄信。",
+    en: "Your entries passed the checks, but the form is not connected yet. Nothing was saved and no email was sent.",
+    zh: "你填的內容通過了檢查，但表單還沒有接上。沒有任何資料被儲存，也沒有寄出任何信。",
   },
   pendingBack: { en: "Edit my entries", zh: "回去修改" },
+  savedH: { en: "We have your request", zh: "已收到你的申請" },
+  savedP: {
+    en: "Your details are saved, but the kit is not being emailed yet. No email has been sent. Questions:",
+    zh: "你的資料已記錄，但小幫手包目前還沒有開放自動寄送，尚未寄出任何 email。有問題請寫信到",
+  },
   doneH: { en: "Check your inbox", zh: "請查看收件匣" },
   doneP: {
     en: "The kit is on its way from Bluluma. If you do not see it in a few minutes, look in Promotions or Spam. Questions:",
@@ -143,10 +145,10 @@ const inputClass =
   "w-full border border-border px-4 py-3 text-base bg-background text-foreground rounded-lg focus:outline-none focus:border-primary transition-colors placeholder:text-muted-foreground aria-[invalid=true]:border-destructive";
 
 type Errors = Partial<Record<"name" | "email" | "brokerage" | "consent", string>>;
-type Phase = "form" | "pending" | "done";
+type Phase = "form" | "pending" | "saved" | "done";
 
 const RealtorKit = () => {
-  const { lang } = useLang();
+  const { lang, variant } = useLang();
   const zh = lang === "zh";
   const tx = (b: Bi) => (zh ? b.zh : b.en);
 
@@ -170,24 +172,22 @@ const RealtorKit = () => {
     if (!name) next.name = tx(COPY.errName);
     if (!EMAIL_RE.test(email)) next.email = tx(COPY.errEmail);
     if (!brokerage) next.brokerage = tx(COPY.errBrokerage);
-    if (!consent) next.consent = tx(COPY.errConsent);
+    if (!consent && REALTOR_KIT.consentRequired) next.consent = tx(COPY.errConsent);
     setErrors(next);
     const first = Object.keys(next)[0];
     if (first) {
       e.currentTarget.querySelector<HTMLElement>(`[name="${first === "consent" ? "casl_consent" : first}"]`)?.focus();
       return;
     }
-    if (!REALTOR_KIT.deliveryConnected) {
-      setPhase("pending");
-      return;
-    }
     setSubmitting(true);
     try {
-      fd.set("consent_text", COPY.consent.en);
       fd.set("consent_text_version", REALTOR_KIT.consentTextVersion);
-      fd.set("consent_language", zh ? "zh" : "en");
-      const res = await fetch("/.netlify/functions/contact", { method: "POST", body: fd, headers: { Accept: "application/json" } });
-      if (res.ok) setPhase("done");
+      fd.set("consent_language", variant);
+      const res = await fetch("/.netlify/functions/realtor-kit", { method: "POST", body: fd, headers: { Accept: "application/json" } });
+      const data = await res.json().catch(() => null);
+      if (res.ok && data?.ok) setPhase(data.sent ? "done" : "saved");
+      // No backend on this host, or storage not set up yet: say so, nothing was saved.
+      else if (res.status === 404 || res.status === 503) setPhase("pending");
       else setSendError(true);
     } catch {
       setSendError(true);
@@ -286,6 +286,14 @@ const RealtorKit = () => {
                 <Button variant="ghost" type="button" onClick={() => setPhase("form")} className="mt-6 site-button text-sm font-semibold">
                   {tx(COPY.pendingBack)}
                 </Button>
+              </div>
+            )}
+            {phase === "saved" && (
+              <div role="status">
+                <h2 className="text-2xl font-extrabold mb-3">{tx(COPY.savedH)}</h2>
+                <p className="leading-relaxed">
+                  {tx(COPY.savedP)} <a className="underline" href={`mailto:${REALTOR_KIT.contactEmail}`}>{REALTOR_KIT.contactEmail}</a>
+                </p>
               </div>
             )}
             {phase === "done" && (
