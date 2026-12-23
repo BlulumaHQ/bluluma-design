@@ -7,6 +7,7 @@ import fs from "node:fs";
 import path from "node:path";
 import type { Plugin, ResolvedConfig } from "vite";
 import { seoRoutes } from "../src/lib/seoRoutes";
+import { aiTeamTranslations } from "../src/lib/aiTeamTranslations";
 import { articles, localizeArticle } from "../src/lib/articles";
 import { HREFLANG, variantPrefix, type Lang, type Variant } from "../src/lib/locale";
 import { Converter } from "opencc-js/t2cn";
@@ -226,6 +227,16 @@ async function fetchPortfolio(): Promise<FeedRow[]> {
   return (await res.json()) as FeedRow[];
 }
 
+/** Breadcrumb and closing band (src/components/SiteFinalCTA.tsx) that portfolio pages show on screen. */
+const portfolioChrome = (lang: Lang, name: string) => {
+  const zh = lang === "zh";
+  const t = (key: string) => esc(aiTeamTranslations[key][lang]);
+  return {
+    crumbs: `<nav><a href="${localPath("/", lang)}">${zh ? "首頁" : "Home"}</a> <a href="${localPath("/portfolio", lang)}">${zh ? "作品集" : "Portfolio"}</a> <span>${esc(name)}</span></nav>`,
+    cta: `<section><h2>${t("ait.final.title")}</h2><p>${t("ait.final.body")}</p><a href="${localPath("/consultation", lang)}">${t("ait.hero.cta")}</a></section>`,
+  };
+};
+
 function portfolioPages(rows: FeedRow[]): Page[] {
   const pages: Page[] = [];
   const cats = new Map<string, { en: string; zh: string; items: FeedRow[] }>();
@@ -262,7 +273,7 @@ function portfolioPages(rows: FeedRow[]): Page[] {
         image,
         priority: 0.5,
         lastmod: r.publish_date?.slice(0, 10),
-        body: `<main><h1>${esc(r.title)}</h1><p>${esc(description)}</p></main>`,
+        body: `<main>${portfolioChrome(lang, base).crumbs}<h1>${esc(r.title)}</h1><p>${esc(description)}</p><ul>${services.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>${r.live_url ? `<a href="${esc(r.live_url)}">${zh ? "瀏覽網站" : "Visit Website"}</a>` : ""}${portfolioChrome(lang, base).cta}</main>`,
         jsonLd: [
           {
             "@type": "CreativeWork",
@@ -298,7 +309,7 @@ function portfolioPages(rows: FeedRow[]): Page[] {
         title,
         description,
         priority: 0.6,
-        body: `<main><h1>${esc(title)}</h1><p>${esc(description)}</p><ul>${links}</ul></main>`,
+        body: `<main>${portfolioChrome(lang, name).crumbs}<h1>${esc(title)}</h1><p>${esc(description)}</p><ul>${links}</ul>${portfolioChrome(lang, name).cta}</main>`,
         jsonLd: [
           crumbs(lang, [
             { name: zh ? "首頁" : "Home", path: "/" },
@@ -340,8 +351,8 @@ function faqJsonLd(body: string, url: string) {
   };
 }
 
-/* ---------------- Full-page SSR for static routes ---------------- */
-// Renders each seoRoutes page with React (src/entry-server.tsx) so the static HTML
+/* ---------------- Full-page SSR for static routes and articles ---------------- */
+// Renders each seoRoutes page and insight article with React (src/entry-server.tsx) so the static HTML
 // carries the page's real text, not just meta. Browser JS still mounts on top.
 async function createSsrRenderer(root: string) {
   // The dev SSR transform emits jsxDEV calls, which need React's development builds.
@@ -415,7 +426,10 @@ export default function prerenderPlugin(): Plugin {
         const ssr = await createSsrRenderer(config.root);
         let rendered = 0;
         for (const p of pages) {
-          if (p.body || !seoRoutes.some((r) => r.path === p.path)) continue;
+          // Static routes and articles get the whole page as visitors see it; an article
+          // keeps its plain h1 + text body if the render fails.
+          const isArticle = /^\/insights\/[a-z0-9-]+$/.test(p.path) && articles.some((x) => p.path === `/insights/${x.slug}`);
+          if (!isArticle && (p.body || !seoRoutes.some((r) => r.path === p.path))) continue;
           try {
             const html = cleanSsrHtml(ssr.render(p.path, p.lang));
             p.body = p.lang === "zh-cn" ? hansHtml(html) : html;
@@ -434,7 +448,7 @@ export default function prerenderPlugin(): Plugin {
           faqPages++;
         }
         config.logger.info(`bluluma-prerender: FAQPage schema on ${faqPages} pages`);
-        config.logger.info(`bluluma-prerender: server-rendered ${rendered} static pages`);
+        config.logger.info(`bluluma-prerender: server-rendered ${rendered} pages`);
       } catch (e) {
         config.logger.warn(`bluluma-prerender: SSR unavailable (${(e as Error).message})`);
       }
@@ -446,6 +460,8 @@ export default function prerenderPlugin(): Plugin {
         fs.writeFileSync(file, renderPage(template, p));
       }
       fs.writeFileSync(path.join(outDir, "sitemap.xml"), sitemap(pages));
+      // Netlify sets COMMIT_REF; the site check polls this to know the new deploy is live.
+      if (process.env.COMMIT_REF) fs.writeFileSync(path.join(outDir, "build-sha.txt"), process.env.COMMIT_REF);
       config.logger.info(`bluluma-prerender: wrote ${pages.length} pages + sitemap.xml`);
     },
   };

@@ -1,4 +1,4 @@
-import type { Lang } from './i18n';
+import type { Lang } from './locale';
 
 /** Homepage (AI team for one-person companies), consultation form and new nav labels. */
 export const aiTeamTranslations: Record<string, Record<Lang, string>> = {
