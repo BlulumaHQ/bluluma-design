@@ -15,7 +15,7 @@ export const seoRoutes: RouteMeta[] = [
   {
     path: "/",
     priority: 1.0,
-    updated: "2026-12-19",
+    updated: "2026-12-23",
     en: {
       title: "AI Business Systems — Run Your Business Like a Team of Thirty | Bluluma",
       description: "More customers, fewer hours, no new hires. Sony Lin builds and runs an AI team for your business: calls answered, leads followed up, marketing posted, books kept, reviewed with you every month. English / 中文. Free strategy call.",
@@ -270,14 +270,14 @@ export const seoRoutes: RouteMeta[] = [
   {
     path: "/agency",
     priority: 0.6,
-    updated: "2026-11-19",
+    updated: "2026-12-23",
     en: {
       title: "About Bluluma — Led by Creative Director Sony Lin",
-      description: "Bluluma is a Vancouver design studio led by Sony Lin: 20+ years and 500+ websites for clinics, Realtors and pre-sale developers, in English and Chinese.",
+      description: "Bluluma was founded in Vancouver in 2012 by Sony Lin, a designer with 20+ years of experience and 500+ websites, in English and Chinese.",
     },
     zh: {
       title: "關於 Bluluma｜創意總監 Sony Lin 帶領的溫哥華設計工作室",
-      description: "Bluluma 由創意總監 Sony Lin 帶領，20 年以上經驗、500+ 個網站，專為診所、房仲與預售建案打造中英雙語網站。",
+      description: "Bluluma 2012 年創立於溫哥華，創辦人 Sony Lin 有 20 多年設計經驗，做過 500+ 個網站，提供中英雙語服務。",
     },
   },
   {

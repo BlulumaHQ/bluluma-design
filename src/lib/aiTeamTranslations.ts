@@ -104,7 +104,7 @@ export const aiTeamTranslations: Record<string, Record<Lang, string>> = {
   'ait.proof.title': { en: 'You work with me, not a ticket system.', zh: '你直接跟我合作，不是跟客服系統。' },
   'ait.proof.body': { en: "I'm Sony Lin. I've built 500+ websites over 20+ years for Vancouver businesses, and today I run my own 10+ brands with an AI team. When you work with Bluluma, I map your workload, build your system and review it with you every month on a short Zoom call. Questions go straight to me.", zh: '我是 Sony Lin，20 多年來幫溫哥華的公司做了 500 多個網站，現在用 AI 團隊經營自己 10 個以上的品牌。跟 Bluluma 合作，由我親自分析你的工作、幫你建好系統，每個月用一次簡短的 Zoom 跟你一起檢討。有任何問題直接找我。' },
   'ait.proof.s1': { en: 'websites built', zh: '個網站' },
-  'ait.proof.s2': { en: 'years in business', zh: '年經驗' },
+  'ait.proof.s2': { en: 'years of design experience', zh: '年設計經驗' },
   'ait.proof.s3': { en: 'business day to reply', zh: '個工作天內回覆' },
   'ait.proof.s4': { en: 'brands run with AI', zh: '個品牌用 AI 經營' },
   'ait.proof.link': { en: 'Meet Sony →', zh: '認識 Sony →' },

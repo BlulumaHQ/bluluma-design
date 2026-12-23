@@ -46,7 +46,7 @@ const Agency = () => {
               {[
                 { labelKey: "agency.focus", valueKey: "agency.focus.value" },
                 { labelKey: "agency.location", valueKey: "agency.location.value" },
-                { labelKey: "agency.founded", value: "2024" },
+                { labelKey: "agency.founded", value: "2012" },
               ].map((item) => (
                 <div key={item.labelKey} className="site-page-card bg-background p-8">
                   <span className="text-label block mb-2">{t(item.labelKey)}</span>
