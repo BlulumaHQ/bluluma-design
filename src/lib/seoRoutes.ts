@@ -79,7 +79,7 @@ export const seoRoutes: RouteMeta[] = [
   {
     path: "/services",
     priority: 0.8,
-    updated: "2026-11-29",
+    updated: "2026-12-24",
     en: {
       title: "Services — AI Automation, Marketing & Websites | Bluluma",
       description: "AI automation first, then SEO & AEO, Google and Facebook ads, lead funnels, social media, video, websites and branding. One team runs it all. Free consultation.",

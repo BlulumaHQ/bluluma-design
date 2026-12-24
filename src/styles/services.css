@@ -1,0 +1,78 @@
+/* Services overview: each section has its own form (photo, day log, index, real work). No card rows. */
+.svx-hero { position: relative; overflow: hidden; }
+.svx-hero-photo { position: absolute; inset: 0 0 0 auto; width: 56%; height: 100%; object-fit: cover; object-position: 78% 40%; }
+.svx-hero .ait-hero { position: relative; overflow: visible; display: flex; align-items: center; min-height: min(620px, 74svh); padding: 72px 24px; }
+.svx-hero-copy { width: 40%; }
+.svx-hero .ait-hero h1 { margin: 0; font-size: clamp(38px, 4vw, 56px); }
+.svx-hero-copy p { margin: 22px 0 30px; font-size: 18px; line-height: 1.6; color: hsl(var(--dark-muted)); text-wrap: pretty; }
+
+.svx-day { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 80px; align-items: start; }
+.svx-day-copy { position: sticky; top: 120px; }
+.svx .home-h2 { margin-top: 0; text-wrap: balance; }
+.svx-day-copy > p { margin: 22px 0 28px; font-size: 18px; line-height: 1.6; color: hsl(var(--site-body)); }
+.svx-link { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 700; color: hsl(var(--primary)); }
+.svx-log { list-style: none; margin: 0; padding: 0; }
+.svx-log li { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 24px; align-items: baseline; padding: 26px 0; border-top: 1px solid hsl(var(--border)); }
+.svx-log li:first-child { padding-top: 0; border-top: 0; }
+.svx-log time { font-family: 'Inter Tight', 'Inter', sans-serif; font-size: 34px; font-weight: 700; line-height: 1; letter-spacing: -.03em; font-variant-numeric: tabular-nums; color: hsl(var(--primary)); }
+.svx-log strong { display: block; font-size: 21px; font-weight: 600; line-height: 1.4; color: hsl(var(--foreground)); text-wrap: pretty; }
+.svx-log div > span { display: block; margin-top: 6px; font-size: 15px; color: hsl(var(--site-body)); }
+.svx-note { margin-top: 8px; padding-top: 22px; border-top: 1px solid hsl(var(--border)); font-size: 15px; color: hsl(var(--site-body)); }
+
+.svx-grow { padding-bottom: 0; }
+.svx-index { list-style: none; margin: 48px 0 0; padding: 0; }
+.svx-index li { border-top: 1px solid hsl(var(--dark-bg) / .14); }
+.svx-index a { display: block; transition: background-color .25s, color .25s; }
+.svx-index .site-container { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr) 30px; gap: 32px; align-items: center; padding-top: 38px; padding-bottom: 38px; }
+.svx-index strong { color: hsl(var(--foreground)); font-family: 'Inter Tight', 'Inter', 'Noto Sans TC', sans-serif; font-size: clamp(30px, 3.7vw, 50px); font-weight: 700; line-height: 1.08; letter-spacing: -.035em; transition: transform .3s cubic-bezier(.2, .7, .2, 1); }
+.svx-index .site-container > span { font-size: 17px; line-height: 1.55; color: hsl(var(--site-body)); transition: color .25s; }
+.svx-index a:focus-visible { outline: 3px solid hsl(var(--primary)); outline-offset: -3px; }
+@media (hover: hover) and (pointer: fine) {
+  .svx-index a:hover { background: hsl(var(--dark-bg)); color: #fff; }
+  .svx-index a:hover strong { color: #fff; transform: translateX(16px); }
+  .svx-index a:hover .site-container > span { color: hsl(var(--dark-muted)); }
+  .svx-index a:hover svg { color: #D7F25C; }
+  .svx-work a:hover h3 { color: hsl(var(--primary)); }
+}
+
+.svx-work { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 56px 48px; margin-top: 48px; align-items: start; }
+.svx-brand { grid-column: 2; grid-row: 1 / span 2; }
+.svx-work a { display: block; }
+.svx-work img { display: block; width: 100%; height: auto; }
+.svx-web img, .svx-shop-shot { border: 1px solid hsl(var(--border)); }
+.svx-work h3 { display: flex; align-items: center; gap: 8px; margin-top: 20px; font-size: 24px; font-weight: 700; line-height: 1.25; transition: color .2s; }
+.svx-work h3 svg { flex: none; }
+.svx-work p { margin-top: 8px; font-size: 17px; line-height: 1.6; color: hsl(var(--site-body)); text-wrap: pretty; }
+.svx-shop a { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; align-items: center; }
+.svx-shop-shot { display: block; aspect-ratio: 4 / 3; overflow: hidden; background: hsl(var(--secondary)); }
+.svx-shop h3 { margin-top: 0; }
+
+.svx-final { padding: 96px 0; }
+.svx-final .site-container { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 48px; align-items: end; }
+.svx-final h2 { font-family: 'Inter Tight', 'Inter', 'Noto Sans TC', sans-serif; font-size: clamp(36px, 4.6vw, 64px); font-weight: 700; line-height: 1.04; letter-spacing: -.035em; text-wrap: balance; }
+.svx-final h2 span { display: inline-block; white-space: pre-wrap; }
+.svx-final p { margin-bottom: 26px; font-size: 18px; line-height: 1.6; color: hsl(var(--dark-muted)); }
+:lang(zh) .svx-index strong, :lang(zh) .svx-final h2 { letter-spacing: 0; line-height: 1.25; }
+/* Chinese headlines only break after punctuation */
+:lang(zh) .svx-day .home-h2, :lang(zh) .svx-final h2 { word-break: keep-all; overflow-wrap: normal; font-size: clamp(32px, 3.4vw, 48px); line-height: 1.25; }
+
+@media (max-width: 900px) {
+  .svx-hero-photo { position: static; width: 100%; height: auto; aspect-ratio: 4 / 3; max-height: 420px; object-position: 80% 45%; }
+  .svx-hero .ait-hero { min-height: 0; padding: 36px 24px 52px; }
+  .svx-hero-copy { width: 100%; max-width: 600px; }
+  .svx-day { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  .svx-day-copy { position: static; }
+  .svx-index .site-container { grid-template-columns: minmax(0, 1fr) 26px; gap: 10px 16px; padding-top: 28px; padding-bottom: 28px; }
+  .svx-index .site-container > span { grid-column: 1; grid-row: 2; }
+  .svx-index svg { grid-column: 2; grid-row: 1; width: 26px; }
+  .svx-final .site-container { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+}
+@media (max-width: 700px) {
+  .svx-log li { grid-template-columns: 74px minmax(0, 1fr); gap: 16px; padding: 22px 0; }
+  .svx-log time { font-size: 24px; }
+  .svx-log strong { font-size: 18px; }
+  .svx-work { grid-template-columns: minmax(0, 1fr); gap: 44px; }
+  .svx-brand { grid-column: 1; grid-row: auto; }
+  .svx-shop a { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .svx-final { padding: 64px 0; }
+}
