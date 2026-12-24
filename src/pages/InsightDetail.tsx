@@ -1,27 +1,11 @@
+import { Fragment } from "react";
 import { useParams, Link } from "react-router-dom";
 import { getArticleBySlug, localizeArticle } from "@/lib/articles";
 import { zhLabel } from "@/lib/articlesZh";
 import { useLang } from "@/lib/i18n";
 import { useDocumentMeta } from "@/lib/useDocumentMeta";
-import { useScrollReveal } from "@/hooks/useScrollReveal";
+import { FinalBand, LightHero } from "@/components/InnerParts";
 import { insightImages, insightInlineImages } from "@/pages/insightImages";
-
-const RevealSection = ({
-  children,
-  delay = 0,
-  className = "",
-}: {
-  children: React.ReactNode;
-  delay?: number;
-  className?: string;
-}) => {
-  const ref = useScrollReveal({ delay });
-  return (
-    <div ref={ref} className={className}>
-      {children}
-    </div>
-  );
-};
 
 const formatDate = (iso: string, lang: "en" | "zh" = "en") =>
   new Date(iso).toLocaleDateString(lang === "zh" ? "zh-TW" : "en-US", {
@@ -63,181 +47,36 @@ const InsightDetail = () => {
   const isRealtor = article.industry === "Realtor";
   const isDentist = article.industry === "Dentist";
 
+  // Section titles are stored as short lines without closing punctuation.
+  const isHeading = (p: string, i: number) => p.length < 80 && !p.includes("\n") && !p.startsWith("-") && !/[.。:：?？!！,，]$/.test(p) && i < paragraphs.length - 1;
+  const cta = isRealtor
+    ? { title: tx("Need a better real estate website?", "需要更好的房地產網站嗎？"), body: tx("A site built to turn visitors into buyers and sellers, with follow-up behind it.", "打造能把訪客變成買方與賣方的網站，後續跟進也一起做好。"), to: "/real-estate", label: tx("See the realtor plan", "看房仲方案") }
+    : isDentist
+      ? { title: tx("Need a better clinic website?", "需要更好的診所網站嗎？"), body: tx("A site built to bring in new patients and earn trust from the first visit.", "為吸引新病患而打造，從第一次造訪就建立信任。"), to: "/healthcare", label: tx("See the clinic plan", "看診所方案") }
+      : { title: tx("Planning a website refresh?", "正在規劃網站改版嗎？"), body: tx("We can help you decide whether it needs a redesign or a smaller fix.", "我們可以幫你判斷要重新設計，還是小幅調整就好。"), to: "/proposal", label: tx("Request a Quote", "索取報價") };
+
   return (
-    <div className="site-page site-page-insightdetail">
-      {/* SEO-style hero */}
-      <section className="site-page-hero isolate section-border relative overflow-hidden">
-        <div className="section-container py-16 md:py-24">
-          <Link
-            to="/insights"
-            className="text-xs text-muted-foreground hover:text-foreground transition-colors duration-200 mb-6 inline-block"
-          >
-            {tx("← Back to Insights", "← 回到文章列表")}
-          </Link>
-          <div className="flex flex-wrap items-center gap-2 mb-4 text-[10px] uppercase tracking-widest font-medium">
-            <span className="text-primary">{L(article.category)}</span>
-            <span className="text-muted-foreground">·</span>
-            <Link
-              to={
-                isRealtor
-                  ? "/insights/realtor"
-                  : isDentist
-                    ? "/insights/dentist"
-                    : "/insights"
-              }
-              className="text-muted-foreground hover:text-primary transition-colors"
-            >
-              {L(article.industry)}
-            </Link>
-            <span className="text-muted-foreground">·</span>
-            <span className="text-muted-foreground normal-case tracking-normal">
-              {formatDate(article.date, lang)}
-            </span>
-          </div>
-          <h1 className="text-3xl md:text-5xl font-bold max-w-3xl">
-            {article.title}
-          </h1>
-          <p className="mt-4 text-muted-foreground max-w-2xl leading-relaxed">
-            {article.excerpt}
-          </p>
-          <div className="mt-6 flex flex-wrap gap-2">
-            {article.tags.map((t) => (
-              <span
-                key={t}
-                className="text-[11px] px-2.5 py-1 border border-border rounded text-muted-foreground"
-              >
-                {L(t)}
-              </span>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Hero image */}
-      {heroImage && (
-        <section className="section-border">
-          <div className="section-container">
-            <div className="mx-auto max-w-4xl aspect-[4/3] border border-border overflow-hidden">
-              <img
-                src={heroImage}
-                alt={article.title}
-                className="w-full h-full object-cover"
-              />
-            </div>
-          </div>
-        </section>
-      )}
-
-      {/* Content */}
-      <section>
-        <div className="section-container section-padding site-article-column">
+    <div className="home-page industry-theme in-page">
+      <LightHero title={article.title} sub={article.excerpt} crumb={<p className="in-crumb"><Link to="/insights">{tx("Insights", "文章")}</Link> / {L(article.category)} / {formatDate(article.date, lang)}</p>} />
+      <article className="site-container in-article">
+        {heroImage && <img className="in-article-top" src={heroImage} alt="" width={1600} height={1200} />}
+        <div className="in-article-body">
           {paragraphs.map((p, i) => {
             const trimmed = p.trim();
-            const isList = trimmed
-              .split("\n")
-              .every((l) => l.trim().startsWith("-"));
+            const lines = trimmed.split("\n");
+            const pic = inlineImages[i] && i < paragraphs.length - 1 && i > 0 && i % 3 === 0 ? inlineImages[i % inlineImages.length] : null;
             return (
-              <RevealSection key={i} delay={i * 40}>
-                <div className="mb-6">
-                  {isList ? (
-                    <ul className="list-disc pl-6 space-y-2 text-muted-foreground leading-relaxed">
-                      {trimmed.split("\n").map((line, j) => (
-                        <li key={j}>{line.replace(/^-\s*/, "")}</li>
-                      ))}
-                    </ul>
-                  ) : (
-                    <p className="text-muted-foreground leading-relaxed text-base md:text-lg">
-                      {trimmed}
-                    </p>
-                  )}
-                </div>
-                {inlineImages[i] && i < paragraphs.length - 1 && i > 0 && i % 3 === 0 && (
-                  <div className="my-10 border border-border overflow-hidden rounded-lg">
-                    <img
-                      src={inlineImages[i % inlineImages.length]}
-                      alt={`${article.title} — ${tx("illustration", "插圖")}`}
-                      className="w-full h-auto object-cover aspect-[16/9]"
-                      loading="lazy"
-                    />
-                  </div>
-                )}
-              </RevealSection>
+              <Fragment key={i}>
+                {lines.every((l) => l.trim().startsWith("-"))
+                  ? <ul>{lines.map((l, j) => <li key={j}>{l.trim().replace(/^-\s*/, "")}</li>)}</ul>
+                  : isHeading(trimmed, i) ? <h2>{trimmed}</h2> : <p>{trimmed}</p>}
+                {pic && <img src={pic} alt="" loading="lazy" />}
+              </Fragment>
             );
           })}
         </div>
-      </section>
-
-      {/* Industry-aware CTA */}
-      <section className="site-page-cta section-dark section-border">
-        <div className="section-container py-16 md:py-24 text-center">
-          <RevealSection>
-            {isRealtor ? (
-              <>
-                <h2 className="text-2xl md:text-3xl font-bold mb-4">
-                  {tx("Need a better real estate website?", "需要更好的房地產網站嗎？")}
-                </h2>
-                <p
-                  className="max-w-lg mx-auto mb-8 leading-relaxed"
-                 
-                >
-                  {tx(
-                    "Request a tailored proposal for a real estate website built to convert visitors into buyers and sellers.",
-                    "索取專屬提案，打造能把訪客轉換成買方與賣方的房地產網站。",
-                  )}
-                </p>
-                <Link
-                  to="/realtor"
-                  className="inline-block site-button px-8 py-3.5 text-sm font-semibold rounded-lg"
-                >
-                  {tx("View Realtor Website Service", "查看房仲網站服務")}
-                </Link>
-              </>
-            ) : isDentist ? (
-              <>
-                <h2 className="text-2xl md:text-3xl font-bold mb-4">
-                  {tx("Need a better dental practice website?", "需要更好的牙醫診所網站嗎？")}
-                </h2>
-                <p
-                  className="max-w-lg mx-auto mb-8 leading-relaxed"
-                 
-                >
-                  {tx(
-                    "Dental websites built to attract new patients and build trust from the first visit.",
-                    "為吸引新病患而打造的牙醫診所網站，從第一次造訪就建立信任。",
-                  )}
-                </p>
-                <Link
-                  to="/proposal"
-                  className="inline-block site-button px-8 py-3.5 text-sm font-semibold rounded-lg"
-                >
-                  {tx("Talk to Bluluma", "與 Bluluma 聊聊")}
-                </Link>
-              </>
-            ) : (
-              <>
-                <h2 className="text-2xl md:text-3xl font-bold mb-4">
-                  {tx("Planning a Website Refresh?", "正在規劃網站改版嗎？")}
-                </h2>
-                <p
-                  className="max-w-lg mx-auto mb-8 leading-relaxed"
-                 
-                >
-                  {tx(
-                    "If you're evaluating whether your website needs a redesign or structural update, we can help map the next step.",
-                    "如果你正在評估網站是否需要重新設計或調整架構，我們可以幫你規劃下一步。",
-                  )}
-                </p>
-                <Link
-                  to="/proposal"
-                  className="inline-block site-button px-8 py-3.5 text-sm font-semibold rounded-lg"
-                >
-                  {tx("Request a Quote", "索取報價")}
-                </Link>
-              </>
-            )}
-          </RevealSection>
-        </div>
-      </section>
+      </article>
+      <FinalBand {...cta} />
     </div>
   );
 };

@@ -71,41 +71,28 @@ export default function PackagePricing({ variant = "generic", showHeading = true
 
   if (variant === "generic") {
     return (
-      <section id="pricing" className="package-pricing section-border bg-background scroll-mt-24">
-        <div className="section-container section-padding">
-          {showHeading && (
-            <Reveal>
-              <span className="text-xs uppercase tracking-widest text-primary font-semibold">{tt("Pricing", "價格")}</span>
-              <h2 className="mt-3 text-3xl md:text-4xl font-bold max-w-2xl">{tt("A clear plan for each industry.", "每個產業，一個清楚的方案。")}</h2>
-            </Reveal>
-          )}
-          <div className={`${showHeading ? "mt-12" : ""} grid grid-cols-1 lg:grid-cols-3 gap-6`}>
-            {INDUSTRY_ORDER.map((v, i) => {
+      <section id="pricing" className="in-plans scroll-mt-24">
+        <div className="site-container">
+          {showHeading && <h2 className="home-h2">{tt("A clear plan for each industry.", "每個產業，一個清楚的方案。")}</h2>}
+          <div className="in-plans-grid">
+            {INDUSTRY_ORDER.map((v) => {
               const p = PACKAGES[v];
               return (
-                <Reveal key={v} delay={i * 80}>
-                  <div className="h-full p-8 border border-primary/40 rounded-xl bg-primary/5 flex flex-col">
-                    <div className="text-xs uppercase tracking-widest text-primary font-semibold">{tx(INDUSTRY_LABEL[v])}</div>
-                    <h3 className="mt-2 text-lg font-bold text-foreground">{tx(p.name)}</h3>
-                    <div className="mt-4"><PlanPrice variant={v} size="sm" /></div>
-                    <p className="mt-2 text-xs text-muted-foreground">{tx(p.term)}</p>
-                    <div className="mt-6 flex-1">
-                      <h4 className="text-sm font-bold mb-3">{tt("Launch — one-time", "上線建置（一次性）")}</h4>
-                      <List items={p.launch} tx={tx} />
-                      <h4 className="text-sm font-bold mt-6 mb-3">{tt("Every month", "每月包含")}</h4>
-                      <List items={p.monthlyItems} tx={tx} />
-                    </div>
-                    <Link to={p.href} className="mt-8 inline-flex items-center justify-center px-6 py-3.5 text-sm font-semibold rounded-lg site-button">
-                      {tt(`See ${INDUSTRY_LABEL[v].en}`, `查看${INDUSTRY_LABEL[v].zh}方案`)}
-                    </Link>
-                  </div>
-                </Reveal>
+                <article key={v}>
+                  <h2>{tx(INDUSTRY_LABEL[v])}<small>{tx(p.name)}</small></h2>
+                  <div className="in-plan-price"><PlanPrice variant={v} size="sm" /><p>{tx(p.term)}</p></div>
+                  <Link to={p.href} className="site-button inline-flex items-center justify-center">{tt(`See ${INDUSTRY_LABEL[v].en}`, `查看${INDUSTRY_LABEL[v].zh}方案`)}</Link>
+                  <div><h3>{tt("At launch, once", "上線建置（一次性）")}</h3><ul>{p.launch.map((x) => <li key={x.en}>{tx(x)}</li>)}</ul></div>
+                  <div><h3>{tt("Every month", "每月包含")}</h3><ul>{p.monthlyItems.map((x) => <li key={x.en}>{tx(x)}</li>)}</ul></div>
+                </article>
               );
             })}
           </div>
-          <Reveal delay={120}>
-            <div className="mt-6"><CustomQuoteCard tx={tx} tt={tt} /></div>
-          </Reveal>
+          <div className="in-quote">
+            <div><h2>{tt("Something else? Get a quote.", "其他需求？跟我們要報價。")}</h2><p>{tt("Priced to your scope after a short conversation.", "簡單了解需求後，依範圍報價。")}</p>
+              <Link to="/proposal" className="svx-link">{tt("Get a Quote", "索取報價")} →</Link></div>
+            <ul>{CUSTOM_QUOTE_ITEMS.map((x) => <li key={x.en}>{tx(x)}</li>)}</ul>
+          </div>
         </div>
       </section>
     );

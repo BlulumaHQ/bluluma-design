@@ -23,7 +23,7 @@ export const servicePagesTranslations: Record<string, Record<Lang, string>> = {
   'cw.badge.n': { en: 'Included in every package', zh: '每個方案都包含' },
 
   'cw.why.eyebrow': { en: 'What makes it a conversion website', zh: '什麼是高轉換率網站' },
-  'cw.why.h': { en: 'Good-looking is the minimum. Every page is planned around the next step a visitor should take.', zh: '好看只是基本。每一頁都圍繞著訪客下一步該做什麼來規劃。' },
+  'cw.why.h': { en: 'Good-looking is the minimum. Every page is planned around the next step a visitor should take.', zh: '好看只是基本。每一頁，都帶客人走到下一步。' },
   'cw.why.1.h': { en: 'A clear offer', zh: '清楚的訴求' },
   'cw.why.1.b': { en: "Visitors know what you do, who it's for and why you, within seconds.", zh: '幾秒內就讓訪客知道你做什麼、為誰服務、為什麼選你。' },
   'cw.why.2.h': { en: 'One obvious next step', zh: '明確的下一步' },
@@ -80,7 +80,7 @@ export const servicePagesTranslations: Record<string, Record<Lang, string>> = {
   'cw.faq.2.a': { en: "We still build it — request a quote and we'll scope a package for you.", zh: '一樣可以做。索取報價，我們會為你規劃合適的方案。' },
   'cw.faq.3.q': { en: 'Can you add a Chinese version?', zh: '可以加中文版嗎？' },
   'cw.faq.3.a': { en: 'Yes. A Chinese or second-language version is quoted separately.', zh: '可以。中文或第二語言版本另外報價。' },
-  'cw.final.h': { en: 'Ready for a website that brings in work?', zh: '準備好擁有一個能帶來生意的網站了嗎？' },
+  'cw.final.h': { en: 'Ready for a website that brings in work?', zh: "想要會帶生意的網站？我們來做。" },
   'cw.final.b': { en: "Tell us about your business. We'll reply with a clear plan and the right package.", zh: '告訴我們你的業務，我們會回覆清楚的計畫與合適的方案。' },
   'cw.final.pricing': { en: 'See pricing', zh: '查看價格' },
 

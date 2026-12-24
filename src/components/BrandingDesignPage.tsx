@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { useLang } from "@/lib/i18n";
+import { FinalBand, Steps } from "@/components/InnerParts";
 
 const IMG = "/images/branding";
 
@@ -22,7 +23,7 @@ const BrandingDesignPage = () => {
   const a = (en: string, zhText: string) => (zh ? zhText : en);
 
   return (
-    <div className="br-page">
+    <div className="br-page in-page">
       <link
         rel="stylesheet"
         href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Lato:wght@400;700&display=swap"
@@ -60,16 +61,9 @@ const BrandingDesignPage = () => {
       {/* What you get */}
       <section className="br-get">
         <div className="br-wrap">
-          <Eyebrow tone="blue">{t("br.get.eyebrow")}</Eyebrow>
-          <h2 className="br-h2">{t("br.get.h")}</h2>
-          <div className="br-g4">
-            {[1, 2, 3, 4].map((n) => (
-              <div key={n} className="br-card">
-                <p className="br-num">0{n}</p>
-                <h3>{t(`br.get.${n}.h`)}</h3>
-                <p>{t(`br.get.${n}.b`)}</p>
-              </div>
-            ))}
+          <div className="in-split">
+            <h2 className="home-h2">{t("br.get.h")}</h2>
+            <ul className="in-list">{[1, 2, 3, 4].map((n) => <li key={n}><div><strong>{t(`br.get.${n}.h`)}</strong><span>{t(`br.get.${n}.b`)}</span></div></li>)}</ul>
           </div>
         </div>
       </section>
@@ -222,31 +216,12 @@ const BrandingDesignPage = () => {
       {/* Process */}
       <section className="br-white">
         <div className="br-wrap">
-          <Eyebrow tone="blue">{t("br.proc.eyebrow")}</Eyebrow>
-          <h2 className="br-h2">{t("br.proc.h")}</h2>
-          <div className="br-g4">
-            {[1, 2, 3, 4].map((n) => (
-              <div key={n} className="br-step">
-                <p className="br-num">{t("br.proc.step")} {n}</p>
-                <h3>{t(`br.proc.${n}.h`)}</h3>
-                <p>{t(`br.proc.${n}.b`)}</p>
-              </div>
-            ))}
-          </div>
+          <h2 className="home-h2">{t("br.proc.h")}</h2>
+          <Steps items={[1, 2, 3, 4].map((n) => ({ h: t(`br.proc.${n}.h`), b: t(`br.proc.${n}.b`) }))} />
         </div>
       </section>
 
-      {/* Final CTA */}
-      <section className="br-final">
-        <div className="br-wrap">
-          <h2>{t("br.final.h")}</h2>
-          <p>{t("br.final.b")}</p>
-          <div className="br-actions br-actions--center">
-            <Link to="/proposal" className="br-btn br-btn--primary">{t("br.cta")}</Link>
-            <Link to="/services/web-design" className="br-btn br-btn--dark">{t("br.final.web")}</Link>
-          </div>
-        </div>
-      </section>
+      <FinalBand title={t("br.final.h")} body={t("br.final.b")} to="/proposal" label={t("br.cta")} />
     </div>
   );
 };
