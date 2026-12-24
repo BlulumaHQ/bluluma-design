@@ -79,7 +79,7 @@ export const seoRoutes: RouteMeta[] = [
   {
     path: "/services",
     priority: 0.8,
-    updated: "2026-11-29",
+    updated: "2026-12-24",
     en: {
       title: "Services — AI Automation, Marketing & Websites | Bluluma",
       description: "AI automation first, then SEO & AEO, Google and Facebook ads, lead funnels, social media, video, websites and branding. One team runs it all. Free consultation.",
@@ -92,7 +92,7 @@ export const seoRoutes: RouteMeta[] = [
   {
     path: "/services/seo-aeo",
     priority: 0.8,
-    updated: "2026-11-29",
+    updated: "2026-12-24",
     en: {
       title: "SEO & AEO — Get Found on Google and in AI Answers | Bluluma",
       description: "SEO audits, local SEO and Google Business Profile, plus AEO so ChatGPT, Perplexity and Google AI can find and recommend your business. Monthly reports.",
@@ -105,7 +105,7 @@ export const seoRoutes: RouteMeta[] = [
   {
     path: "/services/ads-lead-funnels",
     priority: 0.8,
-    updated: "2026-11-29",
+    updated: "2026-12-24",
     en: {
       title: "Google & Facebook Ads Management + Lead Funnels | Bluluma",
       description: "Google Ads, Facebook and Instagram ads with landing pages, conversion tracking and instant AI follow-up, so every ad dollar has somewhere to land.",
@@ -118,7 +118,7 @@ export const seoRoutes: RouteMeta[] = [
   {
     path: "/services/social-media-video",
     priority: 0.8,
-    updated: "2026-11-29",
+    updated: "2026-12-24",
     en: {
       title: "Social Media Management & Video Production | Bluluma",
       description: "Weekly bilingual posts, short videos for Reels and TikTok, video ads and comment and DM handling — planned, created and posted for you.",
@@ -131,7 +131,7 @@ export const seoRoutes: RouteMeta[] = [
   {
     path: "/services/web-design",
     priority: 0.7,
-    updated: "2026-11-19",
+    updated: "2026-12-24",
     en: {
       title: "Web Design Agency Vancouver — Conversion Websites | Bluluma",
       description: "Vancouver web design agency building custom websites that turn visitors into bookings and leads: clear offer, auto-reply forms, SEO and monthly care.",
@@ -156,7 +156,7 @@ export const seoRoutes: RouteMeta[] = [
   {
     path: "/services/branding-design",
     priority: 0.7,
-    updated: "2026-11-19",
+    updated: "2026-12-24",
     en: {
       title: "Branding & Identity Design — Logo, Brand Guide & Signage | Bluluma",
       description: "Logo design, colour and type systems, brand guidelines and real-world applications — signage, window graphics and print. See the AccuQi Wellness case study.",
@@ -169,7 +169,7 @@ export const seoRoutes: RouteMeta[] = [
   {
     path: "/services/ai-automation",
     priority: 0.9,
-    updated: "2026-11-29",
+    updated: "2026-12-24",
     en: {
       title: "AI Automation for Small Business in Vancouver | Bluluma",
       description: "AI automation for Vancouver small businesses: five AI employees (receptionist, sales, marketing, admin, manager) set up and managed monthly. Free consult.",
@@ -184,17 +184,17 @@ export const seoRoutes: RouteMeta[] = [
     priority: 0.6,
     en: {
       title: "Solutions | Bluluma",
-      description: "Website, branding and AI solutions packaged for the way service businesses actually grow.",
+      description: "Doing everything yourself, losing website visitors, or looking smaller than you are? See which part is slowing your business down and what fixes it.",
     },
     zh: {
       title: "解決方案｜Bluluma",
-      description: "依照服務型企業實際成長方式所規劃的網站、品牌與 AI 解決方案。",
+      description: "什麼事都自己做、客人看了網站就走、看起來比實際規模小？找出你的生意卡在哪一段，以及怎麼解決。",
     },
   },
   {
     path: "/industries",
     priority: 0.6,
-    updated: "2026-11-19",
+    updated: "2026-12-24",
     en: {
       title: "Industries We Specialize In | Bluluma",
       description: "Bluluma specializes in websites for healthcare clinics, Realtors and pre-sale developers, each with its own plan. Other projects get a custom quote.",
@@ -222,17 +222,17 @@ export const seoRoutes: RouteMeta[] = [
     priority: 0.6,
     en: {
       title: "Our Website Design Process | Bluluma",
-      description: "How Bluluma plans, designs, builds and launches websites: a clear, structured process from first call to launch.",
+      description: "Five steps from the first call to a system that keeps getting better: learn how you work, design, build, launch and improve.",
     },
     zh: {
       title: "網站設計流程｜Bluluma",
-      description: "Bluluma 如何規劃、設計、建置並上線網站：從第一次溝通到上線，清楚且有系統的流程。",
+      description: "從第一次通話到系統越跑越順的五個步驟：了解你怎麼做生意、設計、建置、上線、持續改進。",
     },
   },
   {
     path: "/pricing",
     priority: 0.6,
-    updated: "2026-12-02",
+    updated: "2026-12-24",
     en: {
       title: "Website Design Pricing for Clinics, Realtors & Developers | Bluluma",
       description: "Clear plans by industry: clinics from $888 + $168/mo, Realtors from $488 + $98/mo, pre-sale projects quoted per project. Other projects get a custom quote.",
@@ -271,7 +271,7 @@ export const seoRoutes: RouteMeta[] = [
   {
     path: "/agency",
     priority: 0.6,
-    updated: "2026-12-23",
+    updated: "2026-12-24",
     en: {
       title: "About Bluluma — Led by Creative Director Sony Lin",
       description: "Bluluma was founded in Vancouver in 2012 by Sony Lin, a designer with 20+ years of experience and 500+ websites, in English and Chinese.",
@@ -309,7 +309,7 @@ export const seoRoutes: RouteMeta[] = [
   {
     path: "/branding",
     priority: 0.8,
-    updated: "2026-11-29",
+    updated: "2026-12-24",
     en: {
       title: "Branding & Logo Design Portfolio | Bluluma",
       description: "Brand identities by Bluluma: logos, colour systems, signage, packaging and mascots for clinics, developers, construction firms and shops in Vancouver.",

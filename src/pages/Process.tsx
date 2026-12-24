@@ -1,82 +1,24 @@
-import { Link } from "react-router-dom";
-import { useScrollReveal } from "@/hooks/useScrollReveal";
 import { useLang } from "@/lib/i18n";
-import { Search, Palette, Code, Rocket, TrendingUp, ArrowRight } from "lucide-react";
-
-const RevealSection = ({ children, delay = 0, className = "" }: { children: React.ReactNode; delay?: number; className?: string }) => {
-  const ref = useScrollReveal<HTMLDivElement>({ delay });
-  return <div ref={ref} className={className}>{children}</div>;
-};
-
-const steps = [
-  { num: "01", icon: Search, titleKey: "process.s1.title", descKey: "process.s1.desc" },
-  { num: "02", icon: Palette, titleKey: "process.s2.title", descKey: "process.s2.desc" },
-  { num: "03", icon: Code, titleKey: "process.s3.title", descKey: "process.s3.desc" },
-  { num: "04", icon: Rocket, titleKey: "process.s4.title", descKey: "process.s4.desc" },
-  { num: "05", icon: TrendingUp, titleKey: "process.s5.title", descKey: "process.s5.desc" },
-];
+import { FinalBand, PhotoHero } from "@/components/InnerParts";
 
 const Process = () => {
-  const { t } = useLang();
-
+  const { t, lang } = useLang();
+  const tt = (en: string, zh: string) => (lang === "zh" ? zh : en);
   return (
-    <div className="site-page site-page-process">
-      {/* Hero (Dark) */}
-      <section className="site-page-hero section-dark section-border relative overflow-hidden">
-        <div className="section-container py-24 md:py-36 relative z-10">
-          <RevealSection>
-            <p className="text-label mb-4">{t("process.label")}</p>
-            <h1 className="text-4xl md:text-6xl font-extrabold leading-tight max-w-3xl">
-              {t("process.hero.title")}
-            </h1>
-            <p className="mt-6 text-lg max-w-2xl leading-relaxed">
-              {t("process.hero.sub")}
-            </p>
-          </RevealSection>
-        </div>
-      </section>
-
-      {/* Steps (White) */}
-      <section>
-        <div className="section-container section-padding">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {steps.map((step, i) => {
-              const Icon = step.icon;
-              return (
-                <RevealSection key={i} delay={i * 100}>
-                  <div className="site-page-card p-8">
-                    <div className="flex items-center gap-4 mb-6">
-                      <span className="home-step-number">{step.num}</span>
-                      <Icon size={28} strokeWidth={1.5} className="text-primary" />
-                    </div>
-                    <div>
-                      <h2 className="text-xl font-bold mb-3">{t(step.titleKey)}</h2>
-                      <p className="text-muted-foreground leading-relaxed max-w-2xl">{t(step.descKey)}</p>
-                    </div>
-                  </div>
-                </RevealSection>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* CTA (Dark) */}
-      <section className="site-page-cta section-dark">
-        <div className="section-container py-20 md:py-32 text-center">
-          <RevealSection>
-            <h2 className="text-3xl md:text-5xl font-bold mb-4">{t("process.cta.title")}</h2>
-            <p className="mb-10 max-w-xl mx-auto">{t("process.cta.sub")}</p>
-            <Link
-              to="/proposal"
-              className="inline-flex items-center gap-2 px-8 py-4 site-button text-base font-semibold rounded-lg"
-            >
-              {t("cta.get-strategy")}
-              <ArrowRight size={18} />
-            </Link>
-          </RevealSection>
-        </div>
-      </section>
+    <div className="home-page industry-theme ait-page in-page">
+      <PhotoHero
+        photo={{ src: "/images/home/small-business-owner-client-meeting-cafe.webp", w: 1536, h: 1024, pos: "70% 40%", alt: tt("A business owner listening to a client across a cafe table", "老闆在咖啡店裡聽客人說話") }}
+        title={t("process.hero.title")} accent={t("process.hero.accent")}>
+        <p>{t("process.hero.sub")}</p>
+      </PhotoHero>
+      <section className="home-section"><div className="site-container">
+        <ol className="in-stages">
+          {[1, 2, 3, 4, 5].map((n) => (
+            <li key={n}><span aria-hidden="true">{n}</span><h2>{t(`process.s${n}.title`)}</h2><p>{t(`process.s${n}.desc`)}</p></li>
+          ))}
+        </ol>
+      </div></section>
+      <FinalBand title={t("process.cta.title")} body={t("process.cta.sub")} to="/consultation" label={t("sv.cta.consult")} />
     </div>
   );
 };

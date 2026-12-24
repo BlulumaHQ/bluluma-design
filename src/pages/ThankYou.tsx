@@ -1,4 +1,6 @@
 import SiteFinalCTA from "@/components/SiteFinalCTA";
+import { Button } from "@/components/ui/button";
+import { PhotoHero } from "@/components/InnerParts";
 import { Link } from "react-router-dom";
 import { useEffect } from "react";
 import { useLang } from "@/lib/i18n";
@@ -30,34 +32,12 @@ const ThankYou = () => {
   }, []);
 
   return (
-    <div className="site-page site-page-thankyou">
-      <section className="site-page-hero ">
-        <div className="section-container py-24 md:py-40 text-center">
-          <h1 className="text-5xl md:text-7xl lg:text-8xl font-bold tracking-tight">
-            {tt("THANK YOU", "謝謝你")}
-          </h1>
-          <div className="mt-8 max-w-xl mx-auto space-y-4 text-muted-foreground">
-            <p>{tt("Thank you for reaching out.", "感謝你與我們聯絡。")}</p>
-            <p>
-              {tt("Your message has been received and we will review your inquiry shortly.", "我們已收到你的訊息，會盡快審閱你的詢問。")}
-            </p>
-            <p>
-              {tt("If your request is urgent, please email us directly at:", "如有急件，請直接寄信至：")}{" "}
-              <a href="mailto:support@bluluma.com" className="text-foreground font-medium underline">
-                support@bluluma.com
-              </a>
-            </p>
-          </div>
-          <div className="mt-10">
-            <Link
-              to="/"
-              className="site-button inline-flex items-center px-8 py-3 bg-primary text-primary-foreground text-sm font-medium hover:bg-primary-dark transition-colors"
-            >
-              {tt("Back to Home", "回到首頁")}
-            </Link>
-          </div>
-        </div>
-      </section>
+    <div className="home-page industry-theme ait-page in-page">
+      <PhotoHero photo={{ src: "/images/home/business-owner-weekend-with-kids-seawall.webp", w: 1536, h: 1024, pos: "42% 45%", alt: tt("A business owner walking the seawall with two kids", "老闆帶著兩個孩子在海堤散步") }}
+        title={tt("Got it.", "收到了。")} accent={tt("Thank you.", "謝謝你。")}>
+        <p>{tt("We reply within 1 business day. If it is urgent, email", "我們會在 1 個工作天內回覆。急件請直接寄到")}{" "}<a href="mailto:support@bluluma.com" className="underline">support@bluluma.com</a></p>
+        <Button asChild variant="siteLight"><Link to="/">{tt("Back to Home", "回到首頁")}</Link></Button>
+      </PhotoHero>
       <SiteFinalCTA afterSubmit />
     </div>
   );

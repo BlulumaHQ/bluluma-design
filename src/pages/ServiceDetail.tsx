@@ -1,17 +1,12 @@
 import { useParams, Link } from "react-router-dom";
-import { useScrollReveal } from "@/hooks/useScrollReveal";
+import { FinalBand, LightHero } from "@/components/InnerParts";
 import { insights } from "@/lib/insights";
-import { articlesZh, zhLabel } from "@/lib/articlesZh";
+import { articlesZh } from "@/lib/articlesZh";
 import { useLang } from "@/lib/i18n";
 import BrandingDesignPage from "@/components/BrandingDesignPage";
 import ConversionWebsitesPage from "@/components/ConversionWebsitesPage";
 import ServiceLanding from "@/components/ServiceLanding";
 import EcommerceShowcase from "@/components/EcommerceShowcase";
-
-const RevealSection = ({ children, delay = 0, className = "" }: { children: React.ReactNode; delay?: number; className?: string }) => {
-  const ref = useScrollReveal<HTMLDivElement>({ delay });
-  return <div ref={ref} className={className}>{children}</div>;
-};
 
 interface ServiceData {
   titleKey: string;
@@ -132,88 +127,22 @@ const ServiceDetail = () => {
     .filter(Boolean);
 
   return (
-    <div className="site-page site-page-servicedetail">
-      {/* Hero */}
-      <section className="site-page-hero section-border relative overflow-hidden">
-        <div className="section-container py-16 md:py-24 relative z-10">
-          <RevealSection>
-            <Link to="/services" className="text-xs text-muted-foreground hover:text-foreground transition-colors mb-6 inline-block">
-              {t("services.back")}
-            </Link>
-            <h1 className="text-3xl md:text-5xl font-bold max-w-3xl">{t(service.titleKey)}</h1>
-            <p className="mt-4 text-muted-foreground max-w-2xl leading-relaxed">{t(service.introKey)}</p>
-          </RevealSection>
-        </div>
-      </section>
-
+    <div className="home-page industry-theme in-page">
+      <LightHero title={t(service.titleKey)} sub={t(service.introKey)} crumb={<p className="in-crumb"><Link to="/services">{t("sv.crumb")}</Link> / {t(service.titleKey)}</p>} />
       {slug === "ecommerce-websites" && <EcommerceShowcase />}
-
-      {/* Content Sections */}
-      <section>
-        <div className="section-container section-padding max-w-3xl">
-          {service.sections.map((section, i) => (
-            <RevealSection key={i} delay={i * 100}>
-              <div className="mb-12 last:mb-0">
-                <h2 className="text-xl md:text-2xl font-semibold mb-4">{t(section.headingKey)}</h2>
-                <p className="text-muted-foreground leading-relaxed">{t(section.bodyKey)}</p>
-              </div>
-            </RevealSection>
-          ))}
-        </div>
-      </section>
-
-      {/* Related Insights */}
+      <section className="home-section"><div className="site-container in-open">
+        {service.sections.map((x) => <div key={x.headingKey}><h3>{t(x.headingKey)}</h3><p>{t(x.bodyKey)}</p></div>)}
+      </div></section>
       {relatedArticles.length > 0 && (
-        <section className="isolate section-border relative overflow-hidden">
-          <div className="section-container section-padding">
-            <RevealSection>
-              <h2 className="text-2xl font-bold mb-8">{t("services.related-insights")}</h2>
-            </RevealSection>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {relatedArticles.map((article, i) => (
-                <RevealSection key={article!.slug} delay={i * 80}>
-                  <Link
-                    to={`/insights/${article!.slug}`}
-                    className="site-page-card block border border-border p-6 group hover:border-primary transition-colors"
-                  >
-                    <span className="text-[10px] uppercase tracking-widest text-primary font-medium">{zh ? zhLabel(article!.tag) : article!.tag}</span>
-                    <h3 className="text-sm font-semibold mt-2 mb-2 group-hover:text-primary transition-colors">{zh ? articlesZh[article!.slug]?.title ?? article!.title : article!.title}</h3>
-                    <p className="text-xs text-muted-foreground leading-relaxed">{zh ? articlesZh[article!.slug]?.excerpt ?? article!.summary : article!.summary}</p>
-                  </Link>
-                </RevealSection>
-              ))}
-            </div>
-          </div>
-        </section>
+        <section className="home-section home-soft"><div className="site-container in-split">
+          <h2 className="home-h2">{t("services.related-insights")}</h2>
+          <ul className="in-list">{relatedArticles.map((article) => (
+            <li key={article!.slug}><Link to={`/insights/${article!.slug}`}><strong>{zh ? articlesZh[article!.slug]?.title ?? article!.title : article!.title}</strong><span>{zh ? articlesZh[article!.slug]?.excerpt ?? article!.summary : article!.summary}</span></Link></li>
+          ))}
+          {service.relatedServices.map((rs) => <li key={rs.to}><Link to={rs.to}><strong>{t(rs.titleKey)}</strong><span>{t(rs.titleKey.replace(".title", ".desc"))}</span></Link></li>)}</ul>
+        </div></section>
       )}
-
-      {/* Related Services */}
-      <section className="section-border">
-        <div className="section-container py-8">
-          <div className="flex flex-wrap items-center gap-4">
-            <span className="text-xs text-muted-foreground">{t("services.related")}</span>
-            {service.relatedServices.map((rs) => (
-              <Link key={rs.to} to={rs.to} className="text-xs font-medium text-primary hover:underline">{t(rs.titleKey)}</Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* CTA */}
-      <section className="site-page-cta section-border">
-        <div className="section-container py-16 md:py-24 text-center">
-          <RevealSection>
-            <h2 className="text-2xl md:text-3xl font-bold mb-4">{t("services.detail.cta.title")}</h2>
-            <p className="text-muted-foreground max-w-lg mx-auto mb-8 leading-relaxed">{t("services.detail.cta.text")}</p>
-            <Link
-              to="/proposal"
-              className="site-button inline-block bg-primary text-primary-foreground px-8 py-3 text-sm font-medium hover:bg-primary/90 transition-colors"
-            >
-              {t("services.cta.start")}
-            </Link>
-          </RevealSection>
-        </div>
-      </section>
+      <FinalBand title={t("services.detail.cta.title")} body={t("services.detail.cta.text")} to="/proposal" label={t("services.cta.start")} />
     </div>
   );
 };

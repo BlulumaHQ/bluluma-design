@@ -61,7 +61,7 @@ export default function BrandingDetail() {
           ))}</div>
 
           <h2 className="brand-h2">{t('branding.type')}</h2>
-          <p className="brand-fonts">{b.fonts.join(' · ')}</p>
+          <p className="brand-fonts">{b.fonts.map(f => <span key={f}>{f}</span>)}</p>
         </div>
       </section>
 

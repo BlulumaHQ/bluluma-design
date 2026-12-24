@@ -2,7 +2,6 @@ import { useState, FormEvent } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { useLang } from "@/lib/i18n";
 import { Button } from "@/components/ui/button";
-import { IndustryReveal as Reveal } from "@/components/IndustryReveal";
 
 const inputClass =
   "w-full border border-border px-4 py-3 text-sm bg-background text-foreground rounded-lg focus:outline-none focus:border-primary transition-colors placeholder:text-muted-foreground";
@@ -42,20 +41,15 @@ export default function Consultation() {
   };
 
   return (
-    <div className="site-page site-page-start">
-      <section className="site-page-hero section-dark section-border relative overflow-hidden">
-        <div className="section-container py-16 md:py-24 relative z-10">
-          <Reveal>
-            <p className="text-label mb-4">{t("consult.label")}</p>
-            <h1 className="text-4xl md:text-6xl font-extrabold leading-tight max-w-3xl">{t("consult.title")}</h1>
-            <p className="mt-6 text-lg max-w-2xl leading-relaxed">{t("consult.body")}</p>
-          </Reveal>
-        </div>
-      </section>
-
-      <section>
-        <div className="section-container py-12 md:py-16 grid grid-cols-1 lg:grid-cols-3 gap-10 lg:gap-14">
-          <Reveal className="lg:col-span-2">
+    <div className="site-page site-page-start in-consult">
+      <div className="in-consult-side site-dark"><div>
+        <h1>{t("consult.title")}</h1>
+        <p>{t("consult.body")}</p>
+        <h2>{t("consult.side.title")}</h2>
+        <ol>{[1, 2, 3].map((i) => <li key={i}>{t(`consult.side.${i}`)}</li>)}</ol>
+        <p className="in-consult-web">{t("consult.side.web")} <Link to="/proposal">{t("consult.side.webLink")}</Link></p>
+      </div></div>
+      <div className="in-consult-form">
             <form onSubmit={handleSubmit} className="space-y-8">
               <input type="hidden" name="source" value="bluluma ai team consultation" />
               <input type="hidden" name="_t" value={formLoadedAt} />
@@ -107,24 +101,7 @@ export default function Consultation() {
                 <Button type="submit" variant="site" disabled={submitting} className="px-8">{submitting ? t("consult.sending") : t("consult.submit")}</Button>
               </div>
             </form>
-          </Reveal>
-
-          <Reveal delay={100}>
-            <aside className="lg:sticky lg:top-28 space-y-6">
-              <div className="border border-border rounded-2xl p-7 bg-background">
-                <p className="text-sm font-bold mb-4">{t("consult.side.title")}</p>
-                <ol className="space-y-3 text-sm text-muted-foreground list-decimal pl-5">
-                  {[1, 2, 3].map((i) => <li key={i}>{t(`consult.side.${i}`)}</li>)}
-                </ol>
-              </div>
-              <div className="border border-border rounded-2xl p-7 bg-background">
-                <p className="text-sm font-bold mb-2">{t("consult.side.web")}</p>
-                <Link to="/proposal" className="text-sm text-primary font-semibold hover:underline">{t("consult.side.webLink")}</Link>
-              </div>
-            </aside>
-          </Reveal>
-        </div>
-      </section>
+      </div>
     </div>
   );
 }
