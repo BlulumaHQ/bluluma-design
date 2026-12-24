@@ -8,20 +8,15 @@ import { IconArrow as ArrowRight } from '@/components/BrandIcons';
 import '@/styles/home-hero.css';
 
 /**
- * Homepage hero. Slide 1 is drawn: the intro film's three halftone robots in the logo's hexagons.
- * Slides 2–4 are 21:9 photos composed for this space (dark left for the copy, subject complete on the right),
- * so nothing is cropped or enlarged. Each slide has its own copy, reveal and text entrance.
+ * Homepage hero. Four 21:9 photos composed for this space (dark left for the copy, subject complete on the
+ * right), so nothing is cropped or enlarged. Slide 1: the owner at dinner, phone face down, while the three
+ * jobs of the evening tick themselves off. Each slide has its own copy, reveal and text entrance.
  */
 const SECONDS = 7;
 const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-const ROBOTS = [
-  { key: 'answers', cls: 'is-a', depth: 26 },
-  { key: 'reports', cls: 'is-b', depth: 16 },
-  { key: 'follows-up', cls: 'is-c', depth: 34 },
-] as const;
-
 const PHOTOS = [
+  { key: 'solo', src: 'business-owner-family-dinner-phone-face-down-vancouver', x: '97%', to: '#film', cta: 'film.play', team: false },
   { key: 'clinic', src: 'dental-clinic-receptionist-helping-patient-vancouver', x: '100%', to: '/healthcare', cta: 'role.clinic.cta2', team: true },
   { key: 'realtor', src: 'realtor-welcoming-couple-home-showing-vancouver', x: '100%', to: '/real-estate', cta: 'role.realtor.cta2', team: false },
   { key: 'time', src: 'father-daughter-first-bike-ride-vancouver-seawall', x: '94%', to: '#ai-team', cta: 'ait.hero.cta2', team: false },
@@ -61,7 +56,7 @@ export default function HomeHero() {
       slides.forEach((s, i) => gsap.set(s, { zIndex: i === cur ? 2 : i === from ? 1 : 0, autoAlpha: i === cur || i === from ? 1 : 0 }));
       const art = now.querySelector('.hh-art');
       // the old copy leaves first, so two headlines never overlap
-      if (!first) tl.to(slides[from].querySelectorAll('.hh-copy, .hh-notes, .hh-team'), { autoAlpha: 0, duration: .22, ease: 'power2.in' }, 0);
+      if (!first) tl.to(slides[from].querySelectorAll('.hh-copy, .hh-notes'), { autoAlpha: 0, duration: .22, ease: 'power2.in' }, 0);
       const hex = (r: number) => `polygon(${[[0, -1], [.866, -.5], [.866, .5], [0, 1], [-.866, .5], [-.866, -.5]].map(([x, y]) => `calc(76% + ${x * r}vmax) calc(50% + ${y * r}vmax)`).join(',')})`;
       if (!first && art) {
         if (cur === 0) tl.fromTo(art, { yPercent: 100 }, { yPercent: 0, duration: .9, ease: 'power4.inOut' }, 0);
@@ -80,72 +75,59 @@ export default function HomeHero() {
           : { autoAlpha: 0, filter: 'blur(12px)', duration: .7, ease: 'power3.out', stagger: .07 }, at);
         tl.from(now.querySelectorAll('.hh-in'), { autoAlpha: 0, y: 16, duration: .5, ease: 'power3.out', stagger: .07 }, at + .2);
       }
-      if (cur === 0) {
-        tl.from(now.querySelectorAll('.hh-cell'), { scale: .4, autoAlpha: 0, duration: .7, ease: 'back.out(1.5)', stagger: .1 }, at);
-        tl.from(now.querySelectorAll('.hh-bot img'), { yPercent: 35, autoAlpha: 0, duration: .7, ease: 'back.out(1.3)', stagger: .1 }, at + .2);
-      }
       tl.from(now.querySelectorAll('.hh-chip'), { scale: .6, autoAlpha: 0, duration: .45, ease: 'back.out(2)', stagger: .4 }, at + .9);
     }, el);
     return () => ctx.revert();
   }, [cur, lang]);
 
-  // The robots lean toward the cursor, each at its own depth.
+  // The current photo drifts against the cursor and the ticks drift with it, so the scene has depth.
   useEffect(() => {
     const el = root.current;
     if (!el || reduced() || !window.matchMedia('(hover: hover) and (min-width: 1024px)').matches) return;
-    const bots = [...el.querySelectorAll<HTMLElement>('.hh-bot')].map((b, i) => ({
-      x: gsap.quickTo(b, 'x', { duration: .7, ease: 'power3' }), y: gsap.quickTo(b, 'y', { duration: .7, ease: 'power3' }), d: ROBOTS[i].depth,
+    const near = (sel: string, d: number) => [...el.querySelectorAll<HTMLElement>(sel)].map(n => ({
+      x: gsap.quickTo(n, 'x', { duration: .9, ease: 'power3' }), y: gsap.quickTo(n, 'y', { duration: .9, ease: 'power3' }), d,
     }));
+    const layers = [...near('.hh-photo', -18), ...near('.hh-notes', 14)];
+    gsap.set(el.querySelectorAll('.hh-photo'), { scale: 1.03 });
     const move = (e: PointerEvent) => {
       const r = el.getBoundingClientRect();
       const px = (e.clientX - r.left) / r.width - .5, py = (e.clientY - r.top) / r.height - .5;
-      bots.forEach(b => { b.x(px * b.d); b.y(py * b.d); });
+      layers.forEach(l => { l.x(px * l.d); l.y(py * l.d * .6); });
     };
     el.addEventListener('pointermove', move);
     return () => el.removeEventListener('pointermove', move);
-  }, []);
+  }, [photos]);
 
   const arrow = <ArrowRight size={16} />;
   return (
     <section ref={root} className="hh site-dark" aria-roledescription="carousel" aria-label={t('hh.label')} data-held={held}
       onFocusCapture={e => { if ((e.target as Element).matches(':focus-visible')) setHeld(true); }} onBlurCapture={() => setHeld(false)}>
       {TABS.map((_, i) => {
-        const p = i ? PHOTOS[i - 1] : null;
+        const p = PHOTOS[i];
         const H = i ? 'h2' : 'h1';
-        const k = p ? `hs.${p.key}` : 'ait.hero';
-        const consult = p?.team ? '/consultation?team=owner' : '/consultation';
+                const consult = p.team ? '/consultation?team=owner' : '/consultation';
         return (
-          <div key={i} className={`hh-slide ${p ? 'is-photo' : 'is-drawn'}`} aria-hidden={i !== cur} {...(i !== cur ? { inert: '' } : {})}>
+          <div key={i} className="hh-slide is-photo" aria-hidden={i !== cur} {...(i !== cur ? { inert: '' } : {})}>
             <div className="hh-art">
-              {p ? <>
-                {photos && <img className="hh-photo" src={`/images/hero/${p.src}.webp`} srcSet={`/images/hero/${p.src}-sm.webp 1100w, /images/hero/${p.src}.webp 1914w`} sizes="(max-width: 767px) 780px, 100vw"
-                  width={1914} height={822} alt={t(`hs.${p.key}.alt`)} decoding="async" style={{ '--x': p.x } as CSSProperties} />}
-                <div className="hh-shade" />
-              </> : <div className="hh-grid" />}
+              {(i === 0 || photos) && <img className="hh-photo" src={`/images/hero/${p.src}.webp`} srcSet={`/images/hero/${p.src}-sm.webp 1100w, /images/hero/${p.src}.webp 1914w`} sizes="(max-width: 767px) 780px, 100vw"
+                width={1914} height={822} alt={t(`hs.${p.key}.alt`)} decoding="async" {...(i === 0 ? { fetchpriority: 'high' } : {})} style={{ '--x': p.x } as CSSProperties} />}
+              <div className="hh-shade" />
             </div>
             <div className="site-container hh-inner">
               <div className="hh-copy">
-                <span className="site-eyebrow hh-in hh-eyebrow">{t(p ? TABS[i] : 'ait.hero.eyebrow')}</span>
-                <H className="hh-title">{t(p ? `${k}.t1` : 'ait.hero.title1')} <em>{t(p ? `${k}.t2` : 'ait.hero.title2')}</em></H>
-                <p className="hh-in hh-body">{t(`hh.${p ? p.key : 'solo'}.body`)}</p>
+                <span className="site-eyebrow hh-in hh-eyebrow">{t(i ? TABS[i] : 'ait.hero.eyebrow')}</span>
+                <H className="hh-title">{t(i ? `hs.${p.key}.t1` : 'ait.hero.title1')} <em>{t(i ? `hs.${p.key}.t2` : 'ait.hero.title2')}</em></H>
+                <p className="hh-in hh-body">{t(`hh.${p.key}.body`)}</p>
                 <div className="hh-in hh-actions">
                   <Button asChild variant="siteLight"><Link to={consult}>{t('ait.hero.cta')}</Link></Button>
-                  {!p ? <a href="#film" className="ait-hero-link">{t('film.play')} {arrow}</a>
-                    : p.to.startsWith('#') ? <a href={p.to} className="ait-hero-link">{t(p.cta)} {arrow}</a>
+                  {p.to.startsWith('#') ? <a href={p.to} className="ait-hero-link">{t(p.cta)} {arrow}</a>
                     : <Link to={p.to} className="ait-hero-link">{t(p.cta)} {arrow}</Link>}
                 </div>
               </div>
-              {!p && <div className="hh-team" role="img" aria-label={t('hh.team.alt')}>
-                {ROBOTS.map((r, n) => (
-                  <div key={r.key} className={`hh-unit ${r.cls}`}>
-                    <svg className="hh-cell" viewBox="0 0 100 100" aria-hidden><path d="M50 0 93.3 25v50L50 100 6.7 75V25z" /></svg>
-                    <div className="hh-bot"><img src={`/images/hero/bluluma-ai-robot-${r.key}.webp`} width={800} height={n === 1 ? 1036 : 1048} alt="" decoding="async" /></div>
-                    <span className="hh-chip"><Tick />{t(`hh.chip.${n + 1}`)}</span>
-                  </div>
-                ))}
-              </div>}
             </div>
-            {p && <div className={`hh-notes is-${p.key}`} aria-hidden><span className="hh-chip"><Tick />{t(`hh.${p.key}.chip`)}</span></div>}
+            <div className={`hh-notes is-${p.key}`} aria-hidden>
+              {(i ? [`hh.${p.key}.chip`] : ['hh.chip.1', 'hh.chip.2', 'hh.chip.3']).map(c => <span key={c} className="hh-chip"><Tick />{t(c)}</span>)}
+            </div>
           </div>
         );
       })}

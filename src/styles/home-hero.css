@@ -1,10 +1,9 @@
 /* Homepage hero. Header is sticky (76px); the next section always peeks in. */
 .hh { position: relative; overflow: hidden; background: #0E1220; height: max(480px, min(80svh, 750px, 100svh - 176px)); }
-.hh-slide, .hh-art, .hh-photo, .hh-shade, .hh-grid { position: absolute; inset: 0; }
+.hh-slide, .hh-art, .hh-photo, .hh-shade { position: absolute; inset: 0; }
 .hh-slide { visibility: hidden; }
 .hh-slide[aria-hidden='false'] { visibility: visible; z-index: 2; }
 .hh-art { background: #0E1220; }
-.hh-grid { background: radial-gradient(60% 90% at 76% 45%, #22315e 0%, rgba(14, 18, 32, 0) 72%), linear-gradient(#ffffff0a 1px, transparent 1px) 0 0 / 100% 64px, linear-gradient(90deg, #ffffff0a 1px, transparent 1px) 0 0 / 64px 100%; }
 .hh-photo { width: 100%; height: 100%; object-fit: cover; object-position: 100% 50%; }
 .hh-shade { background: linear-gradient(90deg, rgba(14, 18, 32, .9) 0%, rgba(14, 18, 32, .84) 24%, rgba(14, 18, 32, .6) 40%, rgba(14, 18, 32, .22) 52%, rgba(14, 18, 32, 0) 62%), linear-gradient(0deg, rgba(14, 18, 32, .66) 0, rgba(14, 18, 32, 0) 110px); }
 .hh .hh-inner { position: relative; height: 100%; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; padding-bottom: 64px; }
@@ -17,23 +16,14 @@
 .hh-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; margin-top: 28px; }
 .hh-actions .ait-hero-link { min-height: 44px; }
 
-/* Slide 1: three robots in the logo's hexagons */
-.hh-team { position: relative; justify-self: end; height: min(100%, 590px); aspect-ratio: 1.02; max-width: 100%; align-self: center; }
-.hh-unit { position: absolute; width: 50%; aspect-ratio: 1; }
-.hh-unit.is-a { left: 27%; top: 49%; z-index: 3; }
-.hh-unit.is-b { left: 5.4%; top: 10.6%; z-index: 2; }
-.hh-unit.is-c { left: 48.9%; top: 10.6%; z-index: 2; }
-.hh-cell { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.is-a .hh-cell { fill: #3D66C0; } .is-b .hh-cell { fill: #1C2748; stroke: #7FA2EC; stroke-width: .7; } .is-c .hh-cell { fill: #7FA2EC; }
-.hh-bot { position: absolute; left: 15%; bottom: 7%; width: 72%; will-change: transform; }
-.hh-bot img { display: block; width: 100%; height: auto; }
 .hh-chip { --i: 22px; --p: 10px; position: absolute; display: block; width: max-content; padding: 9px 16px 9px calc(var(--p) + var(--i) + 9px); white-space: nowrap; letter-spacing: 0; font-size: 15px; font-weight: 700; line-height: 1.3; color: #0E1220; background: #fff; border-radius: 12px; box-shadow: 0 12px 28px -8px rgba(5, 7, 13, .6); }
 /* The tick is placed, not a flex item: iOS Safari sized the box too narrow and the text spilled out. */
 .hh-chip svg { position: absolute; left: var(--p); top: 50%; width: var(--i); height: var(--i); margin-top: calc(var(--i) / -2); }
 .hh-chip circle { fill: #D7F25C; }
 .hh-chip path { fill: none; stroke: #0E1220; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
-.is-a .hh-chip { right: -16%; bottom: 17%; } .is-b .hh-chip { left: -8%; top: 64%; } .is-c .hh-chip { right: -5%; top: 64%; }
 .hh-notes { position: absolute; inset: 0; pointer-events: none; }
+/* Slide 1: the evening's three jobs, on the window between the owner and the lamp */
+.hh-notes.is-solo .hh-chip { left: 66%; top: 7%; } .hh-notes.is-solo .hh-chip:nth-child(2) { left: 67.5%; top: calc(7% + 48px); } .hh-notes.is-solo .hh-chip:nth-child(3) { left: 66%; top: calc(7% + 96px); }
 .hh-notes.is-clinic .hh-chip { left: 62%; top: 12%; } .hh-notes.is-realtor .hh-chip { left: 71%; top: 8%; } .hh-notes.is-time .hh-chip { left: 55%; top: 9%; }
 
 /* Audience tabs double as slide controls and progress */
@@ -58,9 +48,10 @@
   .is-photo .hh-eyebrow { display: none; }
   .hh { height: min(70svh, 640px); }
   .hh .hh-inner { grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); }
-  .hh-team { height: auto; width: 100%; }
   .hh-chip { --i: 18px; --p: 8px; font-size: 13px; padding-block: 7px; padding-right: 12px; }
   .hh-notes .hh-chip { left: 24px !important; top: 24px !important; }
+  .hh-notes.is-solo { display: flex; gap: 8px; inset: 20px 24px auto; }
+  .hh-notes.is-solo .hh-chip { position: relative; left: 0 !important; top: 0 !important; }
 }
 
 /* Phones: the picture fills the top, the copy sits under it. */
@@ -74,15 +65,14 @@
   .hh-actions { margin-top: 16px; gap: 6px 20px; }
   .hh-photo { height: 58%; inset: 0 0 auto; object-position: var(--x) 50%; }
   .hh-shade { background: linear-gradient(0deg, #0E1220 42%, rgba(14, 18, 32, .78) 50%, rgba(14, 18, 32, 0) 72%); }
-  .hh-team { position: relative; flex: 1 1 0; min-height: 0; height: auto; width: 100%; aspect-ratio: auto; align-self: stretch; display: flex; justify-content: center; align-items: center; gap: 0; }
-  .hh-team { container-type: size; }
-  /* sized by the space left above the copy, so short screens shrink the robots instead of cutting them off */
-  .hh-unit, .hh-unit.is-a, .hh-unit.is-b, .hh-unit.is-c { position: relative; left: auto; top: auto; flex: none; width: min(38cqw, 78cqh, 150px); margin: 0 -1.5cqw; }
-  .is-a { order: 0; } .is-b { order: 1; transform: translateY(14px); } .is-c { order: 2; }
-  .hh-team .hh-chip { left: 50%; right: auto; top: auto; bottom: -7px; translate: -50% 0; --i: 14px; --p: 5px; font-size: 11px; padding: 4px 8px 4px 24px; border-radius: 8px; }
   .hh-notes .hh-chip { left: 20px !important; top: 20px !important; --i: 18px; --p: 8px; font-size: 13px; padding-block: 7px; padding-right: 12px; }
   .hh-tabs .site-container { gap: 12px; }
   .hh-tabs button { flex: 1 1 auto; min-height: 48px; font-size: 12.5px; white-space: nowrap; text-align: left; }
+}
+/* Phones: the three ticks sit in one row above the faces. */
+@media (max-width: 767px) {
+  .hh-notes.is-solo { display: flex; justify-content: space-between; gap: 6px; inset: 14px 20px auto; }
+  .hh-notes.is-solo .hh-chip { position: relative; left: 0 !important; top: 0 !important; --i: 14px; --p: 6px; font-size: 11.5px; padding: 5px 9px 5px 25px; border-radius: 8px; }
 }
 @media (prefers-reduced-motion: reduce) { .hh-tabs [aria-current='true'] i { animation: none; transform: scaleX(1); } }
 /* Short phones (iPhone SE with Safari's bars): keep the main button above the sticky bar. */

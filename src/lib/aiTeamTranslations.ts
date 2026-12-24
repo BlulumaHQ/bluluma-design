@@ -273,7 +273,7 @@ export const aiTeamTranslations: Record<string, Record<Lang, string>> = {
   'hh.clinic.chip': { en: 'Call answered by AI', zh: 'AI 接了這通電話' },
   'hh.realtor.chip': { en: 'Showing booked', zh: '看房約好了' },
   'hh.time.chip': { en: 'Monday report ready', zh: '週一的報表好了' },
-  'hh.team.alt': { en: 'Three AI robots from the Bluluma team: one answers calls, one sends invoices, one follows up', zh: 'Bluluma AI 團隊的三個機器人：一個接電話、一個寄發票、一個跟進客人' },
+  'hs.solo.alt': { en: 'A small business owner laughing over dinner with his wife and son, his phone face down on the table', zh: '小店老闆跟太太、兒子吃晚餐，笑得很開心，手機蓋在桌上' },
   'hs.time.alt': { en: 'Father running beside his daughter on her bike along the Vancouver seawall', zh: '週末爸爸在溫哥華海堤陪女兒學騎腳踏車' },
   'hs.clinic.t1': { en: 'Missed calls are', zh: '漏接一通電話，' },
   'hs.clinic.t2': { en: 'missed patients.', zh: '就少一位病人。' },
