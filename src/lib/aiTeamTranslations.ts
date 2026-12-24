@@ -258,6 +258,13 @@ export const aiTeamTranslations: Record<string, Record<Lang, string>> = {
   'work.home.body': { en: 'Websites and brands we designed, built and still run for our clients.', zh: '我們為客戶設計、打造，而且持續經營的網站與品牌。' },
   'work.home.allSites': { en: 'All website work →', zh: '所有網站作品 →' },
   'work.home.allBrands': { en: 'All branding work →', zh: '所有品牌作品 →' },
+  // Internal links to the industry and core service pages (descriptive anchors)
+  'link.healthcare': { en: 'Dental & clinic websites with AI patient follow-up →', zh: '牙醫與診所網站＋AI 病人跟進 →' },
+  'link.realEstate': { en: 'Realtor websites with live listings & AI CRM →', zh: '房仲網站＋自動房源與 AI CRM →' },
+  'link.presale': { en: 'Pre-sale project websites & VIP registration →', zh: '預售建案網站與 VIP 登記 →' },
+  'link.aiAutomation': { en: 'AI receptionist & automation for small business →', zh: '小型企業的 AI 接待員與自動化 →' },
+  'link.seoAeo': { en: 'SEO & AI search (AEO) in Vancouver →', zh: '溫哥華 SEO 與 AI 搜尋優化（AEO）→' },
+  'link.caseStudies': { en: 'Website case studies →', zh: '網站案例研究 →' },
 
   // Homepage hero slider (Hero工廠 H04, Dec 2026)
   // Homepage hero (src/components/HomeHero.tsx)

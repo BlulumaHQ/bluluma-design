@@ -112,6 +112,7 @@ export default function ServiceLanding({ slug }: { slug: LandingSlug }) {
 
       <section className={`home-section svx-grow ${c.calculator ? 'home-soft' : ''}`}><div className="site-container">
         <h2 className="home-h2">{t('sv.connects')}</h2><p className="home-section-description">{t('sv.connectsBody')}</p>
+        <div className="ait-addon-links">{([['/healthcare', 'link.healthcare'], ['/real-estate', 'link.realEstate'], ['/presale', 'link.presale']] as const).map(([to, key]) => <Button key={to} asChild variant="link" className="home-text-link"><Link to={to}>{t(key)}</Link></Button>)}</div>
       </div>
         <IndexList items={c.related.map(r => ({ to: LANDINGS[r].path, title: t(TITLE[r]), body: t(BLURB[r]) }))} />
       </section>

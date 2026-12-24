@@ -18,11 +18,11 @@ export const seoRoutes: RouteMeta[] = [
     updated: "2026-12-24",
     en: {
       title: "AI Business Systems — Run Your Business Like a Team of Thirty | Bluluma",
-      description: "More customers, fewer hours, no new hires. Sony Lin builds and runs an AI team for your business: calls answered, leads followed up, marketing posted, books kept, reviewed with you every month. English / 中文. Free strategy call.",
+      description: "AI business systems in Vancouver: calls answered, leads followed up, marketing done. Plus websites for clinics, Realtors and pre-sale developers.",
     },
     zh: {
       title: "AI 商業系統・一個人，也能像一間公司｜Bluluma",
-      description: "多接客人、少做雜事、不用請人。Sony Lin 親自幫你建好並管理 AI 團隊：接電話、跟進客人、發行銷貼文、整理帳目，每月跟你一起檢討，中英文服務。免費策略諮詢。",
+      description: "溫哥華 AI 商業系統：接電話、跟進客人、做行銷，每月一起檢討。另有牙醫診所、房仲與預售建案網站，中英文服務，免費策略諮詢。",
     },
   },
   {
@@ -82,11 +82,11 @@ export const seoRoutes: RouteMeta[] = [
     updated: "2026-12-24",
     en: {
       title: "Services — AI Automation, Marketing & Websites | Bluluma",
-      description: "AI automation first, then SEO & AEO, Google and Facebook ads, lead funnels, social media, video, websites and branding. One team runs it all. Free consultation.",
+      description: "AI automation, SEO & AEO, ads, social and websites in Vancouver, with plans for dental clinics, Realtors and pre-sale developers. Free consultation.",
     },
     zh: {
       title: "服務項目：AI 自動化、行銷與網站｜Bluluma",
-      description: "以 AI 自動化為核心，加上 SEO & AEO、Google 與 Facebook 廣告、Lead Funnel、社群經營、影片製作、網站與品牌設計。一個團隊全包，免費諮詢。",
+      description: "溫哥華 AI 自動化、SEO 與 AEO、廣告、社群與網站，並有牙醫診所、房仲與預售建案專屬方案。一個團隊全包，免費諮詢。",
     },
   },
   {
@@ -95,11 +95,11 @@ export const seoRoutes: RouteMeta[] = [
     updated: "2026-12-24",
     en: {
       title: "SEO & AEO — Get Found on Google and in AI Answers | Bluluma",
-      description: "SEO audits, local SEO and Google Business Profile, plus AEO so ChatGPT, Perplexity and Google AI can find and recommend your business. Monthly reports.",
+      description: "SEO and AEO in Vancouver: local SEO, Google Business Profile and AI search so ChatGPT and Google AI recommend your clinic or business.",
     },
     zh: {
       title: "SEO 與 AEO：讓 Google 和 AI 都找得到你｜Bluluma",
-      description: "SEO 健檢、在地 SEO 與 Google 商家檔案，加上 AEO，讓 ChatGPT、Perplexity 和 Google AI 找得到並推薦你的公司。每月報告。",
+      description: "溫哥華 SEO 與 AEO：在地 SEO、Google 商家檔案與 AI 搜尋優化，讓 ChatGPT 和 Google AI 推薦你的診所或公司。每月報告。",
     },
   },
   {
@@ -108,11 +108,11 @@ export const seoRoutes: RouteMeta[] = [
     updated: "2026-12-24",
     en: {
       title: "Google & Facebook Ads Management + Lead Funnels | Bluluma",
-      description: "Google Ads, Facebook and Instagram ads with landing pages, conversion tracking and instant AI follow-up, so every ad dollar has somewhere to land.",
+      description: "Google and Facebook ads in Vancouver with landing pages, tracking and instant AI follow-up, for clinics, Realtors and pre-sale projects.",
     },
     zh: {
       title: "Google 與 Facebook 廣告代操＋Lead Funnel｜Bluluma",
-      description: "Google Ads、Facebook 與 IG 廣告，搭配 landing page、轉換追蹤和 AI 即時跟進，讓每一塊廣告費都有地方接住。",
+      description: "溫哥華 Google 與 Facebook 廣告代操，搭配 landing page、轉換追蹤和 AI 即時跟進，適合診所、房仲與預售建案。",
     },
   },
   {
@@ -121,11 +121,11 @@ export const seoRoutes: RouteMeta[] = [
     updated: "2026-12-24",
     en: {
       title: "Social Media Management & Video Production | Bluluma",
-      description: "Weekly bilingual posts, short videos for Reels and TikTok, video ads and comment and DM handling — planned, created and posted for you.",
+      description: "Social media and video in Vancouver: weekly bilingual posts, Reels and TikTok videos, video ads and DM replies, for clinics, Realtors and more.",
     },
     zh: {
       title: "社群經營與影片製作｜中英雙語｜Bluluma",
-      description: "每週中英雙語貼文、Reels 與 TikTok 短影片、影片廣告，以及留言和私訊回覆，全部幫你規劃、製作和發布。",
+      description: "溫哥華社群經營與影片製作：每週中英雙語貼文、Reels 與 TikTok 短影片、影片廣告和私訊回覆，適合診所、房仲等行業。",
     },
   },
   {
@@ -172,11 +172,11 @@ export const seoRoutes: RouteMeta[] = [
     updated: "2026-12-24",
     en: {
       title: "AI Automation for Small Business in Vancouver | Bluluma",
-      description: "AI automation for Vancouver small businesses: five AI employees (receptionist, sales, marketing, admin, manager) set up and managed monthly. Free consult.",
+      description: "AI automation for Vancouver small businesses, clinics and Realtors: five AI employees set up and managed monthly. Free consultation.",
     },
     zh: {
       title: "溫哥華 AI 自動化：你的 AI 團隊｜小型企業與一人公司｜Bluluma",
-      description: "五位 AI 員工：接待員、業務跟進、行銷、行政助理和總經理，按照你的公司設定，每月持續管理。免費諮詢。",
+      description: "溫哥華 AI 自動化：五位 AI 員工（接待、業務、行銷、行政、總經理），適合小型企業、診所與房仲，每月持續管理。免費諮詢。",
     },
   },
   {

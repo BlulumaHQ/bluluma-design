@@ -20,6 +20,14 @@ const GROW = [
   { key: "social", to: "/services/social-media-video" },
 ];
 
+/** Industry pages and case studies, linked under the website work. */
+const INDUSTRY_LINKS = [
+  ["/healthcare", "link.healthcare"],
+  ["/real-estate", "link.realEstate"],
+  ["/presale", "link.presale"],
+  ["/case-studies", "link.caseStudies"],
+] as const;
+
 const HERO = "/images/home/one-person-business-owner-leaving-studio-early";
 
 const Services = () => {
@@ -89,6 +97,9 @@ const Services = () => {
               <div className="svx-shop-copy"><h3>{t("svc.ecom.title")} <ArrowRight size={20} /></h3><p>{t("sv.ov.shop.body")}</p></div>
             </Link>
           </Reveal>
+        </div>
+        <div className="ait-addon-links">
+          {INDUSTRY_LINKS.map(([to, key]) => <Button key={to} asChild variant="link" className="home-text-link"><Link to={to}>{t(key)}</Link></Button>)}
         </div>
       </div></section>
 

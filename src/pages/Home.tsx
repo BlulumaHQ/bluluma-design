@@ -107,7 +107,7 @@ export default function Home() {
     <section className="home-section"><div className="site-container">
       <Reveal><h2 className="home-h2 ait-lines">{t('journey.title')}</h2><p className="home-section-description">{t('journey.body')}</p></Reveal>
       <ol className="journey">{JOURNEY.map((Icon, i) => <Reveal key={i} delay={i * 80}><li className="journey-step"><span className="journey-num">{i + 1}</span><Icon size={40} className="journey-icon" /><h3>{t(`journey.${i + 1}.title`)}</h3><p>{t(`journey.${i + 1}.body`)}</p><ul>{t(`journey.${i + 1}.items`).split('|').map(x => <li key={x}>{x}</li>)}</ul></li></Reveal>)}</ol>
-      <Reveal><Button asChild variant="link" className="home-text-link journey-link"><Link to="/services">{t('journey.link')}</Link></Button></Reveal>
+      <Reveal><div className="ait-addon-links journey-link">{([['/services', 'journey.link'], ['/services/ai-automation', 'link.aiAutomation'], ['/services/seo-aeo', 'link.seoAeo']] as const).map(([to, key]) => <Button key={to} asChild variant="link" className="home-text-link"><Link to={to}>{t(key)}</Link></Button>)}</div></Reveal>
     </div></section>
 
     <section className="home-section home-soft" id="work"><div className="site-container">
@@ -116,7 +116,7 @@ export default function Home() {
         {sites.map((item, i) => <Reveal key={item.id} delay={i * 50}><FeedPortfolioCard item={item} autoScrollOnHover /></Reveal>)}
         {['friendly-dental', 'kchen-construction', 'secret-builders-society'].map((slug, i) => <Reveal key={slug} delay={(i + 3) * 50}><BrandCard slug={slug} /></Reveal>)}
       </div>
-      <div className="ait-addon-links"><Button asChild variant="link" className="home-text-link"><Link to="/portfolio">{t('work.home.allSites')}</Link></Button><Button asChild variant="link" className="home-text-link"><Link to="/branding">{t('work.home.allBrands')}</Link></Button></div>
+      <div className="ait-addon-links">{([['/portfolio', 'work.home.allSites'], ['/branding', 'work.home.allBrands'], ['/healthcare', 'link.healthcare'], ['/real-estate', 'link.realEstate'], ['/presale', 'link.presale']] as const).map(([to, key]) => <Button key={to} asChild variant="link" className="home-text-link"><Link to={to}>{t(key)}</Link></Button>)}</div>
     </div></section>
 
     <section className="home-section home-soft"><div className="site-container">
