@@ -1,4 +1,4 @@
-import { Fragment } from "react";
+import { Fragment, type ReactNode } from "react";
 import { useParams, Link } from "react-router-dom";
 import { getArticleBySlug, localizeArticle } from "@/lib/articles";
 import { zhLabel } from "@/lib/articlesZh";
@@ -13,6 +13,13 @@ const formatDate = (iso: string, lang: "en" | "zh" = "en") =>
     month: "long",
     day: "numeric",
     timeZone: "UTC",
+  });
+
+/** Article text may carry internal links written as [anchor text](/path). */
+const withLinks = (text: string): ReactNode[] =>
+  text.split(/(\[[^\]]+\]\(\/[^)\s]*\))/).map((part, i) => {
+    const m = part.match(/^\[([^\]]+)\]\((\/[^)\s]*)\)$/);
+    return m ? <Link key={i} to={m[2]} className="text-primary underline underline-offset-4">{m[1]}</Link> : part;
   });
 
 const InsightDetail = () => {
@@ -68,12 +75,28 @@ const InsightDetail = () => {
             return (
               <Fragment key={i}>
                 {lines.every((l) => l.trim().startsWith("-"))
-                  ? <ul>{lines.map((l, j) => <li key={j}>{l.trim().replace(/^-\s*/, "")}</li>)}</ul>
-                  : isHeading(trimmed, i) ? <h2>{trimmed}</h2> : <p>{trimmed}</p>}
+                  ? <ul>{lines.map((l, j) => <li key={j}>{withLinks(l.trim().replace(/^-\s*/, ""))}</li>)}</ul>
+                  : isHeading(trimmed, i) ? <h2>{trimmed}</h2> : <p>{withLinks(trimmed)}</p>}
                 {pic && <img src={pic} alt="" loading="lazy" />}
               </Fragment>
             );
           })}
+          {article.faq && article.faq.length > 0 && (
+            <section id="faq">
+              <h2>{tx("Frequently asked questions", "常見問題")}</h2>
+              <div className="divide-y divide-border border-y border-border">
+                {article.faq.map((f) => (
+                  <details key={f.q} className="group py-5">
+                    <summary className="cursor-pointer list-none flex justify-between gap-4 font-semibold text-foreground">
+                      {f.q}
+                      <span className="text-primary transition-transform group-open:rotate-45" aria-hidden="true">+</span>
+                    </summary>
+                    <p className="mt-3 text-muted-foreground leading-relaxed">{f.a}</p>
+                  </details>
+                ))}
+              </div>
+            </section>
+          )}
         </div>
       </article>
       <FinalBand {...cta} />

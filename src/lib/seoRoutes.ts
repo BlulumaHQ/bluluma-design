@@ -284,13 +284,14 @@ export const seoRoutes: RouteMeta[] = [
   {
     path: "/insights",
     priority: 0.7,
+    updated: "2026-12-24",
     en: {
       title: "Insights | Bluluma",
-      description: "Practical website, branding, and digital strategy insights for service businesses.",
+      description: "Insights for Vancouver clinics, Realtors and small businesses: website costs, AI follow-up, SEO and AI search, and lead generation.",
     },
     zh: {
       title: "文章｜Bluluma",
-      description: "給服務型企業的網站、品牌與數位策略實用觀點。",
+      description: "給溫哥華診所、房仲與小型企業的文章：網站費用、AI 跟進、SEO 與 AI 搜尋、開發客戶。",
     },
   },
   {

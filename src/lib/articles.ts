@@ -1,4 +1,5 @@
 import { insights as legacyInsights } from "./insights";
+import { HEALTHCARE_PLANS } from "./packagePricing";
 
 export type Industry = "Realtor" | "Dentist" | "General";
 
@@ -14,7 +15,13 @@ export interface Article {
   content: string;
   seoTitle: string;
   metaDescription: string;
+  /** Visible FAQ under the article (also read back into FAQPage schema at build time). */
+  faq?: { q: string; a: string }[];
 }
+
+/** Clinic plan prices, always read from packagePricing (never hardcoded). */
+const [hcConnect, hcEssentials, hcGrowth] = HEALTHCARE_PLANS;
+export const hcPrice = (p: (typeof HEALTHCARE_PLANS)[number], zh = false) => `${p.setup} + ${p.monthly}${zh ? "／月" : "/month"}`;
 
 const realtorArticles: Article[] = [
   {
@@ -180,6 +187,67 @@ const dentistArticles: Article[] = [
       "An AI receptionist will not solve everything. It will not replace clinical judgment or personal relationships. But for the repetitive, high-volume parts of front desk work, it is a practical tool that pays for itself quickly.",
     ].join("\n\n"),
   },
+  {
+    title: "How Much Does a Dental Clinic Website Cost in Vancouver?",
+    slug: "dental-clinic-website-cost-vancouver",
+    date: "2026-12-24",
+    category: "Website Design",
+    industry: "Dentist",
+    tags: ["Dental Clinic", "Website Design", "SEO", "Patient Experience"],
+    excerpt:
+      "The short answer with our real prices, what each clinic plan includes, and a checklist of what every dental or healthcare clinic website should have.",
+    seoTitle: "Dental Clinic Website Cost in Vancouver | Bluluma",
+    metaDescription: `What a dental or healthcare clinic website costs in Vancouver: Bluluma plans from ${hcConnect.setup} setup + ${hcConnect.monthly}/month, what each includes, and a checklist.`,
+    content: [
+      `At Bluluma, a new dental or healthcare clinic website in Vancouver costs ${hcPrice(hcEssentials)} on a 12-month plan (Essentials). That includes a clinic website with one-tap booking, a patient inquiry system with AI follow-up in English and Chinese, local SEO with your Google Business Profile, and hosting, care and a monthly report. Want to keep your current website? Connect is ${hcPrice(hcConnect)}. Want us to run Google Ads and the full SEO program too? Growth is ${hcPrice(hcGrowth)}. All plans are on our [dental and healthcare clinic plans page](/healthcare).`,
+      "Key facts",
+      [
+        `- Connect, ${hcPrice(hcConnect)}: keep your current website and add a treatment landing page, a booking button and the patient inquiry system`,
+        `- Essentials, ${hcPrice(hcEssentials)}: a new clinic website, the inquiry system with AI follow-up, local SEO and 1 SEO article a month`,
+        `- Growth, ${hcPrice(hcGrowth)}: everything in Essentials plus managed Google Ads, the full SEO and AI-search program and treatment landing pages`,
+        "- Every plan is 12 months, then month-to-month",
+        "- Your clinic pays Google directly for ads; we never mark up ad spend",
+        "- Your practice management software stays as it is",
+      ].join("\n"),
+      "What a clinic website should include",
+      "Whoever builds it, a clinic website has one job: turn a search into a booked patient. Check that yours has these:",
+      [
+        "- One-tap booking, built mobile-first and tested on every device",
+        "- A dedicated page for each key treatment, such as implants or Invisalign, instead of one long services page",
+        "- Local SEO: a complete Google Business Profile and the same clinic name, phone and hours everywhere",
+        "- FAQ sections that answer real patient questions in plain language, so Google and AI tools like ChatGPT can understand and recommend you",
+        "- A way to answer inquiries after hours, so a patient who writes at 9 p.m. gets a reply instead of booking elsewhere",
+        "- Follow-up in the languages your patients speak",
+        "- Hosting, SSL, backups and security updates handled for you",
+      ].join("\n"),
+      "Why the monthly part matters more than the build",
+      "Most clinics lose new patients after the website goes live, not before. An after-hours form waits until morning, and the patient books with the clinic that replied first. That is why every Bluluma clinic plan includes the patient inquiry system: every form, chat and call-back request lands in one list, and AI replies within minutes and follows up until the patient books. More on this in [AI receptionist for dental clinics](/insights/ai-receptionist-for-dental-clinics) and our [AI automation service](/services/ai-automation).",
+      "Examples of clinic websites we built",
+      "See the [Friendly Dental case study](/case-studies/friendly-dental) and all [dental and healthcare websites we've designed](/portfolio/dental-healthcare). Clinics we've built for include Tsai Orthodontics, Friendly Dental Centre and Little Mountain Dental. To be found by patients asking Google or ChatGPT, see [SEO and AI search (AEO)](/services/seo-aeo).",
+    ].join("\n\n"),
+    faq: [
+      {
+        q: "How much does a dental clinic website cost in Vancouver?",
+        a: `With Bluluma, a new clinic website with the patient inquiry system and local SEO is ${hcPrice(hcEssentials)} (Essentials). Keeping your current website with Connect is ${hcPrice(hcConnect)}, and Growth, with managed Google Ads and the full SEO program, is ${hcPrice(hcGrowth)}. All are 12-month plans.`,
+      },
+      {
+        q: "Do we have to replace our current clinic website?",
+        a: "No. Connect keeps your current site and adds a treatment landing page, a booking button and the inquiry system, so every new patient inquiry is still captured and followed up.",
+      },
+      {
+        q: "Is SEO included in the price?",
+        a: "Essentials covers local SEO: your Google Business Profile and one article a month. Growth adds the full SEO and AI-search program, so patients find you when they search for treatments like implants or Invisalign.",
+      },
+      {
+        q: "Who pays for Google Ads?",
+        a: "Your clinic pays Google directly, and we never mark up ad spend. The Growth monthly fee covers running and tuning the ads.",
+      },
+      {
+        q: "Will it replace our practice management software?",
+        a: "No. New inquiries arrive by email and in one inquiry list your front desk can check. Your practice management software stays as it is.",
+      },
+    ],
+  },
 ];
 
 const legacyAsArticles: Article[] = legacyInsights.map((i) => {
@@ -239,5 +307,6 @@ export const localizeArticle = (a: Article, lang: "en" | "zh"): Article => {
     content: zh.content.join("\n\n"),
     seoTitle: zh.seoTitle,
     metaDescription: zh.metaDescription,
+    faq: zh.faq ?? a.faq,
   };
 };

@@ -2,13 +2,20 @@
 // keyed by slug. Content paragraphs follow the same "\n\n" convention; lines
 // starting with "-" render as lists.
 
+import { HEALTHCARE_PLANS } from "./packagePricing";
+
 export interface ArticleZh {
   title: string;
   excerpt: string;
   content: string[];
   seoTitle: string;
   metaDescription: string;
+  faq?: { q: string; a: string }[];
 }
+
+/** Clinic plan prices, always read from packagePricing (never hardcoded). */
+const [hcConnect, hcEssentials, hcGrowth] = HEALTHCARE_PLANS;
+const hcPrice = (p: (typeof HEALTHCARE_PLANS)[number]) => `建置費 ${p.setup}＋每月 ${p.monthly}`;
 
 /** Category / tag / industry labels. Anything missing falls back to English. */
 export const labelZh: Record<string, string> = {
@@ -407,6 +414,63 @@ export const articlesZh: Record<string, ArticleZh> = {
       "從業務需求出發，而不是技術偏好。列出你的商店需要做到什麼、需要長什麼樣子，以及需要串接哪些系統。需求定義清楚之後，答案通常就很明顯了。",
     ],
   ),
+  "dental-clinic-website-cost-vancouver": {
+    ...a(
+      "溫哥華牙醫診所網站要多少錢？",
+      "直接給答案：我們的實際價格、每個診所方案包含什麼，以及每個牙醫或醫療診所網站都該有的清單。",
+      `溫哥華牙醫與醫療診所網站要多少錢？Bluluma 方案建置費 ${hcConnect.setup} 起＋每月 ${hcConnect.monthly}，各方案內容與診所網站必備清單。`,
+      [
+        `在 Bluluma，溫哥華牙醫或醫療診所的新網站是${hcPrice(hcEssentials)}，12 個月方案（Essentials）。內容包括一鍵預約的診所網站、中英文 AI 自動跟進的病人詢問系統、在地 SEO 與 Google 商家檔案，以及主機、維護和每月報告。想保留現在的網站？Connect 是${hcPrice(hcConnect)}。也想請我們代管 Google 廣告和完整 SEO？Growth 是${hcPrice(hcGrowth)}。所有方案都在[牙醫與醫療診所方案頁](/healthcare)。`,
+        "重點整理",
+        [
+          `- Connect，${hcPrice(hcConnect)}：保留現有網站，加上療程 landing page、預約按鈕和病人詢問系統`,
+          `- Essentials，${hcPrice(hcEssentials)}：新的診所網站、AI 跟進詢問系統、在地 SEO，每月 1 篇 SEO 文章`,
+          `- Growth，${hcPrice(hcGrowth)}：包含 Essentials 全部，再加上 Google 廣告代管、完整 SEO 與 AI 搜尋優化、療程 landing page`,
+          "- 每個方案都是 12 個月，之後按月續約",
+          "- 廣告費由診所直接付給 Google，我們不加價",
+          "- 你現有的診所管理系統完全不用動",
+        ].join("\n"),
+        "診所網站該有哪些東西",
+        "不管找誰做，診所網站只有一個任務：把搜尋變成預約。檢查你的網站有沒有這些：",
+        [
+          "- 一鍵預約，行動裝置優先，各種裝置都測試過",
+          "- 每個主要療程都有自己的頁面，例如植牙、隱適美，而不是一頁塞滿所有服務",
+          "- 在地 SEO：完整的 Google 商家檔案，診所名稱、電話和時間到處都一致",
+          "- 用白話回答病人真實問題的 FAQ，讓 Google 和 ChatGPT 這類 AI 工具看得懂、願意推薦你",
+          "- 下班後也能回覆詢問，晚上 9 點留言的病人能收到回覆，而不是去別家預約",
+          "- 用病人習慣的語言跟進",
+          "- 主機、SSL、備份和安全更新都有人幫你處理",
+        ].join("\n"),
+        "為什麼每月的部分比建置更重要",
+        "多數診所流失新病人，是在網站上線之後，而不是之前。下班後的表單等到隔天早上才有人回，病人就去預約先回覆的那間診所。所以 Bluluma 每個診所方案都包含病人詢問系統：表單、聊天、回電請求全部集中在一個清單，AI 幾分鐘內回覆，一路跟進到病人預約。延伸閱讀：[牙醫診所的 AI 接待員](/insights/ai-receptionist-for-dental-clinics)和我們的[AI 自動化服務](/services/ai-automation)。",
+        "我們做過的診所網站",
+        "看 [Friendly Dental 案例研究](/case-studies/friendly-dental)和所有[我們設計的牙醫與醫療網站](/portfolio/dental-healthcare)。我們服務過的診所包括 Tsai Orthodontics、Friendly Dental Centre 和 Little Mountain Dental。想讓用 Google 或 ChatGPT 找診所的病人找到你，請看 [SEO 與 AI 搜尋優化（AEO）](/services/seo-aeo)。",
+      ],
+      "溫哥華牙醫診所網站費用｜Bluluma",
+    ),
+    faq: [
+      {
+        q: "溫哥華牙醫診所網站要多少錢？",
+        a: `在 Bluluma，含病人詢問系統和在地 SEO 的新診所網站是${hcPrice(hcEssentials)}（Essentials）。保留現有網站的 Connect 是${hcPrice(hcConnect)}；加上 Google 廣告代管和完整 SEO 的 Growth 是${hcPrice(hcGrowth)}。都是 12 個月方案。`,
+      },
+      {
+        q: "我們一定要換掉現在的診所網站嗎？",
+        a: "不用。Connect 保留你現在的網站，加上療程 landing page、預約按鈕和詢問系統，每個新病人詢問一樣會被接住、被跟進。",
+      },
+      {
+        q: "價格有包含 SEO 嗎？",
+        a: "Essentials 包含在地 SEO：Google 商家檔案和每月 1 篇文章。Growth 再加上完整 SEO 與 AI 搜尋優化，病人搜尋植牙、隱適美這類療程時找得到你。",
+      },
+      {
+        q: "Google 廣告費誰付？",
+        a: "廣告費由診所直接付給 Google，我們不加價。Growth 的月費是廣告管理與優化的費用。",
+      },
+      {
+        q: "會取代我們的診所管理系統嗎？",
+        a: "不會。新詢問會寄到 email，並集中在一個櫃台隨時能查看的詢問清單。你現有的診所管理系統完全不用動。",
+      },
+    ],
+  },
 };
 
 export const zhLabel = (s: string) => labelZh[s] ?? s;

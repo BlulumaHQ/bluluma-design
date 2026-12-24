@@ -76,15 +76,18 @@ function renderPage(template: string, p: Page) {
   return html;
 }
 
+/** [anchor](/path) in article text -> a real link in the fallback HTML. */
+const linkify = (escaped: string) => escaped.replace(/\[([^\]]+)\]\((\/[^)\s]*)\)/g, '<a href="$2">$1</a>');
+
 function articleBody(content: string) {
   return content
     .split(/\n{2,}/)
     .map((para) => {
       const lines = para.trim().split("\n");
       if (lines.every((l) => l.trim().startsWith("-"))) {
-        return `<ul>${lines.map((l) => `<li>${esc(l.replace(/^\s*-\s*/, ""))}</li>`).join("")}</ul>`;
+        return `<ul>${lines.map((l) => `<li>${linkify(esc(l.replace(/^\s*-\s*/, "")))}</li>`).join("")}</ul>`;
       }
-      return `<p>${esc(para.trim())}</p>`;
+      return `<p>${linkify(esc(para.trim()))}</p>`;
     })
     .join("");
 }
