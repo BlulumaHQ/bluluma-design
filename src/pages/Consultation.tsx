@@ -1,6 +1,7 @@
 import { useState, FormEvent } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { useLang } from "@/lib/i18n";
+import Turnstile from "@/components/Turnstile";
 import { Button } from "@/components/ui/button";
 
 const inputClass =
@@ -95,6 +96,7 @@ export default function Consultation() {
                 <textarea id="message" name="message" rows={5} required maxLength={2000} className={`${inputClass} resize-none`} placeholder={t("consult.painPh")} />
               </div>
 
+              <Turnstile error={error} />
               {error && <p className="text-sm text-destructive">{error}</p>}
 
               <div className="pt-2">

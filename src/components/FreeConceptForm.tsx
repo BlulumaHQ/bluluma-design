@@ -3,13 +3,15 @@ import { useNavigate } from "react-router-dom";
 import { Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useLang } from "@/lib/i18n";
+import { isWebsiteUrl } from "@/lib/websiteUrl";
+import Turnstile from "@/components/Turnstile";
 
 /** Free homepage concept lead form (Nov 2026 dental FB ad offer). Posts to the shared contact function. */
 const GOALS = ["patients", "expertise", "quality", "search", "convert", "unsure"] as const;
 const PLANS = ["active", "months", "curious"] as const;
 
 export default function FreeConceptForm() {
-  const { t } = useLang();
+  const { t, lang } = useLang();
   const navigate = useNavigate();
   const [error, setError] = useState("");
   const [submitting, setSubmitting] = useState(false);
@@ -17,6 +19,12 @@ export default function FreeConceptForm() {
 
   const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    const site = e.currentTarget.elements.namedItem("website") as HTMLInputElement;
+    if (!isWebsiteUrl(site.value)) {
+      site.setCustomValidity(lang === "zh" ? "請填網站網址，例如 yourclinic.ca" : "Please enter a website address, like yourclinic.ca");
+      site.reportValidity();
+      return;
+    }
     setError("");
     setSubmitting(true);
     try {
@@ -59,7 +67,7 @@ export default function FreeConceptForm() {
           </div>
           <div className="fc-row">
             <label>{t("fc.practice")} *<input name="practice" type="text" required maxLength={150} autoComplete="organization" /></label>
-            <label>{t("fc.website")} *<input name="website" type="text" required maxLength={255} placeholder="yourclinic.ca" inputMode="url" /></label>
+            <label>{t("fc.website")} *<input name="website" type="text" required maxLength={255} placeholder="yourclinic.ca" inputMode="url" autoCapitalize="none" onInput={(e) => e.currentTarget.setCustomValidity("")} /></label>
           </div>
           <label>{t("fc.goalQ")} *
             <select name="goal" required defaultValue="">
@@ -71,6 +79,7 @@ export default function FreeConceptForm() {
             <legend>{t("fc.planQ")} *</legend>
             {PLANS.map((p) => <label key={p} className="fc-radio"><input type="radio" name="plans" value={p} required />{t(`fc.plan.${p}`)}</label>)}
           </fieldset>
+          <Turnstile error={error} />
           <Button type="submit" className="hc-button fc-submit" disabled={submitting}>{submitting ? t("fc.sending") : t("fc.submit")}</Button>
           {error && <p role="alert" className="fc-error">{error}</p>}
           <p className="fc-note">{t("fc.note")}</p>

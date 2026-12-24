@@ -1,6 +1,7 @@
 import { Button } from "@/components/ui/button";
 import SiteFinalCTA from "@/components/SiteFinalCTA";
 import { useLang } from "@/lib/i18n";
+import Turnstile from "@/components/Turnstile";
 import { useState, FormEvent } from "react";
 import { useNavigate } from "react-router-dom";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
@@ -122,6 +123,7 @@ const Contact = () => {
                   placeholder={t("contact.form.details.placeholder")}
                 />
               </div>
+              <Turnstile error={error} />
               {error && <p className="text-sm text-destructive">{error}</p>}
               <Button variant="ghost"
                 type="submit"

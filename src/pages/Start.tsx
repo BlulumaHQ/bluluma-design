@@ -5,6 +5,7 @@ import { useScrollReveal } from "@/hooks/useScrollReveal";
 import { Check } from "lucide-react";
 import { FinalBand, LightHero, Steps } from "@/components/InnerParts";
 import { useLang } from "@/lib/i18n";
+import Turnstile from "@/components/Turnstile";
 import { INDUSTRY_LABEL, INDUSTRY_ORDER, PACKAGE_NAME, PACKAGES, priceText } from "@/lib/packagePricing";
 
 const Reveal = ({ children, delay = 0, className = "" }: { children: React.ReactNode; delay?: number; className?: string }) => {
@@ -191,6 +192,7 @@ const Start = () => {
                   />
                 </div>
 
+                <Turnstile error={error} />
                 {error && <p className="text-sm text-destructive">{error}</p>}
 
                 <div className="pt-2">

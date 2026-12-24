@@ -2,6 +2,7 @@
 
 新的放最上面。格式：`- YYYY-MM-DD：決定內容（為什麼）`。資料來源：roadmap.md、AGENTS.md 與 git commit 訊息。
 
+- 2026-12-24：三個表單加 Turnstile（只驗證送出，不擋爬蟲；密鑰在 Cloudflare Worker `human-check`）；可疑的送出不進 n8n、不自動回信，改寄「疑似垃圾」信。
 - 2026-12-24：其他內頁全部重新設計，不再用重複的白卡片。共用零件在 src/components/InnerParts.tsx 和 src/styles/inner.css，每頁挑適合內容的形式。拿掉關於頁的舊 logo（WEB / GRAPHIC DESIGN）照片。（Sony 看過截圖後核准全部上線）
 - 2026-12-24：/services 不再用兩排三張白卡片。每段用自己的形式：hero 照片、AI 團隊「普通的星期二」時間表（標明是示範）、行銷服務大字索引、門面服務放真作品。（Sony 看過預覽後核准上線）
 - 2026-12-24：首頁 hero 第一張改成老闆跟家人吃晚餐、手機蓋在桌上的照片，三個機器人拿掉；三個打勾依序跳出。（Sony 看過預覽後核准上線）
