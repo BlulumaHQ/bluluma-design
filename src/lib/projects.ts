@@ -7,6 +7,7 @@ export type ProjectIndustry =
   | "Medical"
   | "Local Business"
   | "E-Commerce"
+  | "Manufacturing"
   | "Professional Services"
   | "Other";
 
@@ -20,6 +21,7 @@ export const portfolioIndustries: Array<ProjectIndustry | "All"> = [
   "Medical",
   "Local Business",
   "E-Commerce",
+  "Manufacturing",
   "Professional Services",
   "Other",
 ];
@@ -91,7 +93,7 @@ export const projects: Project[] = [
     image: "/projects/btn-real-estate.jpg",
     featured: true,
     caseStudy: true,
-    liveUrl: "https://btn.bluluma.com",
+    liveUrl: "https://btnpro.ca",
     year: 2026,
     summary: "A sharper advisory website built to position BTN as a credible strategic partner rather than another generic real estate firm.",
     challenge: "The old site undersold expertise and gave potential clients little reason to trust BTN with high-value development decisions.",
@@ -101,18 +103,18 @@ export const projects: Project[] = [
   {
     slug: "nuera-nutra",
     name: "NuEra Nutra",
-    industry: "E-Commerce",
+    industry: "Manufacturing",
     services: ["Website Platform"],
-    description: "Modern ecommerce website designed for a nutrition brand.",
+    description: "Website designed for a GMP-certified supplement manufacturer in Richmond, BC.",
     image: "/projects/nuera-nutra.jpg",
     featured: true,
     caseStudy: true,
     liveUrl: "https://nueranutra.com",
     year: 2026,
-    summary: "An ecommerce storefront streamlined for product trust, repeat browsing, and clearer purchase decisions.",
-    challenge: "The brand needed a cleaner online retail experience that could explain product value quickly without overwhelming shoppers.",
-    strategy: "We focused on clearer product architecture, more confident visual hierarchy, and a calmer path from discovery to checkout.",
-    outcome: "The site feels more premium and product-led, with a better foundation for scaling digital sales.",
+    summary: "A manufacturing website built to show brand owners how quality is controlled, then lead them to a quote request.",
+    challenge: "Most supplement manufacturers claim the same licences, so the site had to show what NuEra does beyond the baseline without overwhelming brand owners.",
+    strategy: "We compare the baseline with NuEra's own standard point by point, use real production photography, and keep two clear next steps: start a new product or request an assessment.",
+    outcome: "Brand owners can see how NuEra tests, documents and produces before they make contact, and reach the right enquiry from any section.",
   },
   {
     slug: "vita-environmental",

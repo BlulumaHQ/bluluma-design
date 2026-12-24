@@ -27,6 +27,15 @@ export const projectImageMap: Record<string, string> = {
   "calin-club": calinClub,
 };
 
+/** Case-study slug → slug of the same project in the central CMS (its screenshots are refreshed there). */
+export const projectCmsSlug: Record<string, string> = {
+  "friendly-dental": "friendly-dental",
+  "btn-real-estate": "btn-a",
+  "nuera-nutra": "nueranutra-b",
+  "kchen-construction": "kchenconstruction-b",
+  "helen-lam-real-estate": "helenlamrealty",
+};
+
 export const getProjectImage = (project: Project) => projectImageMap[project.slug] ?? project.image;
 
 export const featuredPortfolioProjects = [...projects]

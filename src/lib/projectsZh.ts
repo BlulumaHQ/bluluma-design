@@ -26,11 +26,11 @@ const PROJECTS_ZH: Record<string, ZhFields> = {
     outcome: "BTN 現在有更高端的數位形象，有助於建立高信任度的引薦與業務洽談。",
   },
   "nuera-nutra": {
-    description: "為營養品牌設計的現代電商網站。",
-    summary: "精簡的電商店面，強化商品信任、方便重複瀏覽，讓購買決策更清楚。",
-    challenge: "品牌需要更清爽的線上購物體驗，能快速說明商品價值，又不會讓消費者感到資訊過多。",
-    strategy: "我們著重更清楚的商品架構、更有自信的視覺層次，以及從探索到結帳更順暢的路徑。",
-    outcome: "網站更有質感、以商品為主角，也為擴大線上銷售打好基礎。",
+    description: "為列治文 GMP 認證保健品製造廠設計的網站。",
+    summary: "製造業網站：先讓品牌主看懂品質怎麼把關，再帶他們索取報價。",
+    challenge: "保健品製造廠講的認證大多一樣，網站必須說清楚 NuEra 比基本標準多做了什麼，又不能讓品牌主覺得資訊過多。",
+    strategy: "我們把基本標準和 NuEra 的標準逐項對照，使用真實的生產照片，並只保留兩個清楚的下一步：開發新產品，或申請產品評估。",
+    outcome: "品牌主在聯絡之前，就能看到 NuEra 怎麼檢測、記錄和生產，並從任何段落找到合適的洽詢方式。",
   },
   "kchen-construction": {
     description: "營造管理公司的品牌識別與網站。",
@@ -57,6 +57,7 @@ export const INDUSTRY_ZH: Record<string, string> = {
   Medical: "醫療",
   "Local Business": "在地商家",
   "E-Commerce": "電商",
+  Manufacturing: "製造業",
   "Professional Services": "專業服務",
   Other: "其他",
 };

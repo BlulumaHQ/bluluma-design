@@ -207,6 +207,7 @@ export const seoRoutes: RouteMeta[] = [
   {
     path: "/case-studies",
     priority: 0.6,
+    updated: "2026-12-24",
     en: {
       title: "Case Studies | Bluluma",
       description: "How Bluluma approaches website and brand projects: the problem, the process and the result.",

@@ -2,8 +2,14 @@ import SiteFinalCTA from "@/components/SiteFinalCTA";
 import { Link, useParams } from "react-router-dom";
 import { useLang } from "@/lib/i18n";
 import { useDocumentMeta } from "@/lib/useDocumentMeta";
-import { caseStudyProjects, getProjectImage } from "@/lib/portfolio-system";
+import { caseStudyProjects, getProjectImage, projectCmsSlug } from "@/lib/portfolio-system";
+import { useProjectShot } from "@/lib/portfolioFeed";
+import type { Project } from "@/lib/projects";
 import { INDUSTRY_ZH, localizeProject } from "@/lib/projectsZh";
+
+const ProjectShot = ({ project, alt }: { project: Project; alt: string }) => (
+  <img src={useProjectShot(projectCmsSlug[project.slug], getProjectImage(project))} alt={alt} loading="lazy" />
+);
 
 const CaseStudyList = () => {
   const { lang, t } = useLang();
@@ -36,7 +42,7 @@ const CaseStudyList = () => {
                     <span className="ml-3 text-[11px] text-muted-foreground">{tt("Before / After preview", "改版前後預覽")}</span>
                   </div>
                   <div className="portfolio-preview-box rounded-b-xl border border-border bg-muted">
-                    <img src={getProjectImage(project)} alt={tt(`${project.name} case study preview`, `${project.name} 案例預覽`)} loading="lazy" />
+                    <ProjectShot project={project} alt={tt(`${project.name} case study preview`, `${project.name} 案例預覽`)} />
                   </div>
                 </div>
                 <div className="portfolio-card-content p-5 md:p-6">
@@ -110,7 +116,7 @@ const CaseStudyDetail = () => {
               <span className="ml-3 text-[11px] text-muted-foreground">{tt("Scrollable website preview", "可滾動網站預覽")}</span>
             </div>
             <div className="portfolio-preview-box rounded-b-xl border border-border bg-muted">
-              <img src={getProjectImage(project)} alt={tt(`${project.name} website preview`, `${project.name} 網站預覽`)} loading="lazy" />
+              <ProjectShot project={project} alt={tt(`${project.name} website preview`, `${project.name} 網站預覽`)} />
             </div>
           </div>
         </div>
