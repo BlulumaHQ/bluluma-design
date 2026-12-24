@@ -211,6 +211,6 @@ div.site-page > section.svx-final.site-dark.site-dark.site-dark { background: hs
 .svx-hero + .svx-final { border-top: 1px solid hsl(var(--site-control-border)); }
 :lang(zh) .hc-main :is(.hc-h2, .hc-final h2) { word-break: keep-all !important; overflow-wrap: anywhere; line-height: 1.25; }
 /* Case studies show the live homepage as a tall screenshot: a window on it that travels down on hover, or scrolls on the detail page */
-.in-case-shot { display: block; aspect-ratio: 16 / 10; overflow: hidden; border: 1px solid hsl(var(--border)); } .in-case-shot img { height: 100%; object-fit: cover; object-position: top; transition: object-position 7s linear; }
+.in-case-shot { display: block; aspect-ratio: 1.82; overflow: hidden; border: 1px solid hsl(var(--border)); } .in-case-shot img { height: 100%; object-fit: cover; object-position: top; transition: object-position 7s linear; }
 .in-case-main > div { max-height: min(680px, 76svh); overflow-y: auto; border: 1px solid hsl(var(--border)); }
 @media (hover: hover) and (pointer: fine) { .in-cases article:hover .in-case-shot img { object-position: bottom; } } @media (prefers-reduced-motion: reduce) { .in-case-shot img { transition: none; } }
