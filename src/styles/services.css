@@ -43,18 +43,18 @@
 .svx-work h3 { display: flex; align-items: center; gap: 8px; margin-top: 20px; font-size: 24px; font-weight: 700; line-height: 1.25; transition: color .2s; }
 .svx-work h3 svg { flex: none; }
 .svx-work p { margin-top: 8px; font-size: 17px; line-height: 1.6; color: hsl(var(--site-body)); text-wrap: pretty; }
-.svx-shop a { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; align-items: center; }
-.svx-shop-shot { display: block; aspect-ratio: 4 / 3; overflow: hidden; background: hsl(var(--secondary)); }
+.svx-shop a { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 28px; align-items: center; }
+.svx-shop-shot { display: block; }
 .svx-shop h3 { margin-top: 0; }
 
 .svx-final { padding: 96px 0; }
 .svx-final .site-container { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 48px; align-items: end; }
 .svx-final h2 { font-family: 'Inter Tight', 'Inter', 'Noto Sans TC', sans-serif; font-size: clamp(36px, 4.6vw, 64px); font-weight: 700; line-height: 1.04; letter-spacing: -.035em; text-wrap: balance; }
-.svx-final h2 span { display: inline-block; white-space: pre-wrap; }
+.svx-final h2 span { display: inline-block; max-width: 100%; white-space: pre-wrap; }
 .svx-final p { margin-bottom: 26px; font-size: 18px; line-height: 1.6; color: hsl(var(--dark-muted)); }
 :lang(zh) .svx-index strong, :lang(zh) .svx-final h2 { letter-spacing: 0; line-height: 1.25; }
 /* Chinese headlines only break after punctuation */
-:lang(zh) .svx-day .home-h2, :lang(zh) .svx-final h2 { word-break: keep-all; overflow-wrap: normal; font-size: clamp(32px, 3.4vw, 48px); line-height: 1.25; }
+:lang(zh) .svx-day .home-h2, :lang(zh) .svx-final h2 { word-break: keep-all; overflow-wrap: anywhere; font-size: clamp(32px, 3.4vw, 48px); line-height: 1.25; }
 
 @media (max-width: 900px) {
   .svx-hero-photo { position: static; width: 100%; height: auto; aspect-ratio: 4 / 3; max-height: 420px; object-position: 80% 45%; }

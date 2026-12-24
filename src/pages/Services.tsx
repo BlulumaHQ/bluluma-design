@@ -21,7 +21,6 @@ const GROW = [
 ];
 
 const HERO = "/images/home/one-person-business-owner-leaving-studio-early";
-const SBS_SHOT = "https://uzdjwpkgldzhnoxjeyrw.supabase.co/storage/v1/object/public/content-images/b237218e-d944-4af0-87b2-09379102e53e/portfolio/sbs-collect-build/main-cloudflare_worker-full.jpg?v=1795579860169";
 
 const Services = () => {
   const { t } = useLang();
@@ -86,7 +85,7 @@ const Services = () => {
           </Reveal>
           <Reveal className="svx-shop">
             <Link to="/services/ecommerce-websites">
-              <span className="svx-shop-shot"><img src={SBS_SHOT} loading="lazy" alt={t("sv.ov.shop.alt")} /></span>
+              <span className="svx-shop-shot"><img src="/images/hero/secret-builders-society-vancouver-toy-store-website.webp" width={1250} height={622} loading="lazy" alt={t("sv.ov.shop.alt")} /></span>
               <div className="svx-shop-copy"><h3>{t("svc.ecom.title")} <ArrowRight size={20} /></h3><p>{t("sv.ov.shop.body")}</p></div>
             </Link>
           </Reveal>
