@@ -370,13 +370,46 @@ async function createSsrRenderer(root: string) {
     resolve: { alias: { "@": path.resolve(root, "src") } },
     optimizeDeps: { noDiscovery: true, include: [] },
   });
-  const mod = (await server.ssrLoadModule("/src/entry-server.tsx")) as { render: (p: string, v: Variant) => string };
+  const mod = (await server.ssrLoadModule("/src/entry-server.tsx")) as { render: (p: string, v: Variant) => string; ready: () => Promise<unknown> };
+  await mod.ready();
   return {
     render: mod.render,
     close: async () => {
       await server.close();
       process.env.NODE_ENV = prevEnv;
     },
+  };
+}
+
+/**
+ * <link rel="modulepreload"> tags for a page's own chunk, so it downloads together with the main script
+ * instead of after it. Reads the lazyPage([...paths], () => import("./pages/X")) lines in src/App.tsx.
+ */
+function pagePreloads(root: string, outDir: string): (p: string) => string {
+  const file = path.join(outDir, ".vite", "manifest.json");
+  if (!fs.existsSync(file)) return () => "";
+  type Chunk = { file: string; imports?: string[]; isEntry?: boolean };
+  const manifest = JSON.parse(fs.readFileSync(file, "utf8")) as Record<string, Chunk>;
+  fs.rmSync(path.dirname(file), { recursive: true });
+  const app = fs.readFileSync(path.join(root, "src/App.tsx"), "utf8");
+  const routes = [...app.matchAll(/lazyPage\(\[([^\]]*)\], \(\) => import\("\.\/pages\/(\w+)"\)/g)].map((m) => ({
+    paths: [...m[1].matchAll(/"([^"]+)"/g)].map((x) => x[1]).filter((x) => x !== "*"),
+    chunk: `src/pages/${m[2]}.tsx`,
+  }));
+  if (!routes.length) throw new Error("no lazyPage() routes found in src/App.tsx");
+  const files = (key: string, seen = new Set<string>()): string[] => {
+    const c = manifest[key];
+    if (!c || c.isEntry || seen.has(key)) return [];
+    seen.add(key);
+    return [c.file, ...(c.imports ?? []).flatMap((i) => files(i, seen))];
+  };
+  const score = (pattern: string) => (pattern.includes(":") ? 1 : 2);
+  return (p) => {
+    const hits = routes.flatMap((r) =>
+      r.paths.filter((x) => new RegExp(`^${x.replace(/:\w+/g, "[^/]+")}$`).test(p)).map((x) => ({ s: score(x), chunk: r.chunk })),
+    );
+    const best = hits.sort((a, b) => b.s - a.s)[0];
+    return best ? [...new Set(files(best.chunk))].map((f) => `<link rel="modulepreload" crossorigin href="/${f}">`).join("") : "";
   };
 }
 
@@ -452,12 +485,13 @@ export default function prerenderPlugin(): Plugin {
       } catch (e) {
         config.logger.warn(`bluluma-prerender: SSR unavailable (${(e as Error).message})`);
       }
+      const preloads = pagePreloads(config.root, outDir);
       for (const p of pages) {
         const rel = localPath(p.path, p.lang);
         // /healthcare -> healthcare.html: served at /healthcare on Netlify without a trailing-slash redirect.
         const file = rel === "/" ? indexFile : path.join(outDir, `${rel.slice(1)}.html`);
         fs.mkdirSync(path.dirname(file), { recursive: true });
-        fs.writeFileSync(file, renderPage(template, p));
+        fs.writeFileSync(file, renderPage(template, p).replace("</head>", () => `${preloads(p.path)}</head>`));
       }
       fs.writeFileSync(path.join(outDir, "sitemap.xml"), sitemap(pages));
       // Netlify sets COMMIT_REF; the site check polls this to know the new deploy is live.

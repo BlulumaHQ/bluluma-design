@@ -37,7 +37,15 @@ export default function HomeHero() {
   const prev = useRef(0);
   const [cur, setCur] = useState(0);
   const [held, setHeld] = useState(false);
+  // The later slides' photos wait until the first screen is ready, so they never compete with it on slow phones.
+  const [photos, setPhotos] = useState(false);
   const go = useCallback((n: number) => setCur((n + TABS.length) % TABS.length), []);
+
+  useEffect(() => {
+    if (cur > 0) setPhotos(true);
+    const id = setTimeout(() => setPhotos(true), 2500);
+    return () => clearTimeout(id);
+  }, [cur]);
 
   useEffect(() => {
     const el = root.current;
@@ -110,8 +118,8 @@ export default function HomeHero() {
           <div key={i} className={`hh-slide ${p ? 'is-photo' : 'is-drawn'}`} aria-hidden={i !== cur} {...(i !== cur ? { inert: '' } : {})}>
             <div className="hh-art">
               {p ? <>
-                <img className="hh-photo" src={`/images/hero/${p.src}.webp`} srcSet={`/images/hero/${p.src}-sm.webp 1100w, /images/hero/${p.src}.webp 1914w`} sizes="(max-width: 767px) 780px, 100vw"
-                  width={1914} height={822} alt={t(`hs.${p.key}.alt`)} loading={i === 1 ? 'eager' : 'lazy'} decoding="async" style={{ '--x': p.x } as CSSProperties} />
+                {photos && <img className="hh-photo" src={`/images/hero/${p.src}.webp`} srcSet={`/images/hero/${p.src}-sm.webp 1100w, /images/hero/${p.src}.webp 1914w`} sizes="(max-width: 767px) 780px, 100vw"
+                  width={1914} height={822} alt={t(`hs.${p.key}.alt`)} decoding="async" style={{ '--x': p.x } as CSSProperties} />}
                 <div className="hh-shade" />
               </> : <div className="hh-grid" />}
             </div>

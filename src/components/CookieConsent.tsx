@@ -48,24 +48,27 @@ const CookieConsent = () => {
           boxShadow: "0 -2px 10px rgba(0,0,0,0.05)",
         }}
       >
-        <div className="max-w-7xl mx-auto px-4 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-          <p className="text-sm leading-relaxed" style={{ color: "#333" }}>
-            {tt("We use cookies to improve your experience and analyze traffic. You can accept all cookies or manage your preferences.", "我們使用 Cookie 來改善你的瀏覽體驗並分析流量。你可以接受所有 Cookie，或自行管理偏好設定。")}
+        <div className="max-w-7xl mx-auto px-4 py-1.5 sm:py-2 flex items-center justify-between gap-3">
+          <p className="text-[13px] sm:text-sm leading-snug min-w-0" style={{ color: "#333" }}>
+            <span className="sm:hidden">{tt("We use cookies.", "我們使用 Cookie。")}</span>
+            <span className="hidden sm:inline">
+              {tt("We use cookies to improve your experience and analyze traffic. You can accept all cookies or manage your preferences.", "我們使用 Cookie 來改善你的瀏覽體驗並分析流量。你可以接受所有 Cookie，或自行管理偏好設定。")}
+            </span>
           </p>
-          <div className="flex items-center gap-3 shrink-0">
-            <button
-              onClick={() => save({ essential: true, analytics: true, marketing: true })}
-              className="px-4 py-2.5 text-sm font-medium rounded-lg w-full sm:w-auto"
-              style={{ background: "#D7F25C", color: "#0E1220" }}
-            >
-              {tt("Accept All", "全部接受")}
-            </button>
+          <div className="flex items-center gap-2 shrink-0">
             <button
               onClick={() => setShowSettings(true)}
-              className="text-sm underline-offset-2 hover:underline w-full sm:w-auto text-center"
-              style={{ color: "#666" }}
+              className="px-2 min-h-[44px] text-sm underline underline-offset-2"
+              style={{ color: "#555" }}
             >
               {tt("Settings", "設定")}
+            </button>
+            {/* outlined on purpose: lime is reserved for the page's own call to action */}
+            <button
+              onClick={() => save({ essential: true, analytics: true, marketing: true })}
+              className="px-4 min-h-[44px] text-sm font-semibold rounded-lg border transition-colors bg-white text-[#0E1220] border-[#0E1220] hover:bg-[#0E1220] hover:text-white"
+            >
+              {tt("Accept All", "全部接受")}
             </button>
           </div>
         </div>

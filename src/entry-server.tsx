@@ -8,6 +8,10 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { LangProvider } from "@/lib/i18n";
 import { localizePath, variantPrefix, type Variant } from "@/lib/locale";
 import { AppContent } from "./App";
+import { preloadAllPages } from "./lib/lazyPage";
+
+/** Load every page chunk first: renderToString cannot wait for a suspended page. */
+export const ready = () => preloadAllPages();
 
 export function render(path: string, variant: Variant): string {
   const client = new QueryClient({ defaultOptions: { queries: { enabled: false, retry: false } } });
