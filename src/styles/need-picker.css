@@ -1,0 +1,27 @@
+.need-grid { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.35fr); gap: 40px 72px; align-items: start; }
+.need-grid .home-h2 { margin-top: 0; }
+.need-list { list-style: none; margin: 0; padding: 0; border-top: 2px solid hsl(var(--foreground)); }
+.need-list li { border-bottom: 1px solid hsl(var(--border)); }
+.need-row { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 24px; padding: 28px 20px 28px 0; isolation: isolate; transition: padding .3s cubic-bezier(.2, .7, .2, 1); }
+.need-row::before { content: ''; position: absolute; inset: 0; z-index: -1; background: #D7F25C; transform: scaleX(0); transform-origin: left; transition: transform .4s cubic-bezier(.2, .7, .2, 1); }
+.need-say { grid-column: 1; font-family: 'Inter Tight', 'Inter', 'Noto Sans TC', sans-serif; font-size: 27px; line-height: 1.2; font-weight: 700; color: hsl(var(--foreground)); }
+.home-page .need-say { letter-spacing: -.02em; }
+:lang(zh) .home-page .need-say { letter-spacing: 0; }
+.need-say, .need-do, .need .home-section-description { text-wrap: balance; }
+.need-do { grid-column: 1; font-size: 17px; line-height: 1.6; color: hsl(var(--site-body)); max-width: 46ch; }
+.need-go { grid-column: 2; grid-row: 1 / span 2; align-self: center; display: inline-flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 700; color: hsl(var(--foreground)); white-space: nowrap; }
+.need-go svg { transition: transform .3s; }
+.need-row:focus-visible { outline: 3px solid hsl(var(--primary)); outline-offset: 3px; }
+@media (hover: hover) and (pointer: fine) {
+  .need-row:hover { padding-left: 20px; }
+  .need-row:hover::before { transform: scaleX(1); }
+  .need-row:hover .need-do { color: #0E1220; }
+  .need-row:hover .need-go svg { transform: translateX(5px); }
+}
+@media (max-width: 960px) { .need-grid { grid-template-columns: minmax(0, 1fr); gap: 28px; } }
+@media (max-width: 640px) {
+  .need-row { grid-template-columns: minmax(0, 1fr); padding: 22px 0; }
+  .need-say { font-size: 23px; } .need-do { font-size: 16px; }
+  .need-go { grid-column: 1; grid-row: auto; margin-top: 6px; min-height: 28px; }
+}
+@media (prefers-reduced-motion: reduce) { .need-row, .need-row::before, .need-go svg { transition: none; } }

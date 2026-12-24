@@ -14,6 +14,7 @@ import { SONY_PHOTO } from '@/components/MeetSony';
 import { IndustryReveal as Reveal } from '@/components/IndustryReveal';
 import { Button } from '@/components/ui/button';
 import IntroFilm from '@/components/IntroFilm';
+import NeedPicker from '@/components/NeedPicker';
 import HomeMarquee from '@/components/HomeMarquee';
 import { useHomeMotion } from '@/hooks/useHomeMotion';
 import '@/styles/home-motion.css';
@@ -40,6 +41,8 @@ export default function Home() {
     <HomeHero />
 
     <section className="home-trust"><div className="site-container"><span>{t('home.trust')}</span><p>Tsai Orthodontics <i>·</i> Eric Kim Realty <i>·</i> TTOP Chicken <i>·</i> K. Chen Construction <i>·</i> Bisou Hair Salon</p></div></section>
+
+    <NeedPicker />
 
     <IntroFilm />
 

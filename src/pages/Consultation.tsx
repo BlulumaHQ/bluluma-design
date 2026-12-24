@@ -10,12 +10,15 @@ const inputClass =
 // Submitted values stay in English so every lead reads the same in the inbox / lead sheet.
 const TEAM_SIZES = ["Just me", "2–5", "6–20", "20+"];
 const AREAS = ["Calls & messages", "Lead follow-up", "Social & marketing", "Invoices & bookkeeping", "Something else"];
+// /consultation?need=… comes from the homepage picker: tick what the visitor already told us.
+const NEED_AREAS: Record<string, string[]> = { leads: ["Calls & messages", "Lead follow-up"], admin: ["Invoices & bookkeeping"] };
 
 export default function Consultation() {
   const { t } = useLang();
   const navigate = useNavigate();
   const [params] = useSearchParams();
   const isOwner = params.get("team") === "owner";
+  const picked = NEED_AREAS[params.get("need") ?? ""] ?? [];
   const [error, setError] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [formLoadedAt] = useState(() => String(Date.now()));
@@ -86,7 +89,7 @@ export default function Consultation() {
                 <div className="consult-chips">
                   {AREAS.map((v, i) => (
                     <label key={v} className="consult-chip">
-                      <input type="checkbox" name="automate" value={v} />
+                      <input type="checkbox" name="automate" value={v} defaultChecked={picked.includes(v)} />
                       <span>{t(`consult.area.${i + 1}`)}</span>
                     </label>
                   ))}
