@@ -1,6 +1,6 @@
 import { useLang } from "@/lib/i18n";
 import { Outlet, useLocation, Link } from "react-router-dom";
-import { useEffect, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import Header from "./Header";
 import Footer from "./Footer";
 import { ArrowUp } from "lucide-react";
@@ -29,7 +29,10 @@ const Layout = () => {
     <div className="flex flex-col min-h-screen">
       <Header />
       <main className="flex-1">
-        <Outlet />
+        {/* header and footer stay put while the next page's chunk loads */}
+        <Suspense fallback={<div className="min-h-screen" />}>
+          <Outlet />
+        </Suspense>
       </main>
       <Footer />
 

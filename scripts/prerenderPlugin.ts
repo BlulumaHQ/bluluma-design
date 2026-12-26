@@ -1,29 +1,37 @@
 // Build-time pre-render: after `vite build`, write a static HTML file for every
-// indexable route in English and Traditional Chinese (/zh/...), each with its own
-// <title>, description, canonical, hreflang alternates and (for articles) the full
-// article text, plus a bilingual sitemap.xml. The SPA still boots on top of it.
+// indexable route in English, Traditional Chinese (/zh/...) and Simplified Chinese
+// (/zh-cn/..., the Traditional text converted with OpenCC "twp" at build time), each with
+// its own <title>, description, canonical, hreflang alternates and (for articles) the full
+// article text, plus a sitemap.xml. The SPA still boots on top of it.
 import fs from "node:fs";
 import path from "node:path";
 import type { Plugin, ResolvedConfig } from "vite";
 import { seoRoutes } from "../src/lib/seoRoutes";
+import { aiTeamTranslations } from "../src/lib/aiTeamTranslations";
 import { articles, localizeArticle } from "../src/lib/articles";
+import { HREFLANG, variantPrefix, type Lang, type Variant } from "../src/lib/locale";
+import { Converter } from "opencc-js/t2cn";
 
-type Lang = "en" | "zh";
+// Traditional (Taiwan wording) -> Simplified, same dictionary the browser uses on /zh-cn/.
+const hansConvert = Converter({ from: "twp", to: "cn" });
+const toHans = (s: string) => hansConvert(s);
 const SITE = "https://bluluma.com";
 const DEFAULT_IMAGE = `${SITE}/og/bluluma-og.jpg`;
 const CMS_URL = "https://uzdjwpkgldzhnoxjeyrw.supabase.co";
 const CMS_KEY = "sb_publishable_ifsg2zxajGqu19GsJ2X4RQ_KHBHGIvi"; // public, read-only (RLS)
-const HREFLANG: Record<Lang, string> = { en: "en", zh: "zh-Hant" };
 
 const esc = (s: string) =>
   s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
-const localPath = (p: string, lang: Lang) => (lang === "zh" ? (p === "/" ? "/zh" : `/zh${p}`) : p);
-const abs = (p: string, lang: Lang) => `${SITE}${localPath(p, lang)}`;
+const localPath = (p: string, v: Variant) => {
+  const prefix = variantPrefix(v);
+  return prefix ? (p === "/" ? prefix : `${prefix}${p}`) : p;
+};
+const abs = (p: string, v: Variant) => `${SITE}${localPath(p, v)}`;
 
 interface Page {
   path: string; // language-neutral path, e.g. /insights/foo
-  lang: Lang;
+  lang: Variant;
   title: string;
   description: string;
   body: string; // HTML placed inside #root until React mounts
@@ -40,7 +48,7 @@ const setTag = (html: string, re: RegExp, tag: string) =>
 function renderPage(template: string, p: Page) {
   const t = esc(p.title);
   const d = esc(p.description);
-  let html = template.replace(/<html lang="[^"]*">/, `<html lang="${p.lang === "zh" ? "zh-Hant" : "en"}">`);
+  let html = template.replace(/<html lang="[^"]*">/, `<html lang="${HREFLANG[p.lang]}">`);
   html = setTag(html, /<title>[\s\S]*?<\/title>/, `<title>${t}</title>`);
   html = setTag(html, /<meta name="description"[^>]*>/, `<meta name="description" content="${d}">`);
   html = setTag(html, /<meta property="og:title"[^>]*>/, `<meta property="og:title" content="${t}">`);
@@ -59,13 +67,17 @@ function renderPage(template: string, p: Page) {
   const alternates = [
     `<link rel="alternate" hreflang="${HREFLANG.en}" href="${abs(p.path, "en")}" />`,
     `<link rel="alternate" hreflang="${HREFLANG.zh}" href="${abs(p.path, "zh")}" />`,
+    `<link rel="alternate" hreflang="${HREFLANG["zh-cn"]}" href="${abs(p.path, "zh-cn")}" />`,
     `<link rel="alternate" hreflang="x-default" href="${abs(p.path, "en")}" />`,
-    `<meta property="og:locale" content="${p.lang === "zh" ? "zh_TW" : "en_CA"}" />`,
+    `<meta property="og:locale" content="${p.lang === "zh-cn" ? "zh_CN" : p.lang === "zh" ? "zh_TW" : "en_CA"}" />`,
   ].join("\n    ");
   html = html.replace("</head>", `    ${alternates}\n  </head>`);
   html = html.replace('<div id="root"></div>', `<div id="root">${p.body}</div>`);
   return html;
 }
+
+/** [anchor](/path) in article text -> a real link in the fallback HTML. */
+const linkify = (escaped: string) => escaped.replace(/\[([^\]]+)\]\((\/[^)\s]*)\)/g, '<a href="$2">$1</a>');
 
 function articleBody(content: string) {
   return content
@@ -73,16 +85,29 @@ function articleBody(content: string) {
     .map((para) => {
       const lines = para.trim().split("\n");
       if (lines.every((l) => l.trim().startsWith("-"))) {
-        return `<ul>${lines.map((l) => `<li>${esc(l.replace(/^\s*-\s*/, ""))}</li>`).join("")}</ul>`;
+        return `<ul>${lines.map((l) => `<li>${linkify(esc(l.replace(/^\s*-\s*/, "")))}</li>`).join("")}</ul>`;
       }
-      return `<p>${esc(para.trim())}</p>`;
+      return `<p>${linkify(esc(para.trim()))}</p>`;
     })
     .join("");
 }
 
-const crumbs = (lang: Lang, items: { name: string; path: string }[]) => ({
+const crumbs = (lang: Variant, items: { name: string; path: string }[]) => ({
   "@type": "BreadcrumbList",
   itemListElement: items.map((it, i) => ({ "@type": "ListItem", position: i + 1, name: it.name, item: abs(it.path, lang) })),
+});
+
+/** Homepage intro film (src/components/IntroFilm.tsx). */
+const introFilm = (lang: Lang) => ({
+  "@type": "VideoObject",
+  name: lang === "zh" ? "Bluluma：一個人，也能像一間公司" : "Bluluma: run your business like a team",
+  description: lang === "zh" ? "49 秒看懂 Bluluma 怎麼用 AI 團隊幫小公司接電話、排預約、寄發票、跟進客人。" : "In 49 seconds: how Bluluma's AI team answers calls, books clients, sends invoices and follows up for small businesses.",
+  thumbnailUrl: [`${SITE}/video/bluluma-ai-business-systems-intro-poster.webp`],
+  contentUrl: `${SITE}/video/bluluma-ai-business-systems-intro-1080.mp4`,
+  uploadDate: "2026-12-19T12:00:00-08:00",
+  duration: "PT49S",
+  inLanguage: "en",
+  publisher: { "@id": `${SITE}/#organization` },
 });
 
 function collectPages(assetImage: (slug: string) => string | undefined): Page[] {
@@ -90,7 +115,7 @@ function collectPages(assetImage: (slug: string) => string | undefined): Page[] 
   for (const lang of ["en", "zh"] as Lang[]) {
     for (const r of seoRoutes) {
       const m = r[lang];
-      pages.push({ path: r.path, lang, title: m.title, description: m.description, body: "", lastmod: r.updated });
+      pages.push({ path: r.path, lang, title: m.title, description: m.description, body: "", lastmod: r.updated, ...(r.path === "/" ? { jsonLd: [introFilm(lang)] } : {}) });
     }
     for (const raw of articles) {
       const a = localizeArticle(raw, lang);
@@ -129,6 +154,24 @@ function collectPages(assetImage: (slug: string) => string | undefined): Page[] 
   return pages;
 }
 
+/** Convert Traditional page text to Simplified; keeps the language switcher's own labels. */
+const hansHtml = (html: string) => toHans(html).replace('aria-label="繁体中文"', 'aria-label="繁體中文"');
+
+/** /zh-cn/ twin of every Traditional page: same text run through OpenCC, own URL, own canonical. */
+function hansPages(pages: Page[]): Page[] {
+  const toCn = (s: string) => s.replace(/https:\/\/bluluma\.com\/zh(?![-\w])/g, `${SITE}/zh-cn`);
+  return pages
+    .filter((p) => p.lang === "zh")
+    .map((p) => ({
+      ...p,
+      lang: "zh-cn" as Variant,
+      title: toHans(p.title),
+      description: toHans(p.description),
+      body: p.body ? hansHtml(p.body).replace(/href="\/zh(?=[\/"#?])/g, 'href="/zh-cn') : "",
+      jsonLd: p.jsonLd && JSON.parse(toCn(toHans(JSON.stringify(p.jsonLd))).replace(/"zh-Hant"/g, '"zh-Hans"')),
+    }));
+}
+
 function sitemap(pages: Page[]) {
   const prio = new Map(seoRoutes.map((r) => [r.path, r.priority]));
   const urls = pages.map((p) => {
@@ -139,6 +182,7 @@ function sitemap(pages: Page[]) {
       `    <loc>${abs(p.path, p.lang)}</loc>`,
       `    <xhtml:link rel="alternate" hreflang="${HREFLANG.en}" href="${abs(p.path, "en")}"/>`,
       `    <xhtml:link rel="alternate" hreflang="${HREFLANG.zh}" href="${abs(p.path, "zh")}"/>`,
+      `    <xhtml:link rel="alternate" hreflang="${HREFLANG["zh-cn"]}" href="${abs(p.path, "zh-cn")}"/>`,
       `    <xhtml:link rel="alternate" hreflang="x-default" href="${abs(p.path, "en")}"/>`,
       lastmod ? `    <lastmod>${lastmod}</lastmod>` : "",
       `    <priority>${priority.toFixed(1)}</priority>`,
@@ -186,6 +230,16 @@ async function fetchPortfolio(): Promise<FeedRow[]> {
   return (await res.json()) as FeedRow[];
 }
 
+/** Breadcrumb and closing band (src/components/SiteFinalCTA.tsx) that portfolio pages show on screen. */
+const portfolioChrome = (lang: Lang, name: string) => {
+  const zh = lang === "zh";
+  const t = (key: string) => esc(aiTeamTranslations[key][lang]);
+  return {
+    crumbs: `<nav><a href="${localPath("/", lang)}">${zh ? "首頁" : "Home"}</a> <a href="${localPath("/portfolio", lang)}">${zh ? "作品集" : "Portfolio"}</a> <span>${esc(name)}</span></nav>`,
+    cta: `<section><h2>${t("ait.final.title")}</h2><p>${t("ait.final.body")}</p><a href="${localPath("/consultation", lang)}">${t("ait.hero.cta")}</a></section>`,
+  };
+};
+
 function portfolioPages(rows: FeedRow[]): Page[] {
   const pages: Page[] = [];
   const cats = new Map<string, { en: string; zh: string; items: FeedRow[] }>();
@@ -222,7 +276,7 @@ function portfolioPages(rows: FeedRow[]): Page[] {
         image,
         priority: 0.5,
         lastmod: r.publish_date?.slice(0, 10),
-        body: `<main><h1>${esc(r.title)}</h1><p>${esc(description)}</p></main>`,
+        body: `<main>${portfolioChrome(lang, base).crumbs}<h1>${esc(r.title)}</h1><p>${esc(description)}</p><ul>${services.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>${r.live_url ? `<a href="${esc(r.live_url)}">${zh ? "瀏覽網站" : "Visit Website"}</a>` : ""}${portfolioChrome(lang, base).cta}</main>`,
         jsonLd: [
           {
             "@type": "CreativeWork",
@@ -258,7 +312,7 @@ function portfolioPages(rows: FeedRow[]): Page[] {
         title,
         description,
         priority: 0.6,
-        body: `<main><h1>${esc(title)}</h1><p>${esc(description)}</p><ul>${links}</ul></main>`,
+        body: `<main>${portfolioChrome(lang, name).crumbs}<h1>${esc(title)}</h1><p>${esc(description)}</p><ul>${links}</ul>${portfolioChrome(lang, name).cta}</main>`,
         jsonLd: [
           crumbs(lang, [
             { name: zh ? "首頁" : "Home", path: "/" },
@@ -273,8 +327,35 @@ function portfolioPages(rows: FeedRow[]): Page[] {
 }
 
 
-/* ---------------- Full-page SSR for static routes ---------------- */
-// Renders each seoRoutes page with React (src/entry-server.tsx) so the static HTML
+/* ---------------- FAQPage JSON-LD from the visible FAQ ---------------- */
+// Every on-page FAQ renders as <details><summary>Q</summary><p>A</p></details>
+// (components/ConversionWebsitesPage Faq + IndustryPlans IndustryFAQ). Reading the Q&A back
+// from the server-rendered HTML keeps the schema identical to what visitors see.
+const decode = (s: string) =>
+  s
+    .replace(/<[^>]+>/g, "")
+    .replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">")
+    .replace(/&quot;/g, '"').replace(/&#x27;|&#39;/g, "'").replace(/&nbsp;/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+function faqJsonLd(body: string, url: string) {
+  const items: { q: string; a: string }[] = [];
+  const re = /<details[^>]*>\s*<summary[^>]*>([\s\S]*?)<\/summary>\s*<p[^>]*>([\s\S]*?)<\/p>\s*<\/details>/g;
+  for (const m of body.matchAll(re)) {
+    const q = decode(m[1].replace(/<span[^>]*aria-hidden="true"[^>]*>[\s\S]*?<\/span>/g, ""));
+    const a = decode(m[2]);
+    if (q && a) items.push({ q, a });
+  }
+  if (items.length < 2) return null;
+  return {
+    "@type": "FAQPage",
+    "@id": `${url}#faq`,
+    mainEntity: items.map((it) => ({ "@type": "Question", name: it.q, acceptedAnswer: { "@type": "Answer", text: it.a } })),
+  };
+}
+
+/* ---------------- Full-page SSR for static routes and articles ---------------- */
+// Renders each seoRoutes page and insight article with React (src/entry-server.tsx) so the static HTML
 // carries the page's real text, not just meta. Browser JS still mounts on top.
 async function createSsrRenderer(root: string) {
   // The dev SSR transform emits jsxDEV calls, which need React's development builds.
@@ -292,13 +373,46 @@ async function createSsrRenderer(root: string) {
     resolve: { alias: { "@": path.resolve(root, "src") } },
     optimizeDeps: { noDiscovery: true, include: [] },
   });
-  const mod = (await server.ssrLoadModule("/src/entry-server.tsx")) as { render: (p: string, l: Lang) => string };
+  const mod = (await server.ssrLoadModule("/src/entry-server.tsx")) as { render: (p: string, v: Variant) => string; ready: () => Promise<unknown> };
+  await mod.ready();
   return {
     render: mod.render,
     close: async () => {
       await server.close();
       process.env.NODE_ENV = prevEnv;
     },
+  };
+}
+
+/**
+ * <link rel="modulepreload"> tags for a page's own chunk, so it downloads together with the main script
+ * instead of after it. Reads the lazyPage([...paths], () => import("./pages/X")) lines in src/App.tsx.
+ */
+function pagePreloads(root: string, outDir: string): (p: string) => string {
+  const file = path.join(outDir, ".vite", "manifest.json");
+  if (!fs.existsSync(file)) return () => "";
+  type Chunk = { file: string; imports?: string[]; isEntry?: boolean };
+  const manifest = JSON.parse(fs.readFileSync(file, "utf8")) as Record<string, Chunk>;
+  fs.rmSync(path.dirname(file), { recursive: true });
+  const app = fs.readFileSync(path.join(root, "src/App.tsx"), "utf8");
+  const routes = [...app.matchAll(/lazyPage\(\[([^\]]*)\], \(\) => import\("\.\/pages\/(\w+)"\)/g)].map((m) => ({
+    paths: [...m[1].matchAll(/"([^"]+)"/g)].map((x) => x[1]).filter((x) => x !== "*"),
+    chunk: `src/pages/${m[2]}.tsx`,
+  }));
+  if (!routes.length) throw new Error("no lazyPage() routes found in src/App.tsx");
+  const files = (key: string, seen = new Set<string>()): string[] => {
+    const c = manifest[key];
+    if (!c || c.isEntry || seen.has(key)) return [];
+    seen.add(key);
+    return [c.file, ...(c.imports ?? []).flatMap((i) => files(i, seen))];
+  };
+  const score = (pattern: string) => (pattern.includes(":") ? 1 : 2);
+  return (p) => {
+    const hits = routes.flatMap((r) =>
+      r.paths.filter((x) => new RegExp(`^${x.replace(/:\w+/g, "[^/]+")}$`).test(p)).map((x) => ({ s: score(x), chunk: r.chunk })),
+    );
+    const best = hits.sort((a, b) => b.s - a.s)[0];
+    return best ? [...new Set(files(best.chunk))].map((f) => `<link rel="modulepreload" crossorigin href="/${f}">`).join("") : "";
   };
 }
 
@@ -343,31 +457,48 @@ export default function prerenderPlugin(): Plugin {
       } catch (e) {
         config.logger.warn(`bluluma-prerender: portfolio skipped (${(e as Error).message})`);
       }
+      pages.push(...hansPages(pages));
       try {
         const ssr = await createSsrRenderer(config.root);
         let rendered = 0;
         for (const p of pages) {
-          if (p.body || !seoRoutes.some((r) => r.path === p.path)) continue;
+          // Static routes and articles get the whole page as visitors see it; an article
+          // keeps its plain h1 + text body if the render fails.
+          const isArticle = /^\/insights\/[a-z0-9-]+$/.test(p.path) && articles.some((x) => p.path === `/insights/${x.slug}`);
+          if (!isArticle && (p.body || !seoRoutes.some((r) => r.path === p.path))) continue;
           try {
-            p.body = cleanSsrHtml(ssr.render(p.path, p.lang));
+            const html = cleanSsrHtml(ssr.render(p.path, p.lang));
+            p.body = p.lang === "zh-cn" ? hansHtml(html) : html;
             rendered++;
           } catch (e) {
             config.logger.warn(`bluluma-prerender: SSR failed for ${localPath(p.path, p.lang)} (${(e as Error).message})`);
           }
         }
         await ssr.close();
-        config.logger.info(`bluluma-prerender: server-rendered ${rendered} static pages`);
+        let faqPages = 0;
+        for (const p of pages) {
+          if (!p.body) continue;
+          const faq = faqJsonLd(p.body, abs(p.path, p.lang));
+          if (!faq) continue;
+          p.jsonLd = [...(p.jsonLd ?? []), faq];
+          faqPages++;
+        }
+        config.logger.info(`bluluma-prerender: FAQPage schema on ${faqPages} pages`);
+        config.logger.info(`bluluma-prerender: server-rendered ${rendered} pages`);
       } catch (e) {
         config.logger.warn(`bluluma-prerender: SSR unavailable (${(e as Error).message})`);
       }
+      const preloads = pagePreloads(config.root, outDir);
       for (const p of pages) {
         const rel = localPath(p.path, p.lang);
         // /healthcare -> healthcare.html: served at /healthcare on Netlify without a trailing-slash redirect.
         const file = rel === "/" ? indexFile : path.join(outDir, `${rel.slice(1)}.html`);
         fs.mkdirSync(path.dirname(file), { recursive: true });
-        fs.writeFileSync(file, renderPage(template, p));
+        fs.writeFileSync(file, renderPage(template, p).replace("</head>", () => `${preloads(p.path)}</head>`));
       }
       fs.writeFileSync(path.join(outDir, "sitemap.xml"), sitemap(pages));
+      // Netlify sets COMMIT_REF; the site check polls this to know the new deploy is live.
+      if (process.env.COMMIT_REF) fs.writeFileSync(path.join(outDir, "build-sha.txt"), process.env.COMMIT_REF);
       config.logger.info(`bluluma-prerender: wrote ${pages.length} pages + sitemap.xml`);
     },
   };

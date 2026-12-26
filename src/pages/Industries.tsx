@@ -1,9 +1,9 @@
 import SiteFinalCTA from "@/components/SiteFinalCTA";
+import { LightHero } from "@/components/InnerParts";
 import { Link, useParams } from "react-router-dom";
-import { Heart, Briefcase, Building2, Sparkles, Palette, Wrench, ShoppingCart, GraduationCap } from "lucide-react";
 import { projects } from "@/lib/projects";
 import { useLang } from "@/lib/i18n";
-import { INDUSTRY_LABEL, INDUSTRY_ORDER, PACKAGES, priceText } from "@/lib/packagePricing";
+import { INDUSTRY_LABEL, INDUSTRY_ORDER, PACKAGES, priceText, type IndustryVariant } from "@/lib/packagePricing";
 
 import friendlyDental from "@/assets/projects/friendly-dental-website-design.webp";
 import liveAtHeadwater from "@/assets/projects/live-at-headwater-website-design.webp";
@@ -26,7 +26,6 @@ interface IndustryData {
   nameKey: string;
   descKey: string;
   overviewKey: string;
-  icon: typeof Heart;
   whatWeBuildKeys: string[];
   projectSlugs: string[];
 }
@@ -37,7 +36,6 @@ const industries: IndustryData[] = [
     nameKey: "ind.healthcare-dental",
     descKey: "ind.healthcare-dental.desc",
     overviewKey: "ind.healthcare-dental.overview",
-    icon: Heart,
     whatWeBuildKeys: ["ind.healthcare-dental.wb.1", "ind.healthcare-dental.wb.2", "ind.healthcare-dental.wb.3", "ind.healthcare-dental.wb.4", "ind.healthcare-dental.wb.5"],
     projectSlugs: ["friendly-dental"],
   },
@@ -46,7 +44,6 @@ const industries: IndustryData[] = [
     nameKey: "ind.professional-services",
     descKey: "ind.professional-services.desc",
     overviewKey: "ind.professional-services.overview",
-    icon: Briefcase,
     whatWeBuildKeys: ["ind.professional-services.wb.1", "ind.professional-services.wb.2", "ind.professional-services.wb.3", "ind.professional-services.wb.4", "ind.professional-services.wb.5"],
     projectSlugs: [],
   },
@@ -55,7 +52,6 @@ const industries: IndustryData[] = [
     nameKey: "ind.real-estate-construction",
     descKey: "ind.real-estate-construction.desc",
     overviewKey: "ind.real-estate-construction.overview",
-    icon: Building2,
     whatWeBuildKeys: ["ind.real-estate-construction.wb.1", "ind.real-estate-construction.wb.2", "ind.real-estate-construction.wb.3", "ind.real-estate-construction.wb.4", "ind.real-estate-construction.wb.5"],
     projectSlugs: ["live-at-headwater", "vita-environmental"],
   },
@@ -64,7 +60,6 @@ const industries: IndustryData[] = [
     nameKey: "ind.lifestyle-businesses",
     descKey: "ind.lifestyle-businesses.desc",
     overviewKey: "ind.lifestyle-businesses.overview",
-    icon: Sparkles,
     whatWeBuildKeys: ["ind.lifestyle-businesses.wb.1", "ind.lifestyle-businesses.wb.2", "ind.lifestyle-businesses.wb.3", "ind.lifestyle-businesses.wb.4", "ind.lifestyle-businesses.wb.5"],
     projectSlugs: ["spa-alita"],
   },
@@ -73,7 +68,6 @@ const industries: IndustryData[] = [
     nameKey: "ind.creative-luxury-brands",
     descKey: "ind.creative-luxury-brands.desc",
     overviewKey: "ind.creative-luxury-brands.overview",
-    icon: Palette,
     whatWeBuildKeys: ["ind.creative-luxury-brands.wb.1", "ind.creative-luxury-brands.wb.2", "ind.creative-luxury-brands.wb.3", "ind.creative-luxury-brands.wb.4", "ind.creative-luxury-brands.wb.5"],
     projectSlugs: [],
   },
@@ -82,7 +76,6 @@ const industries: IndustryData[] = [
     nameKey: "ind.home-services",
     descKey: "ind.home-services.desc",
     overviewKey: "ind.home-services.overview",
-    icon: Wrench,
     whatWeBuildKeys: ["ind.home-services.wb.1", "ind.home-services.wb.2", "ind.home-services.wb.3", "ind.home-services.wb.4", "ind.home-services.wb.5"],
     projectSlugs: [],
   },
@@ -91,7 +84,6 @@ const industries: IndustryData[] = [
     nameKey: "ind.retail-ecommerce",
     descKey: "ind.retail-ecommerce.desc",
     overviewKey: "ind.retail-ecommerce.overview",
-    icon: ShoppingCart,
     whatWeBuildKeys: ["ind.retail-ecommerce.wb.1", "ind.retail-ecommerce.wb.2", "ind.retail-ecommerce.wb.3", "ind.retail-ecommerce.wb.4", "ind.retail-ecommerce.wb.5"],
     projectSlugs: ["nuera-nutra"],
   },
@@ -100,7 +92,6 @@ const industries: IndustryData[] = [
     nameKey: "ind.education-training",
     descKey: "ind.education-training.desc",
     overviewKey: "ind.education-training.overview",
-    icon: GraduationCap,
     whatWeBuildKeys: ["ind.education-training.wb.1", "ind.education-training.wb.2", "ind.education-training.wb.3", "ind.education-training.wb.4", "ind.education-training.wb.5"],
     projectSlugs: [],
   },
@@ -123,24 +114,11 @@ const ProjectThumbnail = ({ slug }: { slug: string }) => {
   const img = projectImages[slug];
 
   const card = (
-    <div className="card-border overflow-hidden transition-all duration-300 hover:border-primary hover:-translate-y-1 group">
-      <div className="aspect-[16/9] overflow-hidden border-b border-border">
-        {img ? (
-          <img src={img} alt={`${project.name} — website and brand design by Bluluma Design Agency`} className="w-full h-full object-cover" loading="lazy" />
-        ) : (
-          <div className="w-full h-full bg-secondary" />
-        )}
-      </div>
-      <div className="p-5">
-        <h4 className="text-sm font-semibold mb-1">{project.name}</h4>
-        <p className="text-xs text-muted-foreground">
-          {project.services.map((s) => serviceKeyMap[s] ? t(serviceKeyMap[s]) : s).join(" · ")}
-        </p>
-        <span className="text-xs font-medium text-primary mt-2 inline-block">
-          {project.liveUrl ? t("cta.visit-site") : t("cta.view-project")}
-        </span>
-      </div>
-    </div>
+    <>
+      {img && <img src={img} alt={`${project.name} website designed by Bluluma`} loading="lazy" />}
+      <strong>{project.name}</strong>
+      <span>{project.services.map((x) => serviceKeyMap[x] ? t(serviceKeyMap[x]) : x).join(" · ")}</span>
+    </>
   );
 
   if (project.liveUrl) {
@@ -153,53 +131,32 @@ const ProjectThumbnail = ({ slug }: { slug: string }) => {
   return <Link to={`/work/${slug}`} className="block">{card}</Link>;
 };
 
+const PANEL: Record<IndustryVariant, { img: string; w: number; h: number; pos: string }> = {
+  healthcare: { img: "/images/hero/dental-clinic-receptionist-helping-patient-vancouver.webp", w: 1914, h: 822, pos: "88% 50%" },
+  realtor: { img: "/images/hero/realtor-welcoming-couple-home-showing-vancouver.webp", w: 1914, h: 822, pos: "80% 50%" },
+  presale: { img: "/images/hero/one-park-richmond-presale-website.webp", w: 1554, h: 739, pos: "50% 50%" },
+};
+
 export const IndustriesList = () => {
   const { t, lang } = useLang();
-
+  const zh = lang === "zh";
   return (
-    <div className="site-page site-page-industries">
-      <section className="site-page-hero isolate section-border relative overflow-hidden bg-background">
-        <div className="section-container py-16 md:py-24">
-          <h1 className="text-4xl md:text-5xl font-bold">{t("industries.title")}</h1>
-          <p className="mt-4 text-muted-foreground max-w-xl">
-            {t("industries.intro")}
-          </p>
-        </div>
-      </section>
-      <section>
-        <div className="section-container section-padding">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
-            {INDUSTRY_ORDER.map((v) => (
-              <Link key={v} to={PACKAGES[v].href} className="site-page-card group bg-background p-8 hover:bg-secondary transition-colors flex flex-col">
-                <span className="text-label mb-2">{lang === "zh" ? PACKAGES[v].name.zh : PACKAGES[v].name.en}</span>
-                <h2 className="text-2xl font-bold group-hover:text-primary transition-colors">{lang === "zh" ? INDUSTRY_LABEL[v].zh : INDUSTRY_LABEL[v].en}</h2>
-                <p className="mt-3 text-sm text-muted-foreground">{priceText(v, lang === "zh")}</p>
-                <span className="text-sm font-medium text-primary mt-4 inline-block">{t("cta.learn-more")}</span>
-              </Link>
-            ))}
-          </div>
-          <h2 className="text-xl font-semibold mb-6">{t("industries.other")}</h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {industries.map((ind) => {
-              const Icon = ind.icon;
-              return (
-                <Link
-                  key={ind.slug}
-                  to={`/industries/${ind.slug}`}
-                  className="site-page-card group bg-background p-8 hover:bg-secondary transition-colors flex gap-4 items-start"
-                >
-                  <Icon size={24} strokeWidth={1.5} className="text-primary flex-shrink-0 mt-1" />
-                  <div>
-                    <h3 className="text-lg font-semibold mb-2 group-hover:text-primary transition-colors">{t(ind.nameKey)}</h3>
-                    <p className="text-sm text-muted-foreground">{t(ind.descKey)}</p>
-                    <span className="text-sm font-medium text-primary mt-3 inline-block">{t("cta.learn-more")}</span>
-                  </div>
-                </Link>
-              );
-            })}
-          </div>
-        </div>
-      </section>
+    <div className="home-page industry-theme in-page">
+      <LightHero title={t("industries.title")} sub={t("industries.intro")} />
+      <section className="in-panels"><div className="site-container">
+        {INDUSTRY_ORDER.map((v) => (
+          <Link key={v} to={PACKAGES[v].href}>
+            <img src={PANEL[v].img} width={PANEL[v].w} height={PANEL[v].h} style={{ objectPosition: PANEL[v].pos }} alt="" />
+            <span><strong>{zh ? INDUSTRY_LABEL[v].zh : INDUSTRY_LABEL[v].en}</strong><small>{priceText(v, zh)}</small></span>
+          </Link>
+        ))}
+      </div></section>
+      <section className="home-section home-soft"><div className="site-container in-split">
+        <h2 className="home-h2">{t("industries.other")}</h2>
+        <ul className="in-list">{industries.map((ind) => (
+          <li key={ind.slug}><Link to={`/industries/${ind.slug}`}><strong>{t(ind.nameKey)}</strong><span>{t(ind.descKey)}</span></Link></li>
+        ))}</ul>
+      </div></section>
       <SiteFinalCTA />
     </div>
   );
@@ -219,58 +176,19 @@ export const IndustryDetail = () => {
     );
   }
 
-  const Icon = industry.icon;
-
   return (
-    <div className="site-page site-page-industries">
-      <section className="site-page-hero section-border">
-        <div className="section-container py-16 md:py-24">
-          <Link to="/industries" className="text-sm text-muted-foreground hover:text-foreground mb-6 inline-block">{t("industries.back")}</Link>
-          <div className="flex items-center gap-4 mb-2">
-            <Icon size={28} strokeWidth={1.5} className="text-primary" />
-            <h1 className="text-4xl md:text-5xl font-bold">{t(industry.nameKey)}</h1>
-          </div>
-        </div>
-      </section>
-      <section>
-        <div className="section-container section-padding max-w-3xl">
-          <div className="space-y-12">
-            <div>
-              <h2 className="text-2xl font-bold mb-4">{t("industries.overview")}</h2>
-              <p className="text-muted-foreground leading-relaxed">{t(industry.overviewKey)}</p>
-            </div>
-
-            <div>
-              <h2 className="text-2xl font-bold mb-4">{t("industries.what-we-build")}</h2>
-              <ul className="space-y-2">
-                {industry.whatWeBuildKeys.map((key, i) => (
-                  <li key={i} className="text-muted-foreground leading-relaxed flex gap-2">
-                    <span className="text-primary mt-0.5">—</span>
-                    {t(key)}
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            {industry.projectSlugs.length > 0 && (
-              <div>
-                <h2 className="text-2xl font-bold mb-6">{t("industries.featured")}</h2>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  {industry.projectSlugs.map((s) => (
-                    <ProjectThumbnail key={s} slug={s} />
-                  ))}
-                </div>
-              </div>
-            )}
-
-            <div className="pt-8 border-t border-border">
-              <Link to="/proposal" className="site-button inline-flex items-center px-6 py-3 bg-primary text-primary-foreground text-sm font-medium hover:bg-primary-dark transition-colors">
-                {t("cta.start-project")}
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
+    <div className="home-page industry-theme in-page">
+      <LightHero title={t(industry.nameKey)} crumb={<p className="in-crumb"><Link to="/industries">{t("industries.back")}</Link></p>} />
+      <section className="in-overview"><div className="site-container in-split">
+        <p className="in-lead">{t(industry.overviewKey)}</p>
+        <div><h2>{t("industries.what-we-build")}</h2><ul className="in-lines">{industry.whatWeBuildKeys.map((key) => <li key={key}>{t(key)}</li>)}</ul></div>
+      </div></section>
+      {industry.projectSlugs.length > 0 && (
+        <section className="home-section home-soft"><div className="site-container">
+          <h2 className="home-h2">{t("industries.featured")}</h2>
+          <div className="in-shots">{industry.projectSlugs.map((s) => <ProjectThumbnail key={s} slug={s} />)}</div>
+        </div></section>
+      )}
       <SiteFinalCTA />
     </div>
   );

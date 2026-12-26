@@ -1,8 +1,8 @@
 import { useState, FormEvent } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { useLang } from "@/lib/i18n";
+import Turnstile from "@/components/Turnstile";
 import { Button } from "@/components/ui/button";
-import { IndustryReveal as Reveal } from "@/components/IndustryReveal";
 
 const inputClass =
   "w-full border border-border px-4 py-3 text-sm bg-background text-foreground rounded-lg focus:outline-none focus:border-primary transition-colors placeholder:text-muted-foreground";
@@ -10,12 +10,15 @@ const inputClass =
 // Submitted values stay in English so every lead reads the same in the inbox / lead sheet.
 const TEAM_SIZES = ["Just me", "2–5", "6–20", "20+"];
 const AREAS = ["Calls & messages", "Lead follow-up", "Social & marketing", "Invoices & bookkeeping", "Something else"];
+// /consultation?need=… comes from the homepage picker: tick what the visitor already told us.
+const NEED_AREAS: Record<string, string[]> = { leads: ["Calls & messages", "Lead follow-up"], admin: ["Invoices & bookkeeping"] };
 
 export default function Consultation() {
   const { t } = useLang();
   const navigate = useNavigate();
   const [params] = useSearchParams();
   const isOwner = params.get("team") === "owner";
+  const picked = NEED_AREAS[params.get("need") ?? ""] ?? [];
   const [error, setError] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [formLoadedAt] = useState(() => String(Date.now()));
@@ -39,20 +42,15 @@ export default function Consultation() {
   };
 
   return (
-    <div className="site-page site-page-start">
-      <section className="site-page-hero section-dark section-border relative overflow-hidden">
-        <div className="section-container py-16 md:py-24 relative z-10">
-          <Reveal>
-            <p className="text-label mb-4">{t("consult.label")}</p>
-            <h1 className="text-4xl md:text-6xl font-extrabold leading-tight max-w-3xl">{t("consult.title")}</h1>
-            <p className="mt-6 text-lg max-w-2xl leading-relaxed">{t("consult.body")}</p>
-          </Reveal>
-        </div>
-      </section>
-
-      <section>
-        <div className="section-container py-12 md:py-16 grid grid-cols-1 lg:grid-cols-3 gap-10 lg:gap-14">
-          <Reveal className="lg:col-span-2">
+    <div className="site-page site-page-start in-consult">
+      <div className="in-consult-side site-dark"><div>
+        <h1>{t("consult.title")}</h1>
+        <p>{t("consult.body")}</p>
+        <h2>{t("consult.side.title")}</h2>
+        <ol>{[1, 2, 3].map((i) => <li key={i}>{t(`consult.side.${i}`)}</li>)}</ol>
+        <p className="in-consult-web">{t("consult.side.web")} <Link to="/proposal">{t("consult.side.webLink")}</Link></p>
+      </div></div>
+      <div className="in-consult-form">
             <form onSubmit={handleSubmit} className="space-y-8">
               <input type="hidden" name="source" value="bluluma ai team consultation" />
               <input type="hidden" name="_t" value={formLoadedAt} />
@@ -86,7 +84,7 @@ export default function Consultation() {
                 <div className="consult-chips">
                   {AREAS.map((v, i) => (
                     <label key={v} className="consult-chip">
-                      <input type="checkbox" name="automate" value={v} />
+                      <input type="checkbox" name="automate" value={v} defaultChecked={picked.includes(v)} />
                       <span>{t(`consult.area.${i + 1}`)}</span>
                     </label>
                   ))}
@@ -98,30 +96,14 @@ export default function Consultation() {
                 <textarea id="message" name="message" rows={5} required maxLength={2000} className={`${inputClass} resize-none`} placeholder={t("consult.painPh")} />
               </div>
 
+              <Turnstile error={error} />
               {error && <p className="text-sm text-destructive">{error}</p>}
 
               <div className="pt-2">
                 <Button type="submit" variant="site" disabled={submitting} className="px-8">{submitting ? t("consult.sending") : t("consult.submit")}</Button>
               </div>
             </form>
-          </Reveal>
-
-          <Reveal delay={100}>
-            <aside className="lg:sticky lg:top-28 space-y-6">
-              <div className="border border-border rounded-2xl p-7 bg-background">
-                <p className="text-sm font-bold mb-4">{t("consult.side.title")}</p>
-                <ol className="space-y-3 text-sm text-muted-foreground list-decimal pl-5">
-                  {[1, 2, 3].map((i) => <li key={i}>{t(`consult.side.${i}`)}</li>)}
-                </ol>
-              </div>
-              <div className="border border-border rounded-2xl p-7 bg-background">
-                <p className="text-sm font-bold mb-2">{t("consult.side.web")}</p>
-                <Link to="/proposal" className="text-sm text-primary font-semibold hover:underline">{t("consult.side.webLink")}</Link>
-              </div>
-            </aside>
-          </Reveal>
-        </div>
-      </section>
+      </div>
     </div>
   );
 }

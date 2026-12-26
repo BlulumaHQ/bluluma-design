@@ -105,3 +105,26 @@ export const feedCategories = (items: FeedItem[]) => {
   }
   return [...map.values()].sort((a, b) => a.name.localeCompare(b.name));
 };
+
+/** Current full-page homepage screenshot of one CMS project, whatever site it is shown on.
+ *  Used by the case studies so their images follow the live website; `fallback` is the bundled image. */
+export const useProjectShot = (slug: string | undefined, fallback: string) => {
+  const [url, setUrl] = useState<string | null>(null);
+  useEffect(() => {
+    if (!slug) return;
+    let alive = true;
+    cms
+      .from("portfolio_feed")
+      .select("homepage_full_url,featured_image_url")
+      .eq("slug", slug)
+      .limit(1)
+      .then(({ data }) => {
+        const row = data?.[0] as { homepage_full_url: string | null; featured_image_url: string | null } | undefined;
+        if (alive) setUrl(row?.homepage_full_url || row?.featured_image_url || null);
+      });
+    return () => {
+      alive = false;
+    };
+  }, [slug]);
+  return url ?? fallback;
+};

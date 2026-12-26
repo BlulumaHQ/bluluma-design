@@ -3,6 +3,7 @@ import { Check } from "lucide-react";
 import { useLang } from "@/lib/i18n";
 import { INDUSTRY_LABEL, INDUSTRY_ORDER, PACKAGES } from "@/lib/packagePricing";
 import { PlanPrice } from "@/components/PackagePricing";
+import { FinalBand, Steps } from "@/components/InnerParts";
 
 const HERO = "/images/hero";
 
@@ -37,7 +38,7 @@ const ConversionWebsitesPage = () => {
   const zh = lang === "zh";
 
   return (
-    <div className="br-page sp-page">
+    <div className="br-page sp-page in-page">
       {/* Hero */}
       <section className="br-hero">
         <div className="br-wrap br-g2">
@@ -56,7 +57,7 @@ const ConversionWebsitesPage = () => {
           <div className="sp-hero-visual">
             <div className="sp-browser">
               <div className="sp-browser-bar" aria-hidden="true"><span /><span /><span /></div>
-              <img src={`${HERO}/tsai-orthodontics-vancouver-website-design.webp`} width={1554} height={739} alt={t("cw.heroAlt")} />
+              <img src={`${HERO}/friendly-dental-centre-richmond-website-design.webp`} width={1554} height={739} alt={t("cw.heroAlt")} />
             </div>
             <div className="sp-float">
               <p className="sp-float-k">{t("cw.badge.k")}</p>
@@ -70,16 +71,9 @@ const ConversionWebsitesPage = () => {
       {/* What makes it convert */}
       <section className="br-get">
         <div className="br-wrap">
-          <p className="br-eyebrow br-eyebrow--blue">{t("cw.why.eyebrow")}</p>
-          <h2 className="br-h2">{t("cw.why.h")}</h2>
-          <div className="br-g4">
-            {[1, 2, 3, 4].map((n) => (
-              <div key={n} className="br-card">
-                <p className="br-num">0{n}</p>
-                <h3>{t(`cw.why.${n}.h`)}</h3>
-                <p>{t(`cw.why.${n}.b`)}</p>
-              </div>
-            ))}
+          <div className="in-split">
+            <h2 className="home-h2">{t("cw.why.h")}</h2>
+            <ul className="in-list">{[1, 2, 3, 4].map((n) => <li key={n}><div><strong>{t(`cw.why.${n}.h`)}</strong><span>{t(`cw.why.${n}.b`)}</span></div></li>)}</ul>
           </div>
         </div>
       </section>
@@ -87,35 +81,24 @@ const ConversionWebsitesPage = () => {
       {/* Packages */}
       <section id="packages" className="br-white">
         <div className="br-wrap">
-          <p className="br-eyebrow br-eyebrow--blue">{t("cw.pkg.eyebrow")}</p>
-          <h2 className="br-h2 sp-h2-tight">{t("cw.pkg.h")}</h2>
-          <p className="sp-lead">{t("cw.pkg.b")}</p>
-          <div className="br-g4 sp-pkgs">
+          <h2 className="home-h2">{t("cw.pkg.h")}</h2>
+          <p className="sp-lead in-gap">{t("cw.pkg.b")}</p>
+          <div className="in-menu">
             {INDUSTRY_ORDER.map((v) => {
               const p = PACKAGES[v];
               return (
-                <div key={v} className="sp-pkg">
-                  <p className="br-num">{zh ? INDUSTRY_LABEL[v].zh : INDUSTRY_LABEL[v].en}</p>
-                  <div className="sp-pkg-price"><PlanPrice variant={v} size="sm" /></div>
-                  <p className="sp-pkg-note">{zh ? p.monthlyNote.zh : p.monthlyNote.en}</p>
-                  <ul>
-                    {p.highlights.slice(0, 3).map((h) => <li key={h.en}>{zh ? h.zh : h.en}</li>)}
-                  </ul>
-                  <Link to={p.href} className="br-btn br-btn--ghost sp-pkg-btn">{t("cw.pkg.more")}</Link>
-                </div>
+                <Link key={v} to={p.href}>
+                  <h3>{zh ? INDUSTRY_LABEL[v].zh : INDUSTRY_LABEL[v].en}</h3>
+                  <p>{p.highlights.slice(0, 3).map((h) => (zh ? h.zh : h.en)).join(zh ? "、" : ". ")}{zh ? "。" : "."}</p>
+                  <div><PlanPrice variant={v} size="sm" /><small>{zh ? p.monthlyNote.zh : p.monthlyNote.en}</small></div>
+                </Link>
               );
             })}
-            <div className="sp-pkg sp-pkg--dark">
-              <p className="br-num sp-light">{t("cw.pkg.other")}</p>
-              <p className="sp-pkg-quote">{t("cw.pkg.otherH")}</p>
-              <p className="sp-pkg-note">{t("cw.pkg.otherB")}</p>
-              <ul>
-                <li>{t("cw.pkg.other1")}</li>
-                <li>{t("cw.pkg.other2")}</li>
-                <li>{t("cw.pkg.other3")}</li>
-              </ul>
-              <Link to="/proposal" className="br-btn br-btn--primary sp-pkg-btn">{t("sp.quote")}</Link>
-            </div>
+            <Link to="/proposal">
+              <h3>{t("cw.pkg.other")}</h3>
+              <p>{t("cw.pkg.otherB")}</p>
+              <div className="text-3xl font-extrabold">{t("cw.pkg.otherH")}</div>
+            </Link>
           </div>
         </div>
       </section>
@@ -124,13 +107,11 @@ const ConversionWebsitesPage = () => {
       <section className="br-get">
         <div className="br-wrap br-g2 sp-top">
           <div>
-            <p className="br-eyebrow br-eyebrow--blue">{t("cw.launch.eyebrow")}</p>
-            <h2 className="sp-h3">{t("cw.launch.h")}</h2>
+                        <h2 className="sp-h3">{t("cw.launch.h")}</h2>
             <CheckList keys={[1, 2, 3, 4, 5].map((n) => `cw.launch.${n}`)} />
           </div>
           <div>
-            <p className="br-eyebrow br-eyebrow--blue">{t("cw.month.eyebrow")}</p>
-            <h2 className="sp-h3">{t("cw.month.h")}</h2>
+                        <h2 className="sp-h3">{t("cw.month.h")}</h2>
             <CheckList keys={[1, 2, 3, 4].map((n) => `cw.month.${n}`)} />
           </div>
         </div>
@@ -143,7 +124,7 @@ const ConversionWebsitesPage = () => {
             <h2 className="br-h2 sp-h2-flush">{t("cw.work.h")}</h2>
             <Link to="/portfolio" className="sp-link">{t("cw.work.all")}</Link>
           </div>
-          <div className="br-g3">
+          <div className="in-trio">
             {[
               { f: "friendly-dental-centre-richmond-website-design.webp", n: "Friendly Dental Centre", k: "cw.work.hc" },
               { f: "eric-kim-realty-vancouver-realtor-website.webp", n: "Eric Kim Realty", k: "cw.work.re" },
@@ -165,31 +146,14 @@ const ConversionWebsitesPage = () => {
       {/* Process + FAQ */}
       <section className="br-get">
         <div className="br-wrap">
-          <p className="br-eyebrow br-eyebrow--blue">{t("cw.proc.eyebrow")}</p>
-          <h2 className="br-h2">{t("cw.proc.h")}</h2>
-          <div className="br-g4">
-            {[1, 2, 3, 4].map((n) => (
-              <div key={n} className="br-step">
-                <p className="br-num">{t("sp.step")} {n}</p>
-                <h3>{t(`cw.proc.${n}.h`)}</h3>
-                <p>{t(`cw.proc.${n}.b`)}</p>
-              </div>
-            ))}
-          </div>
+                    <h2 className="br-h2">{t("cw.proc.h")}</h2>
+          <Steps items={[1, 2, 3, 4].map((n) => ({ h: t(`cw.proc.${n}.h`), b: t(`cw.proc.${n}.b`) }))} />
+          <div className="in-gap-lg" />
           <Faq prefix="cw.faq" count={3} />
         </div>
       </section>
 
-      <section className="br-final">
-        <div className="br-wrap">
-          <h2>{t("cw.final.h")}</h2>
-          <p>{t("cw.final.b")}</p>
-          <div className="br-actions br-actions--center">
-            <Link to="/proposal" className="br-btn br-btn--primary">{t("sp.proposal")}</Link>
-            <Link to="/pricing" className="br-btn br-btn--dark">{t("cw.final.pricing")}</Link>
-          </div>
-        </div>
-      </section>
+      <FinalBand title={t("cw.final.h")} body={t("cw.final.b")} to="/proposal" label={t("sp.proposal")} />
     </div>
   );
 };

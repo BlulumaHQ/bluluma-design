@@ -26,10 +26,9 @@ const EcommerceShowcase = () => {
       <section className="section-border">
         <div className="section-container section-padding grid items-center gap-10 md:grid-cols-2 md:gap-16">
           <Reveal>
-            <span className="text-[11px] font-medium uppercase tracking-widest text-primary">{t("ecomsc.case.eyebrow")}</span>
-            <h2 className="mt-3 text-2xl font-bold md:text-4xl">{t("ecomsc.case.title")}</h2>
+                        <h2 className="mt-3 text-2xl font-bold md:text-4xl">{t("ecomsc.case.title")}</h2>
             <p className="mt-4 leading-relaxed text-muted-foreground">{t("ecomsc.case.body")}</p>
-            <ul className="mt-6 space-y-3 text-sm">
+            <ul className="mt-6 space-y-3 text-base">
               {[1, 2, 3].map((n) => (
                 <li key={n} className="flex gap-3">
                   <span className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-primary" aria-hidden="true" />
@@ -68,12 +67,12 @@ const EcommerceShowcase = () => {
             <Mascot pose="clipboard" outline={NIGHT_BG} size={150} className="hidden h-auto md:block" label="NightClerk mascot" />
           </Reveal>
 
-          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-12 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
             {FEATURES.map((n, i) => (
               <Reveal key={n} delay={i * 60}>
-                <div className="h-full rounded-xl border border-white/10 bg-white/[0.04] p-6">
-                  <div className="text-2xl font-bold" style={{ color: "#8FE0B8" }}>{t(`ecomsc.nc.f${n}.k`)}</div>
-                  <p className="mt-2 text-sm leading-relaxed text-white/75">{t(`ecomsc.nc.f${n}.b`)}</p>
+                <div className="h-full border-t border-white/25 pt-5 pb-3">
+                  <div className="text-4xl font-bold tracking-tight" style={{ color: "#8FE0B8" }}>{t(`ecomsc.nc.f${n}.k`)}</div>
+                  <p className="mt-3 text-base leading-relaxed text-white/80">{t(`ecomsc.nc.f${n}.b`)}</p>
                 </div>
               </Reveal>
             ))}

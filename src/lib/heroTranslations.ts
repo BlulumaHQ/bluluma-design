@@ -3,7 +3,7 @@ import type { Lang } from './i18n';
 // Copy for the Nov 2026 hero slides, industry landing heroes and Meet Sony.
 export const heroTranslations: Record<string, Record<Lang, string>> = {
   'home.any': { en: 'Every business', zh: '各類企業' },
-  'home.hero.generalSub': { en: 'Custom websites, brand identity and AI automation, designed to bring in customers. 20+ years and 500+ websites in Vancouver.', zh: '客製網站、品牌識別與 AI 自動化，目標只有一個：幫你帶來客戶。深耕溫哥華 20 年以上，打造超過 500 個網站。' },
+  'home.hero.generalSub': { en: 'Custom websites, brand identity and AI automation, designed to bring in customers. Led by Sony Lin: 20+ years of design experience and 500+ websites.', zh: '客製網站、品牌識別與 AI 自動化，目標只有一個：幫你帶來客戶。由 Sony Lin 帶領，20 多年設計經驗，打造超過 500 個網站。' },
   'home.getQuote': { en: 'Get a Quote →', zh: '索取報價 →' },
   'hv.badge.healthcare': { en: 'HEALTHCARE WEBSITES · VANCOUVER', zh: '醫療網站設計 · 溫哥華' },
   'hv.badge.realtor': { en: 'REALTOR® WEBSITES · CREA DDF®', zh: 'REALTOR® 網站 · CREA DDF®' },
@@ -52,7 +52,7 @@ export const heroTranslations: Record<string, Record<Lang, string>> = {
   'lp.planHint': { en: 'per project', zh: '每個建案' },
   'lp.rt.quote': { en: 'He delivers not just a website, but a complete business solution designed to enhance your brand, generate leads, and support long-term growth.', zh: '他交付的不只是一個網站，而是一套完整的商業解決方案，能提升你的品牌、帶來潛在客戶，並支撐長期成長。' },
   'lp.hc.quote': { en: 'Sony Lin has managed our professional websites for years, and he’s always been punctual, dependable, and professional.', zh: 'Sony Lin has managed our professional websites for years, and he’s always been punctual, dependable, and professional.' },
-  'home.trust': { en: '500+ WEBSITES · 20+ YEARS · BILINGUAL EN/中文', zh: '500+ 個網站 · 20+ 年經驗 · 中英雙語' },
+  'home.trust': { en: '500+ WEBSITES · 20+ YEARS OF DESIGN EXPERIENCE · BILINGUAL EN/中文', zh: '500+ 個網站 · 20+ 年設計經驗 · 中英雙語' },
   'home.audience.title': { en: 'Specialists in three industries.', zh: '專精三大產業。' },
   'home.audience.developer': { en: 'Launch sites with VIP registration, floorplans and leads sent straight to your sales team.', zh: '建案上市網站，整合 VIP 登記、戶型圖，名單直接送到銷售團隊。' },
   'home.audience.otherTitle': { en: 'Other businesses', zh: '其他行業' },
@@ -60,10 +60,10 @@ export const heroTranslations: Record<string, Record<Lang, string>> = {
   'home.audience.all': { en: 'Get a Quote →', zh: '索取報價 →' },
   'sony.label': { en: 'MEET THE FOUNDER', zh: '認識創辦人' },
   'sony.title': { en: 'Led by Sony Lin, Creative Director.', zh: '由創意總監 Sony Lin 帶領。' },
-  'sony.body': { en: '20+ years and 500+ websites for Vancouver businesses. Sony leads every project with a senior team of designers, developers and specialist partners, powered by AI workflows.', zh: '20 年以上經驗，為溫哥華企業打造超過 500 個網站。每個專案都由 Sony 親自帶領，搭配資深設計師、工程師與專業合作夥伴，並以 AI 工作流程提升效率。' },
-  'sony.bodyLong': { en: 'Sony started building websites for Vancouver businesses more than 20 years ago and has delivered 500+ sites since — from dental clinics and Realtors to pre-sale projects, restaurants and education brands. Today Bluluma pairs that experience with a senior team of designers, developers and specialist partners, plus AI-powered workflows, so clients get agency-level craft without agency-level wait times. Every project is bilingual-ready in English and Chinese.', zh: 'Sony 二十多年前開始為溫哥華企業打造網站，至今已完成超過 500 個網站，從牙科診所、房仲到預售建案、餐廳與教育品牌都有。現在的 Bluluma 結合這些經驗，搭配資深設計師、工程師與專業合作夥伴，再加上 AI 工作流程，讓客戶得到代理商等級的品質，卻不用等代理商等級的時間。每個專案都能做成中英雙語。' },
+  'sony.body': { en: 'Sony founded Bluluma in 2012 and brings 20+ years of design experience and 500+ websites. He leads every project with a senior team of designers, developers and specialist partners, powered by AI workflows.', zh: 'Sony 在 2012 年創立 Bluluma，有 20 多年設計經驗，打造超過 500 個網站。每個專案都由他親自帶領，搭配資深設計師、工程師與專業合作夥伴，並以 AI 工作流程提升效率。' },
+  'sony.bodyLong': { en: 'Sony started building websites for Vancouver businesses more than 20 years ago and has delivered 500+ sites since — from dental clinics and Realtors to pre-sale projects, restaurants and education brands. He founded Bluluma in 2012. Today the studio pairs that experience with a senior team of designers, developers and specialist partners, plus AI-powered workflows, so clients get agency-level craft without agency-level wait times. Every project is bilingual-ready in English and Chinese.', zh: 'Sony 二十多年前開始為溫哥華企業打造網站，至今已完成超過 500 個網站，從牙科診所、房仲到預售建案、餐廳與教育品牌都有。他在 2012 年創立 Bluluma，現在的團隊結合這些經驗，搭配資深設計師、工程師與專業合作夥伴，再加上 AI 工作流程，讓客戶得到代理商等級的品質，卻不用等代理商等級的時間。每個專案都能做成中英雙語。' },
   'sony.alt': { en: 'Sony Lin, Creative Director of Bluluma Design', zh: 'Bluluma Design 創意總監 Sony Lin' },
   'sony.stat1': { en: 'websites delivered', zh: '個網站' },
-  'sony.stat2': { en: 'years in Vancouver', zh: '年溫哥華經驗' },
+  'sony.stat2': { en: 'years of design experience', zh: '年設計經驗' },
   'sony.stat3': { en: 'English & Chinese', zh: '中英雙語' },
 };

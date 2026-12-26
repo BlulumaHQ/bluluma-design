@@ -3,6 +3,8 @@
 // and falls back to emailing every field to the owner via Resend if n8n fails.
 // Required Netlify env var: RESEND_API_KEY (Sending access, domain send.bluluma.com)
 // Spam protection: honeypot field, minimum fill time, gibberish-name filter.
+// Doubtful submissions (no valid Turnstile token, form opened over a day ago) skip n8n, so no auto-reply
+// goes out: Sony gets an email marked 疑似垃圾 instead, in case it is a real person.
 // Blocked submissions get a fake 200 so bots don't adapt.
 
 const TO = "sony@bluluma.com";
@@ -34,10 +36,30 @@ function spamReason(f: Record<string, string>): string | null {
   if (!t) return "no_timestamp";
   const age = Date.now() - t;
   if (age < MIN_FILL_MS) return "too_fast";
-  if (age > MAX_FORM_AGE_MS) return "stale_form";
   const name = f.name || [f.firstName, f.lastName].filter(Boolean).join(" ");
   if (looksLikeGibberish(name)) return "gibberish_name";
   return null;
+}
+
+/** Possibly a bot, possibly a person: why, in Chinese, for the email to Sony. */
+async function doubtReason(f: Record<string, string>, token: string): Promise<string | null> {
+  if (Date.now() - Number(f._t) > MAX_FORM_AGE_MS) return "表單開了超過 24 小時才送出";
+  if (!token) return "沒有通過機器人檢查（沒有驗證碼）";
+  try {
+    // Cloudflare Worker "human-check" holds the Turnstile secret and checks the token.
+    const res = await fetch("https://human-check.sony-40b.workers.dev/", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ site: "bluluma", token }),
+      signal: AbortSignal.timeout(5000),
+    });
+    const out = (await res.json()) as { ok?: boolean | null };
+    if (out.ok === false) return "沒有通過機器人檢查";
+    if (out.ok !== true) console.error("human-check could not check", res.status);
+  } catch (err) {
+    console.error("human-check unavailable", err);
+  }
+  return null; // passed, or our own check is down: never lose a real lead over that
 }
 
 export default async (req: Request) => {
@@ -62,12 +84,17 @@ export default async (req: Request) => {
     return json(200, { ok: true });
   }
 
+  const token = fields["cf-turnstile-response"] || "";
+  delete fields["cf-turnstile-response"];
+  const doubt = await doubtReason(fields, token);
+  if (doubt) console.log("Doubtful submission:", doubt);
+
   const email = (fields.email || "").trim();
   const name = (fields.name || [fields.firstName, fields.lastName].filter(Boolean).join(" ") || "Website visitor").trim();
 
   // Primary path: n8n logs the lead to the client sheet, notifies Sony and auto-replies.
   // If n8n is unreachable, fall through to the Resend email below so no lead is lost.
-  try {
+  if (!doubt) try {
     const core = new Set(["name", "firstName", "lastName", "email", "phone", "message", "details", "source", "website_hp", "bot-field"]);
     const extras = Object.entries(fields)
       .filter(([k, v]) => v && !core.has(k) && !k.startsWith("_"))
@@ -97,8 +124,8 @@ export default async (req: Request) => {
       from: FROM,
       to: [TO],
       ...(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? { reply_to: email } : {}),
-      subject: `New inquiry from ${name.slice(0, 80)} — ${SITE}`,
-      html: `<div style="font-family:Arial,sans-serif;color:#222"><h2>New website inquiry — ${SITE}</h2><table>${rows}</table></div>`,
+      subject: doubt ? `疑似垃圾｜Bluluma｜${name.slice(0, 80)}` : `New inquiry from ${name.slice(0, 80)} — ${SITE}`,
+      html: `<div style="font-family:Arial,sans-serif;color:#222"><h2>New website inquiry — ${SITE}</h2>${doubt ? `<p><b>疑似垃圾：${doubt}。</b>系統沒有自動回信。如果看起來是真客人，直接回這封信就會寄給對方。</p>` : ""}<table>${rows}</table></div>`,
     }),
   });
   if (!res.ok) {

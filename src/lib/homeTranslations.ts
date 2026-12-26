@@ -1,5 +1,16 @@
 import type { Lang } from './i18n';
 export const homeTranslations: Record<string, Record<Lang, string>> = {
+  'need.title': { en: 'What is slowing you down?', zh: '哪件事最拖累你？' },
+  'need.body': { en: 'Pick the one that sounds like your week. We start there.', zh: '選最像你這禮拜的那一句，我們從那裡開始。' },
+  'need.leads.say': { en: 'I miss calls and forget to follow up.', zh: '電話常漏接，報價後也忘了跟進。' },
+  'need.leads.do': { en: 'Every caller gets an answer and every quote gets a follow-up, even while you are with a client.', zh: '你在忙的時候，電話有人接，報價也有人追。' },
+  'need.leads.go': { en: 'Stop losing leads', zh: '別再漏掉客人' },
+  'need.admin.say': { en: 'My evenings go to invoices and admin.', zh: '每天晚上都在開發票、處理雜事。' },
+  'need.admin.do': { en: 'Invoices go out, receipts get filed and late payments get chased. You only approve.', zh: '發票自動寄出、收據歸檔、欠款有人追，你只要點頭。' },
+  'need.admin.go': { en: 'Get my evenings back', zh: '把晚上拿回來' },
+  'need.website.say': { en: 'My website brings in no customers.', zh: '網站放在那裡，沒帶來客人。' },
+  'need.website.do': { en: 'We rebuild it around one job: turning a visitor into a booking or a call.', zh: '重做成只有一個任務的網站：讓看的人預約或打電話。' },
+  'need.website.go': { en: 'See how we fix it', zh: '看我們怎麼改' },
   'home.carousel': { en: 'Bluluma websites by industry', zh: 'Bluluma 各產業網站' },
   'home.carousel.prev': { en: 'Previous slide', zh: '上一張' },
   'home.carousel.next': { en: 'Next slide', zh: '下一張' },

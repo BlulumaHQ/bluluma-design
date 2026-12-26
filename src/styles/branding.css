@@ -10,7 +10,7 @@
 .br-g5{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
 .br-serif{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500}
 .br-lato{font-family:Lato,system-ui,sans-serif}
-.br-eyebrow{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+.br-eyebrow{font-size:14px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
 .br-eyebrow--teal{color:#3E7F82}.br-eyebrow--blue{color:var(--br-blue)}.br-eyebrow--light{color:#A9D3D4}
 .br-h2{font-size:36px;line-height:1.15;font-weight:700;letter-spacing:-.02em;margin:12px 0 44px!important;max-width:680px}
 .br-h2s{font-size:46px;line-height:1.08;color:var(--aq-blue);margin-top:12px!important}

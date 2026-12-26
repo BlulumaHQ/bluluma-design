@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 import { useLang } from "@/lib/i18n";
-import { HREFLANG, absoluteUrl } from "@/lib/locale";
+import { HREFLANG, absoluteUrl, toHans } from "@/lib/locale";
 import { routeMetaFor } from "@/lib/seoRoutes";
 
 const PLATFORM_HOST = /(^|\.)(lovable\.app|workers\.dev|pages\.dev|netlify\.app)$/i;
@@ -37,17 +37,18 @@ const CANONICAL_ALIASES: Record<string, string> = {
 /** Pages that should never be indexed. */
 const NOINDEX = new Set(["/thank-you"]);
 
-/** Canonical, og:url and hreflang alternates for every route, in both languages. */
+/** Canonical, og:url and hreflang alternates for every route, in all three language versions. */
 export default function LocaleHead() {
-  const { lang } = useLang();
+  const { lang, variant } = useLang();
   const { pathname } = useLocation(); // basename already stripped by the router
   useEffect(() => {
     const path = CANONICAL_ALIASES[pathname] ?? pathname;
-    const self = absoluteUrl(path, lang);
+    const self = absoluteUrl(path, variant);
     if (!onPlatformHost()) setMetaContent("name", "robots", NOINDEX.has(pathname) ? "noindex, follow" : "index, follow, max-image-preview:large");
     setLink('link[rel="canonical"]', { rel: "canonical", href: self });
     setLink('link[rel="alternate"][hreflang="en"]', { rel: "alternate", hreflang: HREFLANG.en, href: absoluteUrl(path, "en") });
     setLink(`link[rel="alternate"][hreflang="${HREFLANG.zh}"]`, { rel: "alternate", hreflang: HREFLANG.zh, href: absoluteUrl(path, "zh") });
+    setLink(`link[rel="alternate"][hreflang="${HREFLANG["zh-cn"]}"]`, { rel: "alternate", hreflang: HREFLANG["zh-cn"], href: absoluteUrl(path, "zh-cn") });
     setLink('link[rel="alternate"][hreflang="x-default"]', { rel: "alternate", hreflang: "x-default", href: absoluteUrl(path, "en") });
     let og = document.head.querySelector<HTMLMetaElement>('meta[property="og:url"]');
     if (!og) {
@@ -62,16 +63,19 @@ export default function LocaleHead() {
       locale.setAttribute("property", "og:locale");
       document.head.appendChild(locale);
     }
-    locale.setAttribute("content", lang === "zh" ? "zh_TW" : "en_CA");
+    locale.setAttribute("content", variant === "zh-cn" ? "zh_CN" : lang === "zh" ? "zh_TW" : "en_CA");
     // Static routes: language-correct title/description (runs after page effects).
     const meta = routeMetaFor(path)?.[lang];
     if (meta) {
-      document.title = meta.title;
-      setMetaContent("name", "description", meta.description);
-      setMetaContent("property", "og:title", meta.title);
-      setMetaContent("property", "og:description", meta.description);
-      setMetaContent("name", "twitter:title", meta.title);
-      setMetaContent("name", "twitter:description", meta.description);
+      const fit = variant === "zh-cn" ? toHans : (x: string) => x;
+      const title = fit(meta.title);
+      const description = fit(meta.description);
+      document.title = title;
+      setMetaContent("name", "description", description);
+      setMetaContent("property", "og:title", title);
+      setMetaContent("property", "og:description", description);
+      setMetaContent("name", "twitter:title", title);
+      setMetaContent("name", "twitter:description", description);
     }
   });
   return null;

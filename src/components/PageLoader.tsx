@@ -4,38 +4,23 @@ import logo from "@/assets/bluluma-logo.svg";
 const SESSION_KEY = "blulumaLoaderShown";
 
 const PageLoader = () => {
+  // Only a fast first load gets the logo moment. When the scripts arrive late (slow phones), the
+  // pre-rendered page is already on screen; covering it with a white panel would hide what people are reading.
   const [visible, setVisible] = useState(() => {
     if (typeof window === "undefined") return false;
-    return !sessionStorage.getItem(SESSION_KEY);
+    return !sessionStorage.getItem(SESSION_KEY) && performance.now() < 1500;
   });
   const [fadeOut, setFadeOut] = useState(false);
 
   useEffect(() => {
-    if (!visible) return;
     sessionStorage.setItem(SESSION_KEY, "1");
-
-    const dismiss = () => {
-      setFadeOut(true);
-      setTimeout(() => setVisible(false), 600);
+    if (!visible) return;
+    const fade = setTimeout(() => setFadeOut(true), 500);
+    const done = setTimeout(() => setVisible(false), 850);
+    return () => {
+      clearTimeout(fade);
+      clearTimeout(done);
     };
-
-    // Dismiss after content ready or failsafe 3s
-    const failsafe = setTimeout(dismiss, 3000);
-    if (document.readyState === "complete") {
-      clearTimeout(failsafe);
-      setTimeout(dismiss, 1200);
-    } else {
-      const onLoad = () => {
-        clearTimeout(failsafe);
-        setTimeout(dismiss, 800);
-      };
-      window.addEventListener("load", onLoad);
-      return () => {
-        window.removeEventListener("load", onLoad);
-        clearTimeout(failsafe);
-      };
-    }
-    return () => clearTimeout(failsafe);
   }, [visible]);
 
   if (!visible) return null;
@@ -49,7 +34,7 @@ const PageLoader = () => {
       className={`fixed inset-0 z-[9999] bg-background flex items-center justify-center transition-opacity ${
         fadeOut ? "opacity-0" : "opacity-100"
       }`}
-      style={{ transitionDuration: "500ms" }}
+      style={{ transitionDuration: "350ms" }}
     >
       <img
         src={logo}

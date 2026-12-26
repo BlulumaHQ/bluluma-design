@@ -15,14 +15,14 @@ export const seoRoutes: RouteMeta[] = [
   {
     path: "/",
     priority: 1.0,
-    updated: "2026-12-06",
+    updated: "2026-12-24",
     en: {
-      title: "AI Departments for Solo Business — Automate Your Business | Bluluma",
-      description: "More customers, fewer hours, no new hires. Bluluma builds an AI team for one-person companies: calls answered, leads followed up, marketing posted, books kept. Also for owners with staff, clinics, Realtors and developers. Free consultation.",
+      title: "AI Business Systems — Run Your Business Like a Team of Thirty | Bluluma",
+      description: "AI business systems in Vancouver: calls answered, leads followed up, marketing done. Plus websites for clinics, Realtors and pre-sale developers.",
     },
     zh: {
-      title: "一人公司的 AI 部門・幫你的公司自動化｜Bluluma",
-      description: "多接客人、少做雜事、不用請人。Bluluma 幫一人公司建立 AI 團隊：接電話、跟進客人、發行銷貼文、整理帳目。也服務有員工的老闆、診所、房地產經紀和建商。免費諮詢。",
+      title: "AI 商業系統・一個人，也能像一間公司｜Bluluma",
+      description: "溫哥華 AI 商業系統：接電話、跟進客人、做行銷，每月一起檢討。另有牙醫診所、房仲與預售建案網站，中英文服務，免費策略諮詢。",
     },
   },
   {
@@ -30,11 +30,11 @@ export const seoRoutes: RouteMeta[] = [
     priority: 0.9,
     updated: "2026-12-02",
     en: {
-      title: "Dental Clinic Patient Growth System: Ads, SEO & AI Follow-up | Bluluma",
-      description: "Google Ads, SEO, your website and an AI patient inquiry system for dental clinics in Vancouver. Free growth plan in 2 business days. From $888 setup + $168/month.",
+      title: "Dental Website Design Vancouver + Ads, SEO & AI Follow-up | Bluluma",
+      description: "Dental website design in Vancouver plus Google Ads, SEO and AI patient follow-up. Free growth plan in 2 business days. From $888 setup + $168/month.",
     },
     zh: {
-      title: "牙醫診所病人獲客系統：廣告、SEO、AI 跟進｜Bluluma",
+      title: "溫哥華牙醫網站設計與病人獲客系統：廣告、SEO、AI 跟進｜Bluluma",
       description: "溫哥華牙醫診所的 Google 廣告、SEO、網站與 AI 病人詢問系統。2 個工作天內免費提供獲客規劃。建置費 $888 起＋每月 $168。",
     },
   },
@@ -43,11 +43,11 @@ export const seoRoutes: RouteMeta[] = [
     priority: 0.9,
     updated: "2026-12-02",
     en: {
-      title: "Realtor Lead-to-Close System: Ads, Website & AI CRM | Bluluma",
-      description: "Ads that reach buyers moving to Vancouver, a CREA-powered website and the Housvis AI CRM in one system. From $488 setup + $98/month, fully managed.",
+      title: "Realtor Website Design Vancouver + Ads & AI CRM | Bluluma",
+      description: "Realtor website design in Vancouver: a CREA-powered website, ads that reach buyers moving here and the Housvis AI CRM. From $488 setup + $98/month.",
     },
     zh: {
-      title: "房仲一條龍獲客系統：廣告、網站、AI CRM｜Bluluma",
+      title: "溫哥華房仲網站設計與獲客系統：廣告、AI CRM｜Bluluma",
       description: "廣告找到準備搬來溫哥華的買家、CREA 房源網站接住名單、Housvis AI CRM 跟進到成交。建置費 $488 起＋每月 $98，全程代管。",
     },
   },
@@ -56,11 +56,11 @@ export const seoRoutes: RouteMeta[] = [
     priority: 0.9,
     updated: "2026-12-02",
     en: {
-      title: "Pre-Sale VIP System: Ads, Project Website & Lead Routing | Bluluma",
-      description: "Fill your VIP list before launch: Google and Meta ads, a project website, VIP registration and leads routed to your sales team in real time. Quoted per project.",
+      title: "Presale Marketing Website Vancouver: Ads & VIP Leads | Bluluma",
+      description: "Presale marketing in Vancouver: a project website, Google and Meta ads and VIP registration, with leads routed to your sales team. Quoted per project.",
     },
     zh: {
-      title: "預售 VIP 獲客系統：廣告、建案網站、名單分派｜Bluluma",
+      title: "溫哥華預售建案網站與 VIP 獲客系統｜Bluluma",
       description: "開賣前填滿 VIP 名單：Google 與 Meta 廣告、建案網站、VIP 登記，名單即時送到銷售團隊。依建案報價。",
     },
   },
@@ -92,66 +92,66 @@ export const seoRoutes: RouteMeta[] = [
   {
     path: "/services",
     priority: 0.8,
-    updated: "2026-11-29",
+    updated: "2026-12-24",
     en: {
       title: "Services — AI Automation, Marketing & Websites | Bluluma",
-      description: "AI automation first, then SEO & AEO, Google and Facebook ads, lead funnels, social media, video, websites and branding. One team runs it all. Free consultation.",
+      description: "AI automation, SEO & AEO, ads, social and websites in Vancouver, with plans for dental clinics, Realtors and pre-sale developers. Free consultation.",
     },
     zh: {
       title: "服務項目：AI 自動化、行銷與網站｜Bluluma",
-      description: "以 AI 自動化為核心，加上 SEO & AEO、Google 與 Facebook 廣告、Lead Funnel、社群經營、影片製作、網站與品牌設計。一個團隊全包，免費諮詢。",
+      description: "溫哥華 AI 自動化、SEO 與 AEO、廣告、社群與網站，並有牙醫診所、房仲與預售建案專屬方案。一個團隊全包，免費諮詢。",
     },
   },
   {
     path: "/services/seo-aeo",
     priority: 0.8,
-    updated: "2026-11-29",
+    updated: "2026-12-24",
     en: {
       title: "SEO & AEO — Get Found on Google and in AI Answers | Bluluma",
-      description: "SEO audits, local SEO and Google Business Profile, plus AEO so ChatGPT, Perplexity and Google AI can find and recommend your business. Monthly reports.",
+      description: "SEO and AEO in Vancouver: local SEO, Google Business Profile and AI search so ChatGPT and Google AI recommend your clinic or business.",
     },
     zh: {
       title: "SEO 與 AEO：讓 Google 和 AI 都找得到你｜Bluluma",
-      description: "SEO 健檢、在地 SEO 與 Google 商家檔案，加上 AEO，讓 ChatGPT、Perplexity 和 Google AI 找得到並推薦你的公司。每月報告。",
+      description: "溫哥華 SEO 與 AEO：在地 SEO、Google 商家檔案與 AI 搜尋優化，讓 ChatGPT 和 Google AI 推薦你的診所或公司。每月報告。",
     },
   },
   {
     path: "/services/ads-lead-funnels",
     priority: 0.8,
-    updated: "2026-11-29",
+    updated: "2026-12-24",
     en: {
       title: "Google & Facebook Ads Management + Lead Funnels | Bluluma",
-      description: "Google Ads, Facebook and Instagram ads with landing pages, conversion tracking and instant AI follow-up, so every ad dollar has somewhere to land.",
+      description: "Google and Facebook ads in Vancouver with landing pages, tracking and instant AI follow-up, for clinics, Realtors and pre-sale projects.",
     },
     zh: {
       title: "Google 與 Facebook 廣告代操＋Lead Funnel｜Bluluma",
-      description: "Google Ads、Facebook 與 IG 廣告，搭配 landing page、轉換追蹤和 AI 即時跟進，讓每一塊廣告費都有地方接住。",
+      description: "溫哥華 Google 與 Facebook 廣告代操，搭配 landing page、轉換追蹤和 AI 即時跟進，適合診所、房仲與預售建案。",
     },
   },
   {
     path: "/services/social-media-video",
     priority: 0.8,
-    updated: "2026-11-29",
+    updated: "2026-12-24",
     en: {
       title: "Social Media Management & Video Production | Bluluma",
-      description: "Weekly bilingual posts, short videos for Reels and TikTok, video ads and comment and DM handling — planned, created and posted for you.",
+      description: "Social media and video in Vancouver: weekly bilingual posts, Reels and TikTok videos, video ads and DM replies, for clinics, Realtors and more.",
     },
     zh: {
       title: "社群經營與影片製作｜中英雙語｜Bluluma",
-      description: "每週中英雙語貼文、Reels 與 TikTok 短影片、影片廣告，以及留言和私訊回覆，全部幫你規劃、製作和發布。",
+      description: "溫哥華社群經營與影片製作：每週中英雙語貼文、Reels 與 TikTok 短影片、影片廣告和私訊回覆，適合診所、房仲等行業。",
     },
   },
   {
     path: "/services/web-design",
     priority: 0.7,
-    updated: "2026-11-19",
+    updated: "2026-12-24",
     en: {
-      title: "Conversion Websites Vancouver — Custom Design + Monthly Care | Bluluma",
-      description: "Custom websites built to turn visitors into bookings and leads: clear offer, instant auto-reply forms, SEO foundation and monthly care. Packages for Healthcare, Realtors and Pre-sale.",
+      title: "Web Design Agency Vancouver — Conversion Websites | Bluluma",
+      description: "Vancouver web design agency building custom websites that turn visitors into bookings and leads: clear offer, auto-reply forms, SEO and monthly care.",
     },
     zh: {
-      title: "溫哥華高轉換率網站｜客製設計與每月代管｜Bluluma",
-      description: "把訪客變成預約與名單的客製網站：清楚訴求、即時自動回覆表單、SEO 基礎與每月代管。提供醫療、房仲與預售專屬方案。",
+      title: "溫哥華網站設計｜高轉換率客製網站與每月代管｜Bluluma",
+      description: "溫哥華網站設計：把訪客變成預約與名單的客製網站，清楚訴求、即時自動回覆表單、SEO 基礎與每月代管，提供醫療、房仲與預售方案。",
     },
   },
   {
@@ -169,7 +169,7 @@ export const seoRoutes: RouteMeta[] = [
   {
     path: "/services/branding-design",
     priority: 0.7,
-    updated: "2026-11-19",
+    updated: "2026-12-24",
     en: {
       title: "Branding & Identity Design — Logo, Brand Guide & Signage | Bluluma",
       description: "Logo design, colour and type systems, brand guidelines and real-world applications — signage, window graphics and print. See the AccuQi Wellness case study.",
@@ -182,14 +182,14 @@ export const seoRoutes: RouteMeta[] = [
   {
     path: "/services/ai-automation",
     priority: 0.9,
-    updated: "2026-11-29",
+    updated: "2026-12-24",
     en: {
-      title: "AI Automation for Small Business — Your AI Team | Bluluma",
-      description: "Five AI employees — receptionist, sales follow-up, marketing, admin assistant and general manager — set up around your business and managed monthly. Free consultation.",
+      title: "AI Automation for Small Business in Vancouver | Bluluma",
+      description: "AI automation for Vancouver small businesses, clinics and Realtors: five AI employees set up and managed monthly. Free consultation.",
     },
     zh: {
-      title: "AI 自動化：你的 AI 團隊｜小型企業與一人公司｜Bluluma",
-      description: "五位 AI 員工：接待員、業務跟進、行銷、行政助理和總經理，按照你的公司設定，每月持續管理。免費諮詢。",
+      title: "溫哥華 AI 自動化：你的 AI 團隊｜小型企業與一人公司｜Bluluma",
+      description: "溫哥華 AI 自動化：五位 AI 員工（接待、業務、行銷、行政、總經理），適合小型企業、診所與房仲，每月持續管理。免費諮詢。",
     },
   },
   {
@@ -197,17 +197,17 @@ export const seoRoutes: RouteMeta[] = [
     priority: 0.6,
     en: {
       title: "Solutions | Bluluma",
-      description: "Website, branding and AI solutions packaged for the way service businesses actually grow.",
+      description: "Doing everything yourself, losing website visitors, or looking smaller than you are? See which part is slowing your business down and what fixes it.",
     },
     zh: {
       title: "解決方案｜Bluluma",
-      description: "依照服務型企業實際成長方式所規劃的網站、品牌與 AI 解決方案。",
+      description: "什麼事都自己做、客人看了網站就走、看起來比實際規模小？找出你的生意卡在哪一段，以及怎麼解決。",
     },
   },
   {
     path: "/industries",
     priority: 0.6,
-    updated: "2026-11-19",
+    updated: "2026-12-24",
     en: {
       title: "Industries We Specialize In | Bluluma",
       description: "Bluluma specializes in websites for healthcare clinics, Realtors and pre-sale developers, each with its own plan. Other projects get a custom quote.",
@@ -220,6 +220,7 @@ export const seoRoutes: RouteMeta[] = [
   {
     path: "/case-studies",
     priority: 0.6,
+    updated: "2026-12-24",
     en: {
       title: "Case Studies | Bluluma",
       description: "How Bluluma approaches website and brand projects: the problem, the process and the result.",
@@ -234,17 +235,17 @@ export const seoRoutes: RouteMeta[] = [
     priority: 0.6,
     en: {
       title: "Our Website Design Process | Bluluma",
-      description: "How Bluluma plans, designs, builds and launches websites: a clear, structured process from first call to launch.",
+      description: "Five steps from the first call to a system that keeps getting better: learn how you work, design, build, launch and improve.",
     },
     zh: {
       title: "網站設計流程｜Bluluma",
-      description: "Bluluma 如何規劃、設計、建置並上線網站：從第一次溝通到上線，清楚且有系統的流程。",
+      description: "從第一次通話到系統越跑越順的五個步驟：了解你怎麼做生意、設計、建置、上線、持續改進。",
     },
   },
   {
     path: "/pricing",
     priority: 0.6,
-    updated: "2026-12-02",
+    updated: "2026-12-24",
     en: {
       title: "Website Design Pricing for Clinics, Realtors & Developers | Bluluma",
       description: "Clear plans by industry: clinics from $888 + $168/mo, Realtors from $488 + $98/mo, pre-sale projects quoted per project. Other projects get a custom quote.",
@@ -283,26 +284,27 @@ export const seoRoutes: RouteMeta[] = [
   {
     path: "/agency",
     priority: 0.6,
-    updated: "2026-11-19",
+    updated: "2026-12-24",
     en: {
       title: "About Bluluma — Led by Creative Director Sony Lin",
-      description: "Bluluma is a Vancouver design studio led by Sony Lin: 20+ years and 500+ websites for clinics, Realtors and pre-sale developers, in English and Chinese.",
+      description: "Bluluma was founded in Vancouver in 2012 by Sony Lin, a designer with 20+ years of experience and 500+ websites, in English and Chinese.",
     },
     zh: {
       title: "關於 Bluluma｜創意總監 Sony Lin 帶領的溫哥華設計工作室",
-      description: "Bluluma 由創意總監 Sony Lin 帶領，20 年以上經驗、500+ 個網站，專為診所、房仲與預售建案打造中英雙語網站。",
+      description: "Bluluma 2012 年創立於溫哥華，創辦人 Sony Lin 有 20 多年設計經驗，做過 500+ 個網站，提供中英雙語服務。",
     },
   },
   {
     path: "/insights",
     priority: 0.7,
+    updated: "2026-12-24",
     en: {
       title: "Insights | Bluluma",
-      description: "Practical website, branding, and digital strategy insights for service businesses.",
+      description: "Insights for Vancouver clinics, Realtors and small businesses: website costs, AI follow-up, SEO and AI search, and lead generation.",
     },
     zh: {
       title: "文章｜Bluluma",
-      description: "給服務型企業的網站、品牌與數位策略實用觀點。",
+      description: "給溫哥華診所、房仲與小型企業的文章：網站費用、AI 跟進、SEO 與 AI 搜尋、開發客戶。",
     },
   },
   {
@@ -321,7 +323,7 @@ export const seoRoutes: RouteMeta[] = [
   {
     path: "/branding",
     priority: 0.8,
-    updated: "2026-11-29",
+    updated: "2026-12-24",
     en: {
       title: "Branding & Logo Design Portfolio | Bluluma",
       description: "Brand identities by Bluluma: logos, colour systems, signage, packaging and mascots for clinics, developers, construction firms and shops in Vancouver.",
@@ -407,6 +409,19 @@ export const seoRoutes: RouteMeta[] = [
     zh: {
       title: "Secret Builders Society 品牌識別設計｜Bluluma",
       description: "為鋼彈、公仔與模型店 Secret Builders Society 設計立方體 Logo、品牌手冊、包裝和貼紙。",
+    },
+  },
+  {
+    path: "/install",
+    priority: 0.4,
+    updated: "2026-12-12",
+    en: {
+      title: "Add a Web App to Your Home Screen: iPhone, Android, Computer | Bluluma",
+      description: "Step-by-step guide to add a Bluluma web app to your home screen: iPhone Safari (Share, Add to Home Screen), Android Chrome (Install app) and desktop Chrome or Edge.",
+    },
+    zh: {
+      title: "如何把網頁 App 加到主畫面：iPhone、Android、電腦｜Bluluma",
+      description: "一步步教你把 Bluluma 的網頁 App 加到主畫面：iPhone Safari（分享、加入主畫面）、Android Chrome（安裝應用程式）與電腦版 Chrome、Edge。",
     },
   },
   {
