@@ -60,8 +60,8 @@ const Work = ({ category: categoryProp }: { category?: string }) => {
     ? `${catName(activeCat)} ${tt("Portfolio", "作品集")}`
     : tt("All Portfolio Projects", "全部作品集");
   const description = tt(
-    "Browse every Bluluma client website by industry. Real projects, real businesses.",
-    "依產業瀏覽 Bluluma 所有客戶網站作品。",
+    "Browse by industry: client websites, products we built and run ourselves, and a few design concepts, labelled as such.",
+    "依產業瀏覽：客戶網站、我們自己開發經營的產品，以及標明 Concept 的概念設計。",
   );
 
   useEffect(() => {
