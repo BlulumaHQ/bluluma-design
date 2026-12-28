@@ -61,3 +61,6 @@ div.site-page .app-hero h1 { margin: 0; color: inherit; font-family: 'Inter Tigh
   .app-story, .app-screens-band, .app-more { padding: 60px 0; } .app-story dl > div { grid-template-columns: minmax(0, 1fr); gap: 8px; padding: 24px 0; } .app-story dd { font-size: 18px; }
   .app-facts { grid-template-columns: minmax(0, 1fr); gap: 18px; } .app-filter { gap: 2px 22px; margin-bottom: 28px; }
 }
+
+/* Chinese lines break after punctuation, never inside a word */
+:lang(zh) :is(.app-hero h1, .app-tile-meta span span, .app-band-head .app-h2) { word-break: keep-all; overflow-wrap: anywhere; }

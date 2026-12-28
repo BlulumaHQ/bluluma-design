@@ -53,7 +53,7 @@ export const APPS: AppProject[] = [
     name: 'ToyScope',
     industry: 'collectors',
     tint: '#C9D4F3',
-    headline: { en: 'Know what a toy is worth before you put it down.', zh: '拍一張，就知道這隻玩具值多少。' },
+    headline: { en: 'Know what a toy is worth before you put it down.', zh: '拍一張，就知道它值多少。' },
     line: { en: 'Scan a toy, see its price range, keep or sell it.', zh: '拍玩具、看行情、收藏或賣掉。' },
     forWho: { en: 'Toy collectors who hunt at flea markets, shops and online groups.', zh: '常逛跳蚤市場、玩具店和網路社團的玩具收藏家。' },
     problem: {
