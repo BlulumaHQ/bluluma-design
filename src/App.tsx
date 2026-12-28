@@ -31,6 +31,8 @@ const Start = lazyPage(["/start", "/proposal", "/contact"], () => import("./page
 const Consultation = lazyPage(["/consultation"], () => import("./pages/Consultation").then((m) => m.default));
 const Branding = lazyPage(["/branding"], () => import("./pages/Branding").then((m) => m.default));
 const BrandingDetail = lazyPage(["/branding/:slug"], () => import("./pages/BrandingDetail").then((m) => m.default));
+const Apps = lazyPage(["/apps"], () => import("./pages/Apps").then((m) => m.default));
+const AppDetail = lazyPage(["/apps/:slug"], () => import("./pages/AppDetail").then((m) => m.default));
 const ThankYou = lazyPage(["/thank-you"], () => import("./pages/ThankYou").then((m) => m.default));
 const Terms = lazyPage(["/terms"], () => import("./pages/Legal").then((m) => m.Terms));
 const Privacy = lazyPage(["/privacy"], () => import("./pages/Legal").then((m) => m.Privacy));
@@ -107,6 +109,8 @@ export const AppContent = () => (
         <Route path="/consultation" element={<Consultation />} />
         <Route path="/branding" element={<Branding />} />
         <Route path="/branding/:slug" element={<BrandingDetail />} />
+        <Route path="/apps" element={<Apps />} />
+        <Route path="/apps/:slug" element={<AppDetail />} />
         <Route path="/start" element={<Start />} />
         <Route path="/contact" element={<Navigate to="/proposal" replace />} />
         <Route path="/proposal" element={<Start />} />

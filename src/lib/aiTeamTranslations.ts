@@ -245,6 +245,7 @@ export const aiTeamTranslations: Record<string, Record<Lang, string>> = {
   'work.tabs': { en: 'Work type', zh: '作品類型' },
   'work.tab.websites': { en: 'Websites', zh: '網站' },
   'work.tab.branding': { en: 'Branding', zh: '品牌設計' },
+  'work.tab.apps': { en: 'Apps', zh: 'App' },
   'branding.title': { en: 'Branding', zh: '品牌設計' },
   'branding.body': { en: 'Logos and identities built to work everywhere a customer meets the business: signage, print, screens and products.', zh: '從招牌、印刷品、螢幕到商品，在客人接觸到品牌的每一個地方都成立的 Logo 與品牌識別。' },
   'branding.challenge': { en: 'The brief', zh: '設計需求' },

@@ -308,6 +308,97 @@ export const seoRoutes: RouteMeta[] = [
     },
   },
   {
+    path: "/apps",
+    priority: 0.8,
+    updated: "2026-12-28",
+    en: {
+      title: "App Design Portfolio: Apps We Build and Run | Bluluma",
+      description: "Apps designed and built by Bluluma in Vancouver for collectors, Realtors, travellers, families and Shopify stores. Open any demo.",
+    },
+    zh: {
+      title: "App 設計開發作品｜Bluluma",
+      description: "Bluluma 自己設計開發的 App：玩具收藏、房仲跟進、旅遊分帳、兒童英文、家庭菜單和 Shopify 管理，都有示範版可以玩。",
+    },
+  },
+  {
+    path: "/apps/toyscope",
+    priority: 0.6,
+    updated: "2026-12-28",
+    en: {
+      title: "ToyScope: Toy Scanner App for Collectors | Bluluma",
+      description: "Scan a toy, see its price range, then keep it or sell it. ToyScope is a collector app designed and built by Bluluma in Vancouver.",
+    },
+    zh: {
+      title: "ToyScope 玩具掃描估價 App｜Bluluma",
+      description: "拍玩具看行情，記成收藏或刊登出售。ToyScope 是 Bluluma 設計開發的玩具收藏家 App。",
+    },
+  },
+  {
+    path: "/apps/housvis",
+    priority: 0.6,
+    updated: "2026-12-28",
+    en: {
+      title: "Housvis: Follow-up App for Realtors | Bluluma",
+      description: "Voice notes become client files, tasks and follow-up drafts. Housvis is a Realtor app designed and built by Bluluma in Vancouver.",
+    },
+    zh: {
+      title: "Housvis 房仲客戶跟進 App｜Bluluma",
+      description: "語音筆記變成客戶資料、待辦和跟進訊息。Housvis 是 Bluluma 為房仲設計開發的 App。",
+    },
+  },
+  {
+    path: "/apps/wayline",
+    priority: 0.6,
+    updated: "2026-12-28",
+    en: {
+      title: "Wayline: Trip Planner and Expense Splitting App | Bluluma",
+      description: "Plan each day, track spending and settle up with the fewest transfers. Wayline is a travel app designed and built by Bluluma.",
+    },
+    zh: {
+      title: "Wayline 旅遊行程與分帳 App｜Bluluma",
+      description: "排行程、記花費，用最少次轉帳結清。Wayline 是 Bluluma 設計開發的旅遊 App。",
+    },
+  },
+  {
+    path: "/apps/little-landing",
+    priority: 0.6,
+    updated: "2026-12-28",
+    en: {
+      title: "Little Landing: English App for Newcomer Kids | Bluluma",
+      description: "Everyday English for Chinese-speaking kids aged 6 to 13 who just moved here. A learning game designed and built by Bluluma.",
+    },
+    zh: {
+      title: "Little Landing 新移民兒童英文 App｜Bluluma",
+      description: "給 6 到 13 歲華語孩子的生活英文冒險，學校、朋友家、超市都用得到。Bluluma 設計開發。",
+    },
+  },
+  {
+    path: "/apps/plumpot",
+    priority: 0.6,
+    updated: "2026-12-28",
+    en: {
+      title: "Plumpot: Weekly Menu and Grocery App | Bluluma",
+      description: "The week’s menu, each grocery list and when to start cooking. Plumpot is a family meal planner designed and built by Bluluma.",
+    },
+    zh: {
+      title: "Plumpot 一週菜單與買菜 App｜Bluluma",
+      description: "排好一週菜單、買菜清單和開始煮飯的時間。Plumpot 是 Bluluma 設計開發的家庭 App。",
+    },
+  },
+  {
+    path: "/apps/nightclerk",
+    priority: 0.6,
+    updated: "2026-12-28",
+    en: {
+      title: "NightClerk: Stock and Pricing for Shopify Stores | Bluluma",
+      description: "Stock, reorders and competitor prices checked overnight, with a short list to approve each morning. Designed and built by Bluluma.",
+    },
+    zh: {
+      title: "NightClerk Shopify 庫存與定價管理｜Bluluma",
+      description: "晚上檢查庫存、進貨和對手價格，早上給你一張清單決定。Bluluma 設計開發。",
+    },
+  },
+  {
     path: "/branding",
     priority: 0.8,
     updated: "2026-12-24",

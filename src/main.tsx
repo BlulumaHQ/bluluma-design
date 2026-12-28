@@ -4,6 +4,7 @@ import "./index.css";
 import "./styles/hero.css";
 import "./styles/branding.css";
 import "./styles/ai-team.css";
+import "./styles/apps.css";
 import { preloadRoute } from "./lib/lazyPage";
 import { setHansConverter, variantFromPath } from "./lib/locale";
 
