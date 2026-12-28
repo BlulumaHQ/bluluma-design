@@ -172,6 +172,15 @@ function hansPages(pages: Page[]): Page[] {
     }));
 }
 
+/** Hand-built static pages in public/ (static-pages/ holds their builders). English + Traditional Chinese only. */
+const STATIC_PAGES = ["/trades/", "/trades/architects/", "/trades/plumbing/", "/trades/electrical/", "/trades/kitchen-cabinets/", "/trades/hvac/", "/solo-compare/"];
+const staticUrls = () =>
+  STATIC_PAGES.flatMap((p) =>
+    ["", "/zh"].map(
+      (v) => `  <url>\n    <loc>${SITE}${v}${p}</loc>\n    <xhtml:link rel="alternate" hreflang="en" href="${SITE}${p}"/>\n    <xhtml:link rel="alternate" hreflang="zh-Hant" href="${SITE}/zh${p}"/>\n    <xhtml:link rel="alternate" hreflang="x-default" href="${SITE}${p}"/>\n    <priority>0.6</priority>\n  </url>`,
+    ),
+  );
+
 function sitemap(pages: Page[]) {
   const prio = new Map(seoRoutes.map((r) => [r.path, r.priority]));
   const urls = pages.map((p) => {
@@ -192,7 +201,7 @@ function sitemap(pages: Page[]) {
       "  </url>",
     ].filter(Boolean).join("\n");
   });
-  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${urls.join("\n")}\n</urlset>\n`;
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${[...urls, ...staticUrls()].join("\n")}\n</urlset>\n`;
 }
 
 /* ---------------- Portfolio (from the central CMS at build time) ---------------- */

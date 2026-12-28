@@ -1,7 +1,7 @@
 import { Link, Navigate, useParams } from 'react-router-dom';
 import { ChevronRight } from 'lucide-react';
 import { useLang } from '@/lib/i18n';
-import { APPS, APPS_HUB, APP_INDUSTRIES, appBySlug, appIcon, appScreen, appsCopy as c } from '@/lib/apps';
+import { APPS, APP_INDUSTRIES, appBySlug, appIcon, appScreen, appsCopy as c } from '@/lib/apps';
 import AppTile from '@/components/AppTile';
 import SiteFinalCTA from '@/components/SiteFinalCTA';
 
@@ -62,7 +62,7 @@ export default function AppDetail() {
 
       <section className="app-more">
         <div className="section-container">
-          <div className="app-more-head"><h2 className="app-h2">{tx(c.more)}</h2><a className="app-link" href={APPS_HUB} target="_blank" rel="noopener">{tx(c.hub)} →</a></div>
+          <div className="app-more-head"><h2 className="app-h2">{tx(c.more)}</h2></div>
           <div className="app-grid">{others.map(o => <AppTile key={o.slug} app={o} />)}</div>
         </div>
       </section>

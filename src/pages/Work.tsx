@@ -5,7 +5,7 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import FeedPortfolioCard from "@/components/FeedPortfolioCard";
 import WorkTabs from "@/components/WorkTabs";
 import AppTile from "@/components/AppTile";
-import { APPS, APPS_HUB, appsCopy } from "@/lib/apps";
+import { APPS, appsCopy } from "@/lib/apps";
 import { useLang } from "@/lib/i18n";
 import { PORTFOLIO_CATEGORIES } from "@/lib/portfolioCategories";
 import { feedCategories, itemInCategory, usePortfolioFeed } from "@/lib/portfolioFeed";
@@ -195,7 +195,7 @@ const Work = ({ category: categoryProp }: { category?: string }) => {
             <div className="app-grid">{APPS.map((a) => <AppTile key={a.slug} app={a} />)}</div>
             <p className="app-foot">
               <span>{tt(appsCopy.sample.en, appsCopy.sample.zh)}</span>
-              <a className="app-link" href={APPS_HUB} target="_blank" rel="noopener">{tt(appsCopy.hub.en, appsCopy.hub.zh)} →</a>
+              <Link className="app-link" to="/apps">{tt("See all apps", "看全部 App")} →</Link>
             </p>
           </div>
         </section>

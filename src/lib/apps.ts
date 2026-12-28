@@ -3,9 +3,6 @@
 // Images live in public/images/apps/. Keep zh in Taiwan wording; /zh-cn is generated.
 import type { Bi } from './brandingProjects';
 
-/** Planned hub for every self-serve app (HQ: apps.bluluma.com). */
-export const APPS_HUB = 'https://apps.bluluma.com';
-
 export type AppIndustry = 'collectors' | 'real-estate' | 'travel' | 'family' | 'ecommerce';
 export const APP_INDUSTRIES: { slug: AppIndustry; name: Bi }[] = [
   { slug: 'family', name: { en: 'Family & kids', zh: '家庭親子' } },
@@ -217,7 +214,6 @@ export const appsCopy: Record<string, Bi> = {
   sectionBody: { en: 'Six products, each made for one kind of person with one daily headache.', zh: '六個產品，每一個都只幫一種人，解決一件每天遇到的麻煩。' },
   all: { en: 'All', zh: '全部' },
   filter: { en: 'Filter by industry', zh: '依產業篩選' },
-  hub: { en: 'See all apps', zh: '看全部 App' },
   demo: { en: 'Open the demo', zh: '打開示範版' },
   site: { en: 'Visit the site', zh: '看介紹網站' },
   who: { en: 'Who it’s for', zh: '給誰用' },

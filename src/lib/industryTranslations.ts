@@ -9,6 +9,10 @@ export const industryTranslations: Record<string, Record<Lang, string>> = {
     "en": "Pre-sale",
     "zh": "預售建案"
   },
+  "ind.trades": {
+    "en": "Construction & trades",
+    "zh": "營造與工程業"
+  },
   "ind.audience": {
     "en": "Choose your business",
     "zh": "選擇您的業務類型"

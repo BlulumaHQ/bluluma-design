@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useLang } from '@/lib/i18n';
-import { APPS, APPS_HUB, APP_INDUSTRIES, appsCopy as c, type AppIndustry } from '@/lib/apps';
+import { APPS, APP_INDUSTRIES, appsCopy as c, type AppIndustry } from '@/lib/apps';
 import AppTile from '@/components/AppTile';
 import WorkTabs from '@/components/WorkTabs';
 import SiteFinalCTA from '@/components/SiteFinalCTA';
@@ -29,7 +29,7 @@ export default function Apps() {
             ))}
           </div>
           <div className="app-grid" aria-live="polite">{shown.map(a => <AppTile key={a.slug} app={a} />)}</div>
-          <p className="app-foot"><span>{tx(c.sample)}</span><a className="app-link" href={APPS_HUB} target="_blank" rel="noopener">{tx(c.hub)} →</a></p>
+          <p className="app-foot"><span>{tx(c.sample)}</span></p>
         </div>
       </section>
       <SiteFinalCTA />
