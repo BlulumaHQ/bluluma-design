@@ -54,8 +54,3 @@
 # Static pages have no Simplified Chinese version
 /zh-cn/trades/*        /zh/trades/:splat        302
 /zh-cn/solo-compare/*  /zh/solo-compare/:splat  302
-
-# SPA fallbacks (pre-rendered files are served first)
-/zh/*  /zh.html  200
-/zh-cn/*  /zh-cn.html  200
-/*     /index.html     200

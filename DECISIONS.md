@@ -42,3 +42,5 @@
 - 作品集分類直接對應產業分類，並保留舊分類轉址（roadmap.md「Category renames」，沒有日期）。
 - 首頁價格區間只改首頁，其餘版面不動（roadmap.md，沒有日期）。
 - 不改寫已推送的 git 歷史（AGENTS.md，沒有日期）。
+
+- 2026-12-28：準備從 Netlify 搬到 Cloudflare（branch `cloudflare-move`）。Worker 入口是 `worker/index.js`，API／表單程式沿用 `netlify/` 裡同一份檔案，不寫第二份。domain 還沒切換。
