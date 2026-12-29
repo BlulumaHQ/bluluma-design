@@ -1,0 +1,44 @@
+/* /accounting industry landing page (Dec 2026). Scoped under .acc-page so other industry pages are unchanged. */
+.acc-page .acc-hero { padding: 88px 0 72px; background: linear-gradient(180deg, var(--hc-soft) 0%, var(--hc-white) 100%); }
+.acc-hero-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 56px; align-items: center; }
+.acc-page .hc-h1 { color: var(--hc-ink); font-size: 56px; }
+.acc-page .hc-h1 span { color: var(--hc-blue); display: block; }
+.acc-page .hc-hero-description { color: var(--hc-muted); max-width: 560px; }
+.acc-page .acc-outline { border-color: var(--hc-border); color: var(--hc-ink); background: var(--hc-white); }
+.acc-note { margin-top: 18px; font-size: 14px; color: var(--hc-muted); }
+.acc-demo { background: var(--hc-white); border: 1px solid var(--hc-border); border-radius: 18px; padding: 24px; box-shadow: 0 30px 60px -30px rgb(20 21 31 / 0.35); }
+.acc-demo-head { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 16px; color: var(--hc-ink); padding-bottom: 14px; border-bottom: 1px solid var(--hc-border); }
+.acc-demo ul { list-style: none; margin: 6px 0 0; padding: 0; }
+.acc-demo li { display: flex; align-items: center; gap: 12px; padding: 12px 0; font-size: 16px; color: var(--hc-ink); border-bottom: 1px solid var(--hc-border); }
+.acc-demo li em { margin-left: auto; font-style: normal; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; }
+.acc-demo li.ok em { background: #E6F7F1; color: #137A5C; }
+.acc-demo li.miss em { background: #FFF1E6; color: #B45309; }
+.acc-demo-icon { width: 24px; height: 24px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.acc-demo li.ok .acc-demo-icon { background: var(--hc-mint); color: var(--hc-white); }
+.acc-demo li.miss .acc-demo-icon { background: #FDE7D2; color: #B45309; }
+.acc-demo-foot { display: flex; align-items: center; gap: 10px; margin-top: 16px; padding: 12px 14px; border-radius: 12px; background: var(--hc-soft); color: var(--hc-blue); font-size: 14px; font-weight: 600; }
+.acc-stats { padding: 0 0 72px; }
+.acc-stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.acc-stat { border: 1px solid var(--hc-border); border-radius: 16px; padding: 28px; background: var(--hc-white); }
+.acc-stat strong { display: block; font-size: 40px; font-weight: 800; color: var(--hc-blue); line-height: 1.1; }
+.acc-stat p { margin: 10px 0 8px; font-size: 17px; color: var(--hc-ink); }
+.acc-stat small { font-size: 12px; color: var(--hc-muted); }
+.acc-cover { width: 100%; height: auto; margin-top: 28px; border-radius: 14px; border: 1px solid var(--hc-border); box-shadow: 0 24px 50px -30px rgb(20 21 31 / 0.4); }
+.acc-done h3 { font-size: 26px; font-weight: 800; color: var(--hc-ink); }
+.acc-done p { color: var(--hc-muted); }
+.acc-downloads { display: flex; flex-wrap: wrap; gap: 12px; }
+.acc-downloads a { display: inline-flex; gap: 8px; align-items: center; }
+.acc-faq { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 56px; }
+.acc-faq-item { border-bottom: 1px solid var(--hc-border); padding: 18px 0; }
+.acc-faq-item summary { cursor: pointer; font-size: 18px; font-weight: 700; color: var(--hc-ink); list-style: none; }
+.acc-faq-item summary::after { content: "+"; float: right; color: var(--hc-blue); font-weight: 800; }
+.acc-faq-item[open] summary::after { content: "–"; }
+.acc-faq-item p { margin-top: 10px; color: var(--hc-muted); font-size: 16px; line-height: 1.7; }
+@media (max-width: 900px) {
+  .acc-hero-grid, .acc-stats-grid, .acc-faq { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .acc-page .acc-hero { padding: 48px 0 48px; }
+  .acc-page .hc-h1 { font-size: 38px; }
+}
+.acc-page h1, .acc-page h2, .acc-page h3 { text-wrap: balance; }
+.acc-page .acc-hero .hc-hero-badge { background: var(--hc-white); border-color: var(--hc-border); color: var(--hc-blue); }
+.acc-page .acc-hero .hc-hero-badge .hc-dot { background: var(--hc-mint); }

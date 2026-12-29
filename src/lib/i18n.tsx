@@ -8,6 +8,7 @@ import { freeConceptTranslations } from "./freeConceptTranslations";
 import { brandingTranslations } from "./brandingTranslations";
 import { servicePagesTranslations } from "./servicePagesTranslations";
 import { motionHomeTranslations } from "./motionHomeTranslations";
+import { accountingTranslations } from "./accountingTranslations";
 import { variantFromPath, variantLang, localizePath, toHans, type Lang as UrlLang, type Variant } from "./locale";
 
 export type Lang = UrlLang;
@@ -40,6 +41,7 @@ const translations: Record<string, Record<Lang, string>> = {
   ...brandingTranslations,
   ...servicePagesTranslations,
   ...motionHomeTranslations,
+  ...accountingTranslations,
   // Healthcare industry landing page
   "hc.language": { en: "Language", zh: "語言" },
   "hc.industries": { en: "INDUSTRIES", zh: "產業" },

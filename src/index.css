@@ -526,8 +526,8 @@ html:has(.hc-page) { scroll-behavior: smooth; }
 .industry-tab[aria-current="page"] { background: var(--hc-bubble); color: var(--hc-white); }
 .industry-tab:focus-visible { outline: 2px solid var(--hc-white); outline-offset: 2px; }
 .industry-pill { display: none; }
-@media (max-width: 1359px) { .industry-header .industry-nav { display: none; } }
-@media (max-width: 899px) {
+@media (max-width: 1679px) { .industry-header .industry-nav { display: none; } }
+@media (max-width: 1099px) {
   .industry-tabs { display: none; }
   .industry-pill { display: inline-flex; }
 }

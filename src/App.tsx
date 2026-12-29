@@ -40,6 +40,7 @@ const Install = lazyPage(["/install"], () => import("./pages/Install").then((m) 
 const Realtor = lazyPage(["/real-estate", "/realtor"], () => import("./pages/Realtor").then((m) => m.default));
 const Dentist = lazyPage(["/healthcare", "/dentist"], () => import("./pages/Dentist").then((m) => m.default));
 const Presale = lazyPage(["/presale"], () => import("./pages/Presale").then((m) => m.default));
+const Accounting = lazyPage(["/accounting"], () => import("./pages/Accounting").then((m) => m.default));
 const NotFound = lazyPage(["*"], () => import("./pages/NotFound").then((m) => m.default));
 
 /** Load a page's chunk as soon as the visitor points at or touches its link, so the click feels instant. */
@@ -122,6 +123,7 @@ export const AppContent = () => (
       <Route path="/real-estate" element={<Realtor />} />
       <Route path="/presale" element={<Presale />} />
       <Route path="/healthcare" element={<Dentist />} />
+      <Route path="/accounting" element={<Accounting />} />
       {/* Permanent redirects from old industry URLs */}
       <Route path="/realtor" element={<Navigate to="/real-estate" replace />} />
       <Route path="/dentist" element={<Navigate to="/healthcare" replace />} />
