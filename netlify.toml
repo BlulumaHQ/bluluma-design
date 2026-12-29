@@ -1,6 +1,11 @@
 # App fallbacks, moved out of public/_redirects because Cloudflare rejects a catch-all there.
 # On Cloudflare the same fallbacks are in worker/index.js.
 [[redirects]]
+  from = "/zh-hant/*"
+  to = "/zh"
+  status = 301
+
+[[redirects]]
   from = "/zh/*"
   to = "/zh.html"
   status = 200

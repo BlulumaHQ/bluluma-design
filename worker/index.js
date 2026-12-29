@@ -11,6 +11,9 @@ export default {
       return contact(request);
     }
     let res = await env.ASSETS.fetch(request);
+    // Old /zh-hant/ addresses without their own rule in public/_redirects.
+    // As a catch-all there, Cloudflare let it win over the specific /zh-hant/ rules.
+    if (res.status === 404 && url.pathname.startsWith("/zh-hant/")) return Response.redirect(url.origin + "/zh", 301);
     if (res.status === 404 && (request.method === "GET" || request.method === "HEAD")) {
       const page = /^\/zh-cn(\/|$)/.test(url.pathname) ? "/zh-cn" : /^\/zh(\/|$)/.test(url.pathname) ? "/zh" : "/";
       res = await env.ASSETS.fetch(new Request(new URL(page, url), request));

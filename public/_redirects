@@ -49,7 +49,6 @@
 /zh-hant/2024/*                 /zh/insights                    301
 /zh-hant/2025/*                 /zh/insights                    301
 /zh-hant                        /zh                             301
-/zh-hant/*                      /zh                             301
 
 # Static pages have no Simplified Chinese version
 /zh-cn/trades/*        /zh/trades/:splat        302
