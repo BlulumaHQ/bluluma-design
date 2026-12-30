@@ -10,6 +10,7 @@ export default {
       globalThis.Netlify = { env: { get: (k) => env[k] } };
       return contact(request);
     }
+    if (url.hostname === "bluluma.com" && url.protocol === "http:") return Response.redirect("https://bluluma.com" + url.pathname + url.search, 301);
     let res = await env.ASSETS.fetch(request);
     // Old /zh-hant/ addresses without their own rule in public/_redirects.
     // As a catch-all there, Cloudflare let it win over the specific /zh-hant/ rules.
