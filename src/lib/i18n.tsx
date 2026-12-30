@@ -31,7 +31,7 @@ const LangContext = createContext<LangContextType>({
 export const useLang = () => useContext(LangContext);
 
 /* ── All translations ── */
-const translations: Record<string, Record<Lang, string>> = {
+export const translations: Record<string, Record<Lang, string>> = {
   ...industryTranslations,
   ...homeTranslations,
   ...aiTeamTranslations,

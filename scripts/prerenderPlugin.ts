@@ -40,6 +40,7 @@ interface Page {
   jsonLd?: object[];
   priority?: number;
   lastmod?: string;
+  ssr?: boolean; // render the React page into the static HTML
 }
 
 const setTag = (html: string, re: RegExp, tag: string) =>
@@ -239,6 +240,39 @@ async function fetchPortfolio(): Promise<FeedRow[]> {
   return (await res.json()) as FeedRow[];
 }
 
+/** Smallest page size in src/pages/Work.tsx (phones), so every page number any screen links to exists. */
+const PORTFOLIO_PER_PAGE = 20;
+
+/** /portfolio/page/N and /portfolio/<category>/page/N, from page 2. Titles match src/pages/Work.tsx. */
+function paginationPages(lang: Lang, base: string, rows: FeedRow[], name?: string): Page[] {
+  const zh = lang === "zh";
+  const pages: Page[] = [];
+  for (let n = 2; n <= Math.ceil(rows.length / PORTFOLIO_PER_PAGE); n++) {
+    const suffix = zh ? `（第 ${n} 頁）` : ` — Page ${n}`;
+    const title = name
+      ? zh ? `${name}網站設計作品${suffix}｜Bluluma` : `${name} Website Design Portfolio${suffix} | Bluluma`
+      : zh ? `作品集${suffix}｜Bluluma` : `Portfolio${suffix} | Bluluma`;
+    const description = name
+      ? zh ? `瀏覽 Bluluma 為${name}產業打造的 ${rows.length} 個網站作品。` : `Browse ${rows.length} ${name} websites designed and built by Bluluma.`
+      : zh ? "依產業瀏覽：客戶網站、我們自己開發經營的產品，以及幾個概念設計。" : "Browse by industry: client websites, products we built and run ourselves, and a few design concepts.";
+    const heading = `${name ? `${name} ${zh ? "作品集" : "Portfolio"}` : zh ? "全部作品集" : "All Portfolio Projects"}${suffix}`;
+    const links = rows
+      .slice((n - 1) * PORTFOLIO_PER_PAGE, n * PORTFOLIO_PER_PAGE)
+      .map((r) => `<li><a href="${localPath(`/portfolio/${r.slug}`, lang)}">${esc(r.title)}</a></li>`)
+      .join("");
+    const chrome = portfolioChrome(lang, heading);
+    pages.push({
+      path: `${base}/page/${n}`,
+      lang,
+      title,
+      description,
+      priority: 0.4,
+      body: `<main>${chrome.crumbs}<h1>${esc(heading)}</h1><p>${esc(description)}</p><ul>${links}</ul>${chrome.cta}</main>`,
+    });
+  }
+  return pages;
+}
+
 /** Breadcrumb and closing band (src/components/SiteFinalCTA.tsx) that portfolio pages show on screen. */
 const portfolioChrome = (lang: Lang, name: string) => {
   const zh = lang === "zh";
@@ -305,7 +339,9 @@ function portfolioPages(rows: FeedRow[]): Page[] {
         ],
       });
     }
+    pages.push(...paginationPages(lang, "/portfolio", rows));
     for (const [slug, c] of cats) {
+      pages.push(...paginationPages(lang, `/portfolio/${slug}`, c.items, zh ? c.zh : c.en));
       const path = `/portfolio/${slug}`;
       const name = zh ? c.zh : c.en;
       const title = zh ? `${name}網站設計作品｜Bluluma` : `${name} Website Design Portfolio | Bluluma`;
@@ -382,10 +418,16 @@ async function createSsrRenderer(root: string) {
     resolve: { alias: { "@": path.resolve(root, "src") } },
     optimizeDeps: { noDiscovery: true, include: [] },
   });
-  const mod = (await server.ssrLoadModule("/src/entry-server.tsx")) as { render: (p: string, v: Variant) => string; ready: () => Promise<unknown> };
+  type Meta = { title: string; description: string };
+  const mod = (await server.ssrLoadModule("/src/entry-server.tsx")) as {
+    render: (p: string, v: Variant) => string;
+    ready: () => Promise<unknown>;
+    detailPages: () => { path: string; en: Meta; zh: Meta }[];
+  };
   await mod.ready();
   return {
     render: mod.render,
+    detailPages: mod.detailPages,
     close: async () => {
       await server.close();
       process.env.NODE_ENV = prevEnv;
@@ -466,15 +508,23 @@ export default function prerenderPlugin(): Plugin {
       } catch (e) {
         config.logger.warn(`bluluma-prerender: portfolio skipped (${(e as Error).message})`);
       }
-      pages.push(...hansPages(pages));
+      let ssr: Awaited<ReturnType<typeof createSsrRenderer>> | undefined;
       try {
-        const ssr = await createSsrRenderer(config.root);
+        ssr = await createSsrRenderer(config.root);
+        for (const d of ssr.detailPages()) {
+          for (const lang of ["en", "zh"] as Lang[]) pages.push({ path: d.path, lang, ...d[lang], body: "", ssr: true });
+        }
+      } catch (e) {
+        config.logger.warn(`bluluma-prerender: SSR unavailable (${(e as Error).message})`);
+      }
+      pages.push(...hansPages(pages));
+      if (ssr) try {
         let rendered = 0;
         for (const p of pages) {
           // Static routes and articles get the whole page as visitors see it; an article
           // keeps its plain h1 + text body if the render fails.
           const isArticle = /^\/insights\/[a-z0-9-]+$/.test(p.path) && articles.some((x) => p.path === `/insights/${x.slug}`);
-          if (!isArticle && (p.body || !seoRoutes.some((r) => r.path === p.path))) continue;
+          if (!isArticle && !p.ssr && (p.body || !seoRoutes.some((r) => r.path === p.path))) continue;
           try {
             const html = cleanSsrHtml(ssr.render(p.path, p.lang));
             p.body = p.lang === "zh-cn" ? hansHtml(html) : html;
@@ -506,8 +556,9 @@ export default function prerenderPlugin(): Plugin {
         fs.writeFileSync(file, renderPage(template, p).replace("</head>", () => `${preloads(p.path)}</head>`));
       }
       fs.writeFileSync(path.join(outDir, "sitemap.xml"), sitemap(pages));
-      // Netlify sets COMMIT_REF; the site check polls this to know the new deploy is live.
-      if (process.env.COMMIT_REF) fs.writeFileSync(path.join(outDir, "build-sha.txt"), process.env.COMMIT_REF);
+      // The site check polls this to know the new deploy is live (Cloudflare Workers Builds; COMMIT_REF on Netlify).
+      const sha = process.env.WORKERS_CI_COMMIT_SHA || process.env.COMMIT_REF;
+      if (sha) fs.writeFileSync(path.join(outDir, "build-sha.txt"), sha);
       config.logger.info(`bluluma-prerender: wrote ${pages.length} pages + sitemap.xml`);
     },
   };

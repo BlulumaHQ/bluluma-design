@@ -30,7 +30,7 @@ interface IndustryData {
   projectSlugs: string[];
 }
 
-const industries: IndustryData[] = [
+export const industries: IndustryData[] = [
   {
     slug: "healthcare-dental",
     nameKey: "ind.healthcare-dental",
