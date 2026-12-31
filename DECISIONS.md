@@ -2,6 +2,7 @@
 
 新的放最上面。格式：`- YYYY-MM-DD：決定內容（為什麼）`。資料來源：roadmap.md、AGENTS.md 與 git commit 訊息。
 
+- 2026-12-31：Insights 新文章「AI made this ad」（/insights/ai-product-video-without-a-camera），附 32 秒 AI 影片和英文字幕。先只上英文，中文版之後補；補之前用 `enOnly` 讓它不出現在 /zh、/zh-cn 的列表、sitemap 和 hreflang。（Sony 核准）
 - 2026-12-31：〈五個品牌〉文章配圖改用 Sony 本人照片（文章用「I」寫，原本的陌生女生會被當成作者）。
 - 2026-12-31：文章區新增〈How I run five brands alone with AI departments〉（中英文），結尾按鈕連到 score.bluluma.com 測驗。Sony 通過內容和配圖後同意發佈。
 - 2026-12-28：（分支預覽，等 Sony 看過才上線）新增 Apps 專區：/portfolio 網站作品後面接 App 區、/apps 依產業篩選、每個 App 一頁。資料在 src/lib/apps.ts，截圖是各 App 示範模式的真實畫面（public/images/apps/）。「看全部」連 apps.bluluma.com，該站建好前不可上線。

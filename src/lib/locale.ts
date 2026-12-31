@@ -11,6 +11,8 @@ export const ZH_PREFIX = "/zh";
 export const ZH_CN_PREFIX = "/zh-cn";
 export const HREFLANG: Record<Variant, string> = { en: "en", zh: "zh-Hant", "zh-cn": "zh-Hans" };
 export const VARIANTS: Variant[] = ["en", "zh", "zh-cn"];
+/** Pages with no Chinese version yet (articles marked enOnly): no zh hreflang. */
+export const EN_ONLY_PATHS = ["/insights/ai-product-video-without-a-camera"];
 
 const under = (pathname: string, prefix: string) => pathname === prefix || pathname.startsWith(`${prefix}/`);
 

@@ -1,6 +1,7 @@
 import { insights as legacyInsights } from "./insights";
 import { HEALTHCARE_PLANS } from "./packagePricing";
 import { fiveBrandsArticle } from "./articleFiveBrands";
+import { productFilmArticle } from "./articleProductFilm";
 
 export type Industry = "Realtor" | "Dentist" | "General";
 
@@ -23,6 +24,10 @@ export interface Article {
   imageAlt?: { en: string; zh: string };
   /** Closing call to action; falls back to the industry default. */
   cta?: { title: string; body: string; href: string; label: string };
+  /** No Chinese version yet: left out of the /zh and /zh-cn lists, pages and hreflang. */
+  enOnly?: boolean;
+  /** Vertical film shown in place of the top image: `${src}-1080.mp4`, `-720.mp4`, `-poster.webp`. */
+  video?: { src: string; captions: string; label: string; note: string; uploadDate: string; duration: string };
 }
 
 /** Clinic plan prices, always read from packagePricing (never hardcoded). */
@@ -278,6 +283,7 @@ export const articles: Article[] = [
   ...realtorArticles,
   ...dentistArticles,
   fiveBrandsArticle,
+  productFilmArticle,
   ...legacyAsArticles,
 ];
 

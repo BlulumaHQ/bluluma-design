@@ -48,6 +48,15 @@ const InsightDetail = () => {
     );
   }
 
+  if (zh && article.enOnly) {
+    return (
+      <div className="section-container section-padding">
+        <h1 className="text-2xl font-bold">這篇文章的中文版還在準備</h1>
+        <a href={`/insights/${article.slug}`} className="text-primary mt-4 inline-block text-sm">先看英文版 →</a>
+      </div>
+    );
+  }
+
   const heroImage = insightImages[article.slug] ?? article.featuredImage;
   const inlineImages = insightInlineImages[article.slug] || [];
   const paragraphs = article.content.split(/\n{2,}/).filter(Boolean);
@@ -67,7 +76,17 @@ const InsightDetail = () => {
     <div className="home-page industry-theme in-page">
       <LightHero title={article.heroTitle ?? article.title} sub={article.excerpt} crumb={<p className="in-crumb"><Link to="/insights">{tx("Insights", "文章")}</Link> / {L(article.category)} / {formatDate(article.date, lang)}</p>} />
       <article className="site-container in-article">
-        {heroImage && <img className="in-article-top" src={heroImage} alt={article.imageAlt?.[lang] ?? ""} width={1600} height={1200} />}
+        {article.video && (
+          <figure className="in-article-film">
+            <video controls playsInline preload="none" poster={`${article.video.src}-poster.webp`} width={1080} height={1920} aria-label={article.video.label}>
+              <source src={`${article.video.src}-1080.mp4`} type="video/mp4" media="(min-width: 768px)" />
+              <source src={`${article.video.src}-720.mp4`} type="video/mp4" />
+              <track kind="subtitles" src={article.video.captions} srcLang="en" label="English" default />
+            </video>
+            <figcaption>{article.video.note}</figcaption>
+          </figure>
+        )}
+        {heroImage && !article.video && <img className="in-article-top" src={heroImage} alt={article.imageAlt?.[lang] ?? ""} width={1600} height={1200} />}
         <div className="in-article-body">
           {paragraphs.map((p, i) => {
             const trimmed = p.trim();

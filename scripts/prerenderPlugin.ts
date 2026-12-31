@@ -40,6 +40,7 @@ interface Page {
   jsonLd?: object[];
   priority?: number;
   lastmod?: string;
+  enOnly?: boolean; // no Chinese twin: no zh hreflang
   ssr?: boolean; // render the React page into the static HTML
 }
 
@@ -67,8 +68,10 @@ function renderPage(template: string, p: Page) {
   }
   const alternates = [
     `<link rel="alternate" hreflang="${HREFLANG.en}" href="${abs(p.path, "en")}" />`,
-    `<link rel="alternate" hreflang="${HREFLANG.zh}" href="${abs(p.path, "zh")}" />`,
-    `<link rel="alternate" hreflang="${HREFLANG["zh-cn"]}" href="${abs(p.path, "zh-cn")}" />`,
+    ...(p.enOnly ? [] : [
+      `<link rel="alternate" hreflang="${HREFLANG.zh}" href="${abs(p.path, "zh")}" />`,
+      `<link rel="alternate" hreflang="${HREFLANG["zh-cn"]}" href="${abs(p.path, "zh-cn")}" />`,
+    ]),
     `<link rel="alternate" hreflang="x-default" href="${abs(p.path, "en")}" />`,
     `<meta property="og:locale" content="${p.lang === "zh-cn" ? "zh_CN" : p.lang === "zh" ? "zh_TW" : "en_CA"}" />`,
   ].join("\n    ");
@@ -120,6 +123,7 @@ function collectPages(assetImage: (slug: string) => string | undefined): Page[] 
       pages.push({ path: r.path, lang, title: m.title, description: m.description, body: "", lastmod: r.updated, ...(r.path === "/" ? { jsonLd: [introFilm(lang)] } : {}) });
     }
     for (const raw of articles) {
+      if (lang === "zh" && raw.enOnly) continue;
       const a = localizeArticle(raw, lang);
       const path = `/insights/${a.slug}`;
       const image = assetImage(a.slug);
@@ -130,6 +134,7 @@ function collectPages(assetImage: (slug: string) => string | undefined): Page[] 
         description: a.metaDescription,
         image,
         lastmod: a.date,
+        enOnly: a.enOnly,
         jsonLd: [
           {
             "@type": "BlogPosting",
@@ -143,6 +148,17 @@ function collectPages(assetImage: (slug: string) => string | undefined): Page[] 
             author: { "@id": `${SITE}/#organization` },
             publisher: { "@id": `${SITE}/#organization` },
           },
+          ...(a.video ? [{
+            "@type": "VideoObject",
+            name: a.video.label,
+            description: a.metaDescription,
+            thumbnailUrl: [`${SITE}${a.video.src}-poster.webp`],
+            contentUrl: `${SITE}${a.video.src}-1080.mp4`,
+            uploadDate: a.video.uploadDate,
+            duration: a.video.duration,
+            inLanguage: "zh-Hant",
+            publisher: { "@id": `${SITE}/#organization` },
+          }] : []),
           crumbs(lang, [
             { name: lang === "zh" ? "首頁" : "Home", path: "/" },
             { name: lang === "zh" ? "文章" : "Insights", path: "/insights" },
@@ -192,8 +208,8 @@ function sitemap(pages: Page[]) {
       "  <url>",
       `    <loc>${abs(p.path, p.lang)}</loc>`,
       `    <xhtml:link rel="alternate" hreflang="${HREFLANG.en}" href="${abs(p.path, "en")}"/>`,
-      `    <xhtml:link rel="alternate" hreflang="${HREFLANG.zh}" href="${abs(p.path, "zh")}"/>`,
-      `    <xhtml:link rel="alternate" hreflang="${HREFLANG["zh-cn"]}" href="${abs(p.path, "zh-cn")}"/>`,
+      p.enOnly ? "" : `    <xhtml:link rel="alternate" hreflang="${HREFLANG.zh}" href="${abs(p.path, "zh")}"/>`,
+      p.enOnly ? "" : `    <xhtml:link rel="alternate" hreflang="${HREFLANG["zh-cn"]}" href="${abs(p.path, "zh-cn")}"/>`,
       `    <xhtml:link rel="alternate" hreflang="x-default" href="${abs(p.path, "en")}"/>`,
       lastmod ? `    <lastmod>${lastmod}</lastmod>` : "",
       `    <priority>${priority.toFixed(1)}</priority>`,

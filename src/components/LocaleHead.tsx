@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 import { useLang } from "@/lib/i18n";
-import { HREFLANG, absoluteUrl, toHans } from "@/lib/locale";
+import { EN_ONLY_PATHS, HREFLANG, absoluteUrl, toHans } from "@/lib/locale";
 import { routeMetaFor } from "@/lib/seoRoutes";
 
 const PLATFORM_HOST = /(^|\.)(lovable\.app|workers\.dev|pages\.dev|netlify\.app)$/i;
@@ -44,11 +44,14 @@ export default function LocaleHead() {
   useEffect(() => {
     const path = CANONICAL_ALIASES[pathname] ?? pathname;
     const self = absoluteUrl(path, variant);
-    if (!onPlatformHost()) setMetaContent("name", "robots", NOINDEX.has(pathname) ? "noindex, follow" : "index, follow, max-image-preview:large");
+    if (!onPlatformHost()) setMetaContent("name", "robots", NOINDEX.has(pathname) || (lang === "zh" && EN_ONLY_PATHS.includes(path)) ? "noindex, follow" : "index, follow, max-image-preview:large");
     setLink('link[rel="canonical"]', { rel: "canonical", href: self });
     setLink('link[rel="alternate"][hreflang="en"]', { rel: "alternate", hreflang: HREFLANG.en, href: absoluteUrl(path, "en") });
-    setLink(`link[rel="alternate"][hreflang="${HREFLANG.zh}"]`, { rel: "alternate", hreflang: HREFLANG.zh, href: absoluteUrl(path, "zh") });
-    setLink(`link[rel="alternate"][hreflang="${HREFLANG["zh-cn"]}"]`, { rel: "alternate", hreflang: HREFLANG["zh-cn"], href: absoluteUrl(path, "zh-cn") });
+    for (const v of ["zh", "zh-cn"] as const) {
+      const sel = `link[rel="alternate"][hreflang="${HREFLANG[v]}"]`;
+      if (EN_ONLY_PATHS.includes(path)) document.head.querySelector(sel)?.remove();
+      else setLink(sel, { rel: "alternate", hreflang: HREFLANG[v], href: absoluteUrl(path, v) });
+    }
     setLink('link[rel="alternate"][hreflang="x-default"]', { rel: "alternate", hreflang: "x-default", href: absoluteUrl(path, "en") });
     let og = document.head.querySelector<HTMLMetaElement>('meta[property="og:url"]');
     if (!og) {

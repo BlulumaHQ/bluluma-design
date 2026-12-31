@@ -48,6 +48,7 @@ const Insights = () => {
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
     return articles
+      .filter((a) => !(zh && a.enOnly))
       .map((a) => localizeArticle(a, lang))
       .filter((a) => (lockedIndustry ? a.industry === lockedIndustry : true))
       .filter((a) => (industry && !lockedIndustry ? a.industry === industry : true))
@@ -62,7 +63,7 @@ const Insights = () => {
       )
       .slice()
       .sort((a, b) => (a.date < b.date ? 1 : -1));
-  }, [search, category, industry, lockedIndustry, lang]);
+  }, [search, category, industry, lockedIndustry, lang, zh]);
 
   const heroTitle = zh
     ? lockedIndustry
@@ -99,7 +100,7 @@ const Insights = () => {
         <input type="search" value={search} onChange={(e) => setSearch(e.target.value)} aria-label={tx("Search insights", "搜尋文章")} placeholder={tx("Search insights…", "搜尋文章…")} />
         <div role="group" aria-label={tx("Category", "分類")}>
           {chip(category === null, tx("All", "全部"), () => setCategory(null))}
-          {allCategories.map((c) => chip(category === c, L(c), () => setCategory(category === c ? null : c)))}
+          {allCategories.filter((c) => articles.some((a) => a.category === c && !(zh && a.enOnly))).map((c) => chip(category === c, L(c), () => setCategory(category === c ? null : c)))}
         </div>
         {!lockedIndustry && (
           <select value={industry ?? ""} onChange={(e) => setIndustry((e.target.value || null) as Industry | null)} aria-label={tx("Industry", "產業")}>
