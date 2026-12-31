@@ -15,9 +15,10 @@ const formatDate = (iso: string, lang: "en" | "zh" = "en") =>
     timeZone: "UTC",
   });
 
-/** Article text may carry internal links written as [anchor text](/path). */
+/** Article text may carry internal links written as [anchor text](/path) and **bold** text. */
 const withLinks = (text: string): ReactNode[] =>
-  text.split(/(\[[^\]]+\]\(\/[^)\s]*\))/).map((part, i) => {
+  text.split(/(\[[^\]]+\]\(\/[^)\s]*\)|\*\*[^*]+\*\*)/).map((part, i) => {
+    if (part.startsWith("**") && part.endsWith("**") && part.length > 4) return <strong key={i}>{part.slice(2, -2)}</strong>;
     const m = part.match(/^\[([^\]]+)\]\((\/[^)\s]*)\)$/);
     return m ? <Link key={i} to={m[2]} className="text-primary underline underline-offset-4">{m[1]}</Link> : part;
   });
@@ -64,9 +65,9 @@ const InsightDetail = () => {
 
   return (
     <div className="home-page industry-theme in-page">
-      <LightHero title={article.title} sub={article.excerpt} crumb={<p className="in-crumb"><Link to="/insights">{tx("Insights", "文章")}</Link> / {L(article.category)} / {formatDate(article.date, lang)}</p>} />
+      <LightHero title={article.heroTitle ?? article.title} sub={article.excerpt} crumb={<p className="in-crumb"><Link to="/insights">{tx("Insights", "文章")}</Link> / {L(article.category)} / {formatDate(article.date, lang)}</p>} />
       <article className="site-container in-article">
-        {heroImage && <img className="in-article-top" src={heroImage} alt="" width={1600} height={1200} />}
+        {heroImage && <img className="in-article-top" src={heroImage} alt={article.imageAlt?.[lang] ?? ""} width={1600} height={1200} />}
         <div className="in-article-body">
           {paragraphs.map((p, i) => {
             const trimmed = p.trim();
@@ -76,6 +77,8 @@ const InsightDetail = () => {
               <Fragment key={i}>
                 {lines.every((l) => l.trim().startsWith("-"))
                   ? <ul>{lines.map((l, j) => <li key={j}>{withLinks(l.trim().replace(/^-\s*/, ""))}</li>)}</ul>
+                  : lines.every((l) => /^\d+\. /.test(l.trim()))
+                    ? <ol>{lines.map((l, j) => <li key={j}>{withLinks(l.trim().replace(/^\d+\.\s*/, ""))}</li>)}</ol>
                   : isHeading(trimmed, i) ? <h2>{trimmed}</h2> : <p>{withLinks(trimmed)}</p>}
                 {pic && <img src={pic} alt="" loading="lazy" />}
               </Fragment>
@@ -99,7 +102,7 @@ const InsightDetail = () => {
           )}
         </div>
       </article>
-      <FinalBand {...cta} />
+      <FinalBand {...(article.cta ?? cta)} />
     </div>
   );
 };

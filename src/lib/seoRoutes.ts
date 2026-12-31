@@ -297,7 +297,7 @@ export const seoRoutes: RouteMeta[] = [
   {
     path: "/insights",
     priority: 0.7,
-    updated: "2026-12-24",
+    updated: "2026-12-31",
     en: {
       title: "Insights | Bluluma",
       description: "Insights for Vancouver clinics, Realtors and small businesses: website costs, AI follow-up, SEO and AI search, and lead generation.",

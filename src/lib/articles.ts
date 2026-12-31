@@ -1,5 +1,6 @@
 import { insights as legacyInsights } from "./insights";
 import { HEALTHCARE_PLANS } from "./packagePricing";
+import { fiveBrandsArticle } from "./articleFiveBrands";
 
 export type Industry = "Realtor" | "Dentist" | "General";
 
@@ -17,6 +18,11 @@ export interface Article {
   metaDescription: string;
   /** Visible FAQ under the article (also read back into FAQPage schema at build time). */
   faq?: { q: string; a: string }[];
+  /** Title with break points (zero-width spaces) for the big page heading. */
+  heroTitle?: string;
+  imageAlt?: { en: string; zh: string };
+  /** Closing call to action; falls back to the industry default. */
+  cta?: { title: string; body: string; href: string; label: string };
 }
 
 /** Clinic plan prices, always read from packagePricing (never hardcoded). */
@@ -271,6 +277,7 @@ const legacyAsArticles: Article[] = legacyInsights.map((i) => {
 export const articles: Article[] = [
   ...realtorArticles,
   ...dentistArticles,
+  fiveBrandsArticle,
   ...legacyAsArticles,
 ];
 
@@ -295,18 +302,21 @@ export const getLatestByIndustry = (industry: Industry, n = 3) =>
     .slice(0, n);
 
 import { articlesZh } from "./articlesZh";
+import { fiveBrandsZh } from "./articleFiveBrands";
 
 /** Return the article with Chinese copy swapped in when lang is "zh". */
 export const localizeArticle = (a: Article, lang: "en" | "zh"): Article => {
-  const zh = lang === "zh" ? articlesZh[a.slug] : undefined;
+  const zh = lang === "zh" ? articlesZh[a.slug] ?? fiveBrandsZh[a.slug] : undefined;
   if (!zh) return a;
   return {
     ...a,
     title: zh.title,
+    heroTitle: zh.heroTitle,
     excerpt: zh.excerpt,
     content: zh.content.join("\n\n"),
     seoTitle: zh.seoTitle,
     metaDescription: zh.metaDescription,
     faq: zh.faq ?? a.faq,
+    cta: zh.cta ?? a.cta,
   };
 };

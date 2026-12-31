@@ -6,11 +6,13 @@ import { HEALTHCARE_PLANS } from "./packagePricing";
 
 export interface ArticleZh {
   title: string;
+  heroTitle?: string;
   excerpt: string;
   content: string[];
   seoTitle: string;
   metaDescription: string;
   faq?: { q: string; a: string }[];
+  cta?: { title: string; body: string; href: string; label: string };
 }
 
 /** Clinic plan prices, always read from packagePricing (never hardcoded). */
@@ -28,6 +30,8 @@ export const labelZh: Record<string, string> = {
   "Website Design": "網站設計",
   "AI Automation": "AI 自動化",
   AEO: "AEO",
+  "One-Person Company": "一人公司",
+  "Small Business": "小型企業",
   "Web Platforms": "網站平台",
   "Brand Systems": "品牌系統",
   "Conversion & UX": "轉換與 UX",

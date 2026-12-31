@@ -82,6 +82,7 @@ const linkify = (escaped: string) => escaped.replace(/\[([^\]]+)\]\((\/[^)\s]*)\
 
 function articleBody(content: string) {
   return content
+    .replace(/\*\*/g, "")
     .split(/\n{2,}/)
     .map((para) => {
       const lines = para.trim().split("\n");
