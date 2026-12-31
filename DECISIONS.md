@@ -4,7 +4,7 @@
 
 - 2026-12-31：AI 影片文章寫明各 AI 分工（ChatGPT 畫圖、Muse 初稿影片、Claude 3D 和剪輯、ElevenLabs 聲音）。不寫實作 know-how，「自己試試看」段落已拿掉。（Sony 決定）
 - 2026-12-31：worker 對 /video/*.mp4 回應分段讀取（206），iPhone Safari 播影片和拖動時間軸都需要；首頁品牌影片一起修好。
-- 2026-12-31：Insights 新文章「AI made this ad」（/insights/ai-product-video-without-a-camera），附 32 秒 AI 影片（英文旁白、中文大字；英文頁用加了小英文的 -en 版，中文頁之後用原版，都不加系統字幕）。先只上英文，中文版之後補；補之前用 `enOnly` 讓它不出現在 /zh、/zh-cn 的列表、sitemap 和 hreflang。（Sony 核准）
+- 2026-12-31：Insights 新文章「AI made this ad」（/insights/ai-product-video-without-a-camera），附 32 秒 AI 影片（英文旁白、中文大字；英文頁用加了小英文的 -en 版，中文頁之後用原版，都不加系統字幕）。同一天補上中文版（繁體，簡體自動轉）。只有英文的文章可以用 `enOnly` 加 `EN_ONLY_PATHS` 先擋住中文頁。（Sony 核准）
 - 2026-12-31：〈五個品牌〉文章配圖改用 Sony 本人照片（文章用「I」寫，原本的陌生女生會被當成作者）。
 - 2026-12-31：文章區新增〈How I run five brands alone with AI departments〉（中英文），結尾按鈕連到 score.bluluma.com 測驗。Sony 通過內容和配圖後同意發佈。
 - 2026-12-28：（分支預覽，等 Sony 看過才上線）新增 Apps 專區：/portfolio 網站作品後面接 App 區、/apps 依產業篩選、每個 App 一頁。資料在 src/lib/apps.ts，截圖是各 App 示範模式的真實畫面（public/images/apps/）。「看全部」連 apps.bluluma.com，該站建好前不可上線。

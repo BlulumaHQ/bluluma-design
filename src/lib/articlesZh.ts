@@ -13,6 +13,8 @@ export interface ArticleZh {
   metaDescription: string;
   faq?: { q: string; a: string }[];
   cta?: { title: string; body: string; href: string; label: string };
+  /** Chinese page can show its own cut of the film. */
+  video?: { src: string; label: string; note: string };
 }
 
 /** Clinic plan prices, always read from packagePricing (never hardcoded). */
@@ -27,6 +29,7 @@ export const labelZh: Record<string, string> = {
   General: "綜合",
   // categories
   Conversion: "轉換率",
+  Video: "影片",
   "Website Design": "網站設計",
   "AI Automation": "AI 自動化",
   AEO: "AEO",

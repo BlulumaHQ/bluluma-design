@@ -1,7 +1,7 @@
 import { insights as legacyInsights } from "./insights";
 import { HEALTHCARE_PLANS } from "./packagePricing";
 import { fiveBrandsArticle } from "./articleFiveBrands";
-import { productFilmArticle } from "./articleProductFilm";
+import { productFilmArticle, productFilmZh } from "./articleProductFilm";
 
 export type Industry = "Realtor" | "Dentist" | "General";
 
@@ -312,7 +312,7 @@ import { fiveBrandsZh } from "./articleFiveBrands";
 
 /** Return the article with Chinese copy swapped in when lang is "zh". */
 export const localizeArticle = (a: Article, lang: "en" | "zh"): Article => {
-  const zh = lang === "zh" ? articlesZh[a.slug] ?? fiveBrandsZh[a.slug] : undefined;
+  const zh = lang === "zh" ? articlesZh[a.slug] ?? fiveBrandsZh[a.slug] ?? productFilmZh[a.slug] : undefined;
   if (!zh) return a;
   return {
     ...a,
@@ -324,5 +324,6 @@ export const localizeArticle = (a: Article, lang: "en" | "zh"): Article => {
     metaDescription: zh.metaDescription,
     faq: zh.faq ?? a.faq,
     cta: zh.cta ?? a.cta,
+    video: a.video && { ...a.video, ...zh.video },
   };
 };

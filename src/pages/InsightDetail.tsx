@@ -120,7 +120,8 @@ const InsightDetail = () => {
           )}
         </div>
       </article>
-      <FinalBand {...(article.cta ?? cta)} />
+      {/* Site paths go through the router so /zh and /zh-cn keep their language. */}
+      <FinalBand {...(article.cta ? { ...article.cta, to: article.cta.href.startsWith("/") ? article.cta.href : undefined } : cta)} />
     </div>
   );
 };
