@@ -2,7 +2,8 @@
 // so it stays off /zh and /zh-cn (enOnly) until then.
 import type { Article } from "./articles";
 
-const V = "/video/bluluma-ai-product-film";
+/** Cut with small English lines under the Chinese captions. The Chinese page will use "/video/bluluma-ai-product-film" (no English lines). */
+const V = "/video/bluluma-ai-product-film-en";
 
 export const productFilmArticle: Article = {
   title: "AI made this ad. Taste decided what stayed.",
@@ -16,7 +17,7 @@ export const productFilmArticle: Article = {
   video: {
     src: V,
     label: "32-second AI-made product film of the Bluluma business card",
-    note: "32 seconds, made with AI. English voice, Chinese captions.",
+    note: "32 seconds, made with AI. English voice, Chinese and English captions.",
     uploadDate: "2026-12-31T12:50:00-08:00",
     duration: "PT32S",
   },
