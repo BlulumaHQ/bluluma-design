@@ -11,7 +11,7 @@ export const fiveBrandsArticle: Article = {
   category: "AI Automation",
   industry: "General",
   tags: ["AI Automation", "One-Person Company", "Small Business"],
-  imageAlt: { en: "A small business owner switching off her desk lamp at the end of the day", zh: "下班前關掉桌燈的小公司老闆" },
+  imageAlt: { en: "Sony Lin, founder of Bluluma, in a Bluluma polo shirt", zh: "Bluluma 創辦人 Sony Lin，穿著 Bluluma polo 衫" },
   excerpt: "A one-person company with 12 AI departments: what each one does, what went wrong, and the three rules that made it dependable.",
   seoTitle: "How I Run Five Brands Alone With AI Departments | Bluluma",
   metaDescription: "A one-person company with 12 AI departments: what each one does, what went wrong, and the three rules that made it dependable.",

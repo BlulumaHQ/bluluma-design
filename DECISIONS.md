@@ -2,6 +2,7 @@
 
 新的放最上面。格式：`- YYYY-MM-DD：決定內容（為什麼）`。資料來源：roadmap.md、AGENTS.md 與 git commit 訊息。
 
+- 2026-12-31：〈五個品牌〉文章配圖改用 Sony 本人照片（文章用「I」寫，原本的陌生女生會被當成作者）。
 - 2026-12-31：文章區新增〈How I run five brands alone with AI departments〉（中英文），結尾按鈕連到 score.bluluma.com 測驗。Sony 通過內容和配圖後同意發佈。
 - 2026-12-28：（分支預覽，等 Sony 看過才上線）新增 Apps 專區：/portfolio 網站作品後面接 App 區、/apps 依產業篩選、每個 App 一頁。資料在 src/lib/apps.ts，截圖是各 App 示範模式的真實畫面（public/images/apps/）。「看全部」連 apps.bluluma.com，該站建好前不可上線。
 - 2026-12-24：三個表單加 Turnstile（只驗證送出，不擋爬蟲；密鑰在 Cloudflare Worker `human-check`）；可疑的送出不進 n8n、不自動回信，改寄「疑似垃圾」信。
