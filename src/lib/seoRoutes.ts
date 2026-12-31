@@ -15,9 +15,9 @@ export const seoRoutes: RouteMeta[] = [
   {
     path: "/",
     priority: 1.0,
-    updated: "2026-12-24",
+    updated: "2026-12-31",
     en: {
-      title: "AI Business Systems — Run Your Business Like a Team of Thirty | Bluluma",
+      title: "AI Business Systems for Small Business Vancouver | Bluluma",
       description: "AI business systems in Vancouver: calls answered, leads followed up, marketing done. Plus websites for clinics, Realtors and pre-sale developers.",
     },
     zh: {
@@ -67,10 +67,10 @@ export const seoRoutes: RouteMeta[] = [
   {
     path: "/accounting",
     priority: 0.9,
-    updated: "2026-12-07",
+    updated: "2026-12-31",
     en: {
-      title: "AI Automation for Accounting Firms: Document Chasing & Bilingual Replies | Bluluma",
-      description: "Automatic document chasing, receipt capture, bilingual AI email drafts and deadline reminders, set up in your own accounts. Free guide: 5 AI tools for accounting firms.",
+      title: "AI Automation for Accounting Firms in Vancouver | Bluluma",
+      description: "AI for Vancouver accounting firms: automatic document chasing, receipt capture, bilingual email drafts and deadline reminders, set up in your own accounts.",
     },
     zh: {
       title: "會計事務所 AI 自動化：自動催件、中英回信草稿｜Bluluma",
