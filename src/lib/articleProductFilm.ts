@@ -48,7 +48,7 @@ export const productFilmArticle: Article = {
 export const productFilmZh: Record<string, ArticleZh> = {
   [productFilmArticle.slug]: {
     title: "這支廣告是 AI 做的，留下什麼是人決定的",
-    heroTitle: "這支廣告是\u00a0AI\u00a0做的，\u200b留下什麼\u200b是人決定的",
+    heroTitle: "這支廣告是 AI\u00a0做的，\u200b留下什麼\u200b是人決定的",
     excerpt: "沒有相機，沒有劇組，沒有剪接師。32 秒的產品影片，哪個 AI 負責什麼，還有哪些事一定要人來決定。",
     seoTitle: "AI 產品影片：一支沒有相機的廣告｜Bluluma",
     metaDescription: "ChatGPT、Muse、Claude、ElevenLabs 怎麼分工做出一支 32 秒的產品影片，還有哪些事一定要人來決定。想拍你的產品，看看我們需要什麼。",
