@@ -2,6 +2,7 @@
 
 新的放最上面。格式：`- YYYY-MM-DD：決定內容（為什麼）`。資料來源：roadmap.md、AGENTS.md 與 git commit 訊息。
 
+- 2026-12-31：AI 影片文章寫明各 AI 分工（ChatGPT 畫圖、Muse 初稿影片、Claude 3D 和剪輯、ElevenLabs 聲音），並加「自己試試看」建議。（Sony 要求）
 - 2026-12-31：worker 對 /video/*.mp4 回應分段讀取（206），iPhone Safari 播影片和拖動時間軸都需要；首頁品牌影片一起修好。
 - 2026-12-31：Insights 新文章「AI made this ad」（/insights/ai-product-video-without-a-camera），附 32 秒 AI 影片（英文旁白、中文大字；英文頁用加了小英文的 -en 版，中文頁之後用原版，都不加系統字幕）。先只上英文，中文版之後補；補之前用 `enOnly` 讓它不出現在 /zh、/zh-cn 的列表、sitemap 和 hreflang。（Sony 核准）
 - 2026-12-31：〈五個品牌〉文章配圖改用 Sony 本人照片（文章用「I」寫，原本的陌生女生會被當成作者）。
