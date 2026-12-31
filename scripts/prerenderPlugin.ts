@@ -156,7 +156,7 @@ function collectPages(assetImage: (slug: string) => string | undefined): Page[] 
             contentUrl: `${SITE}${a.video.src}-1080.mp4`,
             uploadDate: a.video.uploadDate,
             duration: a.video.duration,
-            inLanguage: "zh-Hant",
+            inLanguage: "en",
             publisher: { "@id": `${SITE}/#organization` },
           }] : []),
           crumbs(lang, [

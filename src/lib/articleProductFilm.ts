@@ -15,9 +15,8 @@ export const productFilmArticle: Article = {
   imageAlt: { en: "Black Bluluma business card with foil logo, gold edge and hexagon window, from an AI-made product film", zh: "" },
   video: {
     src: V,
-    captions: `${V}-en.vtt`,
     label: "32-second AI-made product film of the Bluluma business card",
-    note: "32 seconds, made with AI. The voice and on-screen text are Chinese, with English subtitles.",
+    note: "32 seconds, made with AI. English voice, Chinese captions.",
     uploadDate: "2026-12-31T12:50:00-08:00",
     duration: "PT32S",
   },

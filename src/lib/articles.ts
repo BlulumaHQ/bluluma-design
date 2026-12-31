@@ -27,7 +27,7 @@ export interface Article {
   /** No Chinese version yet: left out of the /zh and /zh-cn lists, pages and hreflang. */
   enOnly?: boolean;
   /** Vertical film shown in place of the top image: `${src}-1080.mp4`, `-720.mp4`, `-poster.webp`. */
-  video?: { src: string; captions: string; label: string; note: string; uploadDate: string; duration: string };
+  video?: { src: string; label: string; note: string; uploadDate: string; duration: string };
 }
 
 /** Clinic plan prices, always read from packagePricing (never hardcoded). */

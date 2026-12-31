@@ -81,7 +81,6 @@ const InsightDetail = () => {
             <video controls playsInline preload="none" poster={`${article.video.src}-poster.webp`} width={1080} height={1920} aria-label={article.video.label}>
               <source src={`${article.video.src}-1080.mp4`} type="video/mp4" media="(min-width: 768px)" />
               <source src={`${article.video.src}-720.mp4`} type="video/mp4" />
-              <track kind="subtitles" src={article.video.captions} srcLang="en" label="English" default />
             </video>
             <figcaption>{article.video.note}</figcaption>
           </figure>
