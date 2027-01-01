@@ -5,18 +5,18 @@ import type { ArticleZh } from "./articlesZh";
 const slug = "run-five-brands-with-ai-departments";
 
 export const fiveBrandsArticle: Article = {
-  title: "How I run five brands alone with AI departments",
+  title: "How we run five brands with 12 AI departments",
   slug,
   date: "2026-12-31",
   category: "AI Automation",
   industry: "General",
-  tags: ["AI Automation", "One-Person Company", "Small Business"],
+  tags: ["AI Automation", "Small Business"],
   imageAlt: { en: "Sony Lin, founder of Bluluma, in a Bluluma polo shirt", zh: "Bluluma 創辦人 Sony Lin，穿著 Bluluma polo 衫" },
-  excerpt: "A one-person company with 12 AI departments: what each one does, what went wrong, and the three rules that made it dependable.",
-  seoTitle: "How I Run Five Brands Alone With AI Departments | Bluluma",
-  metaDescription: "A one-person company with 12 AI departments: what each one does, what went wrong, and the three rules that made it dependable.",
+  excerpt: "Five brands, 12 AI departments: what each one does, what went wrong, and the three rules that made it dependable.",
+  seoTitle: "How We Run Five Brands With 12 AI Departments | Bluluma",
+  metaDescription: "Five brands, 12 AI departments: what each one does, what went wrong, and the three rules that made it dependable.",
   content: [
-  "I have five brands and no employees. What I do have is a list of 12 departments, each with one job, a schedule, and a rule about when it is allowed to interrupt me.",
+  "Bluluma is one of five brands we run. Behind them is a list of 12 AI departments, each with one job, a schedule, and a rule about when it is allowed to interrupt me, the founder.",
   "If you run your business alone, you probably know the feeling this was built for. You finish a day of client work, open your inbox at 9 p.m., and find an enquiry from that morning. By then the customer has already heard back from someone else.",
   "What a department does",
   "I don't open a chat window and think of something to ask. Each department has a written duty and something it must hand in.",
@@ -36,13 +36,13 @@ export const fiveBrandsArticle: Article = {
 
 export const fiveBrandsZh: Record<string, ArticleZh> = {
   [slug]: {
-    title: "我怎麼靠 AI 部門一個人經營五個品牌",
-    heroTitle: "我怎麼靠\u00a0AI\u00a0部門\u200b一個人經營\u200b五個品牌",
-    excerpt: "一個人的公司，後面有 12 個 AI 部門。每個部門做什麼、出過什麼錯，還有讓它變可靠的三條規則。",
-    seoTitle: "我怎麼靠 AI 部門一個人經營五個品牌｜Bluluma",
-    metaDescription: "一個人的公司，後面有 12 個 AI 部門。每個部門做什麼、出過什麼錯，還有讓它變可靠的三條規則。",
+    title: "我們怎麼用 12 個 AI 部門經營五個品牌",
+    heroTitle: "我們怎麼用\u200b12\u00a0個\u00a0AI\u00a0部門\u200b經營五個品牌",
+    excerpt: "五個品牌，後面有 12 個 AI 部門。每個部門做什麼、出過什麼錯，還有讓它變可靠的三條規則。",
+    seoTitle: "我們怎麼用 12 個 AI 部門經營五個品牌｜Bluluma",
+    metaDescription: "五個品牌，後面有 12 個 AI 部門。每個部門做什麼、出過什麼錯，還有讓它變可靠的三條規則。",
     content: [
-  "我有五個品牌，沒有員工。我有的是 12 個部門，每個部門只管一件事，有自己的時間表，也有一條規定：什麼情況才可以來找我。",
+  "Bluluma 是我們經營的五個品牌之一。後面有 12 個 AI 部門，每個部門只管一件事，有自己的時間表，也有一條規定：什麼情況才可以來找我這個創辦人。",
   "如果你也是一個人開公司，這個畫面你應該很熟：忙完一天的客人，晚上九點打開信箱，才看到早上有人來詢問。等你回信，對方已經跟別人談好了。",
   "一個部門在做什麼",
   "我不是打開對話視窗，再想今天要問什麼。每個部門都有寫好的職責，也有一定要交的東西。",

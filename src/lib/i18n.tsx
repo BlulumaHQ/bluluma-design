@@ -460,7 +460,7 @@ export const translations: Record<string, Record<Lang, string>> = {
   "process.s5.title": { en: "Keep improving it", zh: "持續改進" },
   "process.s5.desc": { en: "We watch how it performs and fix what holds it back.", zh: "我們看實際成效，把卡住的地方修好。" },
   "process.cta.title": { en: "Ready to start? Tell us how your day runs.", zh: "準備好了嗎？說說你每天怎麼工作。" },
-  "process.cta.sub": { en: "A free 30-minute call with Sony. He replies within 1 business day.", zh: "跟 Sony 免費聊 30 分鐘，1 個工作天內回覆。" },
+  "process.cta.sub": { en: "A free 30-minute call. We reply within 1 business day.", zh: "免費聊 30 分鐘，我們 1 個工作天內回覆。" },
 
   // Pricing page
   "pricing.label": { en: "Investment", zh: "投資方案" },
@@ -502,7 +502,7 @@ export const translations: Record<string, Record<Lang, string>> = {
   "agency.p2": { en: "Good design is clear before it is clever. We plan the structure first, then the look, and we build things a small team can keep running.", zh: "好設計要先清楚，再談巧思。我們先規劃架構，再做風格，做出來的東西小團隊也能長期用下去。" },
   "agency.p3": { en: "We specialize in three industries — healthcare clinics, Realtors and pre-sale developers — and take on selected projects beyond them. Every project starts with understanding the business, its audience, and its goals.", zh: "我們專精三大產業：醫療診所、房仲與預售建案開發商，也接受精選的其他專案。\n每一個專案都從深入了解企業本身開始，包含品牌定位、目標客群與營運目標。" },
   "agency.work-with-us": { en: "Work with us.", zh: "一起合作。" },
-  "agency.work-with-us-sub": { en: "Tell us how your business runs. Sony replies within 1 business day.", zh: "告訴我們你的公司怎麼運作，Sony 會在 1 個工作天內回覆。" },
+  "agency.work-with-us-sub": { en: "Tell us how your business runs. We reply within 1 business day.", zh: "告訴我們你的公司怎麼運作，我們會在 1 個工作天內回覆。" },
   "agency.focus": { en: "Focus", zh: "核心領域" },
   "agency.focus.value": { en: "Healthcare · Realtors · Pre-sale", zh: "醫療診所 · 房仲 · 預售建案" },
   "agency.location": { en: "Location", zh: "地點" },

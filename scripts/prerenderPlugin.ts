@@ -105,7 +105,7 @@ const crumbs = (lang: Variant, items: { name: string; path: string }[]) => ({
 /** Homepage intro film (src/components/IntroFilm.tsx). */
 const introFilm = (lang: Lang) => ({
   "@type": "VideoObject",
-  name: lang === "zh" ? "Bluluma：一個人，也能像一間公司" : "Bluluma: run your business like a team",
+  name: lang === "zh" ? "Bluluma：你專心做生意，其他交給我們" : "Bluluma: you run the business, we run the rest",
   description: lang === "zh" ? "49 秒看懂 Bluluma 怎麼用 AI 團隊幫小公司接電話、排預約、寄發票、跟進客人。" : "In 49 seconds: how Bluluma's AI team answers calls, books clients, sends invoices and follows up for small businesses.",
   thumbnailUrl: [`${SITE}/video/bluluma-ai-business-systems-intro-poster.webp`],
   contentUrl: `${SITE}/video/bluluma-ai-business-systems-intro-1080.mp4`,

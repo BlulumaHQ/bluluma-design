@@ -15,13 +15,13 @@ export const seoRoutes: RouteMeta[] = [
   {
     path: "/",
     priority: 1.0,
-    updated: "2026-12-31",
+    updated: "2027-01-01",
     en: {
       title: "AI Business Systems for Small Business Vancouver | Bluluma",
       description: "AI business systems in Vancouver: calls answered, leads followed up, marketing done. Plus websites for clinics, Realtors and pre-sale developers.",
     },
     zh: {
-      title: "AI 商業系統・一個人，也能像一間公司｜Bluluma",
+      title: "AI 商業系統・你專心做生意，其他交給我們｜Bluluma",
       description: "溫哥華 AI 商業系統：接電話、跟進客人、做行銷，每月一起檢討。另有牙醫診所、房仲與預售建案網站，中英文服務，免費策略諮詢。",
     },
   },
@@ -233,6 +233,7 @@ export const seoRoutes: RouteMeta[] = [
   {
     path: "/process",
     priority: 0.6,
+    updated: "2027-01-01",
     en: {
       title: "Our Website Design Process | Bluluma",
       description: "Five steps from the first call to a system that keeps getting better: learn how you work, design, build, launch and improve.",
@@ -284,7 +285,7 @@ export const seoRoutes: RouteMeta[] = [
   {
     path: "/agency",
     priority: 0.6,
-    updated: "2026-12-24",
+    updated: "2027-01-01",
     en: {
       title: "About Bluluma — Led by Creative Director Sony Lin",
       description: "Bluluma was founded in Vancouver in 2012 by Sony Lin, a designer with 20+ years of experience and 500+ websites, in English and Chinese.",

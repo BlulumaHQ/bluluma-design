@@ -46,13 +46,13 @@ export const aiTeamTranslations: Record<string, Record<Lang, string>> = {
   'role.presale.r5': { en: 'Weekly sales report ready', zh: '每週銷售報表已準備好' },
 
   // Hero
-  'ait.hero.eyebrow': { en: 'RUN YOUR BUSINESS LIKE A TEAM OF THIRTY', zh: '一個人，也能像一間公司' },
+  'ait.hero.eyebrow': { en: 'YOU RUN THE BUSINESS. WE RUN THE REST.', zh: '你專心做生意，其他交給我們' },
   'ait.hero.title1': { en: 'More customers. Fewer hours.', zh: '多接客人、少做雜事，' },
   'ait.hero.title2': { en: 'No new hires.', zh: '不用請人。' },
-  'ait.hero.body': { en: 'Bluluma builds an AI team that answers every call, follows up every lead, posts your marketing and keeps your books. Sony sets it up, runs it every month and is the one you call when you need something — in English or 中文.', zh: 'Bluluma 幫你建立 AI 團隊：每通電話都接、每個客人都跟進、行銷照常發、帳目自動整理。由 Sony 親自幫你建好、每個月幫你管理，有任何問題直接找他，中英文都可以。' },
+  'ait.hero.body': { en: 'Bluluma builds an AI team that answers every call, follows up every lead, posts your marketing and keeps your books. We set it up, run it every month and pick up when you need something, in English or 中文.', zh: 'Bluluma 幫你建立 AI 團隊：每通電話都接、每個客人都跟進、行銷照常發、帳目自動整理。我們幫你建好、每個月幫你管理，有任何問題直接找我們，中英文都可以。' },
   'ait.hero.cta': { en: 'Book a free strategy call', zh: '預約免費策略諮詢' },
   'ait.hero.cta2': { en: 'Meet your AI team', zh: '認識你的 AI 團隊' },
-  'ait.hero.note': { en: 'You work with Sony directly. Reply within 1 business day.', zh: '你直接跟 Sony 合作，1 個工作天內回覆。' },
+  'ait.hero.note': { en: 'You talk to our team directly. Reply within 1 business day.', zh: '直接跟我們團隊聯絡，1 個工作天內回覆。' },
 
   // Dashboard mockup
   'ait.dash.title': { en: 'Your AI Team · Today', zh: '你的 AI 團隊 · 今天' },
@@ -88,7 +88,7 @@ export const aiTeamTranslations: Record<string, Record<Lang, string>> = {
 
   // Team
   'ait.team.title': { en: 'The AI team works behind the scenes', zh: 'AI 團隊在幕後做事' },
-  'ait.team.body': { en: 'They handle the repetitive work. Sony checks it, improves it and stays your point of contact.', zh: '重複的工作交給它們，Sony 負責檢查、優化，也是你唯一需要聯絡的人。' },
+  'ait.team.body': { en: 'They handle the repetitive work. Our team checks it, improves it and stays your point of contact.', zh: '重複的工作交給它們，我們的團隊負責檢查、優化，有事找我們就好。' },
   'ait.team.1.title': { en: 'AI Receptionist', zh: 'AI 接待員' },
   'ait.team.1.body': { en: 'Never miss another call. Every caller and message gets answered in seconds, day or night, and booked straight into your calendar.', zh: '再也不漏接任何一通電話。不管白天晚上，每通電話和訊息幾秒內就回覆，直接排進你的行事曆。' },
   'ait.team.2.title': { en: 'AI Sales', zh: 'AI 業務' },
@@ -101,8 +101,8 @@ export const aiTeamTranslations: Record<string, Record<Lang, string>> = {
   'ait.team.5.body': { en: 'Know your numbers in one minute. A morning report on your phone shows what happened and what needs your approval.', zh: '一分鐘掌握公司狀況。每天早上手機收到晨報：發生了什麼、哪些事需要你批准。' },
 
   // Proof
-  'ait.proof.title': { en: 'You work with me, not a ticket system.', zh: '你直接跟我合作，不是跟客服系統。' },
-  'ait.proof.body': { en: "I'm Sony Lin. I've built 500+ websites over 20+ years for Vancouver businesses, and today I run my own 10+ brands with an AI team. When you work with Bluluma, I map your workload, build your system and review it with you every month on a short Zoom call. Questions go straight to me.", zh: '我是 Sony Lin，20 多年來幫溫哥華的公司做了 500 多個網站，現在用 AI 團隊經營自己 10 個以上的品牌。跟 Bluluma 合作，由我親自分析你的工作、幫你建好系統，每個月用一次簡短的 Zoom 跟你一起檢討。有任何問題直接找我。' },
+  'ait.proof.title': { en: 'You work with our team, not a ticket system.', zh: '你直接跟我們合作，不是跟客服系統。' },
+  'ait.proof.body': { en: "I'm Sony Lin. I've built 500+ websites over 20+ years for Vancouver businesses, and today Bluluma runs 10+ brands of its own with an AI team. When you work with us, we map your workload, build your system and review it with you every month on a short Zoom call. Questions come straight to our team.", zh: '我是 Sony Lin，20 多年來幫溫哥華的公司做了 500 多個網站，現在 Bluluma 也用 AI 團隊經營自己 10 個以上的品牌。跟我們合作，我和團隊會先分析你的工作、幫你建好系統，每個月用一次簡短的 Zoom 跟你一起檢討。有任何問題直接找我們。' },
   'ait.proof.s1': { en: 'websites built', zh: '個網站' },
   'ait.proof.s2': { en: 'years of design experience', zh: '年設計經驗' },
   'ait.proof.s3': { en: 'business day to reply', zh: '個工作天內回覆' },
@@ -114,17 +114,17 @@ export const aiTeamTranslations: Record<string, Record<Lang, string>> = {
   // Process
   'ait.process.title': { en: 'How it works', zh: '合作流程' },
   'ait.process.1.title': { en: 'Strategy call', zh: '策略諮詢' },
-  'ait.process.1.body': { en: 'A free 30-minute call with Sony. Tell him how your day runs and what slows you down.', zh: '跟 Sony 免費聊 30 分鐘，告訴他你每天怎麼工作、哪裡最卡。' },
+  'ait.process.1.body': { en: 'A free 30-minute call. Tell us how your day runs and what slows you down.', zh: '免費聊 30 分鐘，告訴我們你每天怎麼工作、哪裡最卡。' },
   'ait.process.2.title': { en: 'Workload map', zh: '工作量分析' },
   'ait.process.2.body': { en: 'We show which tasks AI can take over and how many hours you get back.', zh: '我們列出哪些工作可以交給 AI，每個月能幫你省多少時間。' },
   'ait.process.3.title': { en: 'Build your team', zh: '建立團隊' },
   'ait.process.3.body': { en: 'We set up each AI employee, connect your tools and test everything.', zh: '我們設定好每一位 AI 員工，接上你現有的工具，全部測試完成。' },
-  'ait.process.4.title': { en: 'Monthly review with Sony', zh: '每月跟 Sony 檢討' },
-  'ait.process.4.body': { en: 'A monthly report plus a short Zoom review, and Sony keeps improving the system. Questions answered within 1 business day.', zh: '每月一份成果報告，加一次簡短的 Zoom 檢討，Sony 持續幫你優化系統。有問題 1 個工作天內回覆。' },
+  'ait.process.4.title': { en: 'Monthly review together', zh: '每月一起檢討' },
+  'ait.process.4.body': { en: 'A monthly report plus a short Zoom review, and we keep improving the system. Questions answered within 1 business day.', zh: '每月一份成果報告，加一次簡短的 Zoom 檢討，我們持續幫你優化系統。有問題 1 個工作天內回覆。' },
 
   // Pricing
   'ait.pricing.title': { en: 'Every business runs differently.', zh: '每間公司的運作方式都不一樣。' },
-  'ait.pricing.body': { en: 'There is no one-size price. After a free strategy call, Sony quotes a setup fee and a monthly plan based on what your business actually needs.', zh: '所以沒有固定價錢。免費策略諮詢之後，Sony 會依照你真正需要的，報一個導入費和月費方案。' },
+  'ait.pricing.body': { en: 'There is no one-size price. After a free strategy call, we quote a setup fee and a monthly plan based on what your business actually needs.', zh: '所以沒有固定價錢。免費策略諮詢之後，我們會依照你真正需要的，報一個導入費和月費方案。' },
   'ait.pricing.solo.title': { en: 'Working on your own', zh: '一個人在做' },
   'ait.pricing.solo.body': { en: 'Start with the one or two jobs that take most of your time, then add more as you grow.', zh: '先從最花時間的一兩份工作開始，公司成長了再加人。' },
   'ait.pricing.owner.title': { en: 'Already running a team?', zh: '已經有員工了？' },
@@ -145,7 +145,7 @@ export const aiTeamTranslations: Record<string, Record<Lang, string>> = {
 
   // Final CTA
   'ait.final.title': { en: 'Stop doing everything yourself.', zh: '不要再什麼都自己來了。' },
-  'ait.final.body': { en: 'Book a free 30-minute strategy call. Sony replies within 1 business day.', zh: '預約 30 分鐘免費策略諮詢，Sony 會在 1 個工作天內回覆。' },
+  'ait.final.body': { en: 'Book a free 30-minute strategy call. We reply within 1 business day.', zh: '預約 30 分鐘免費策略諮詢，我們會在 1 個工作天內回覆。' },
 
   // Consultation page
   'consult.label': { en: 'FREE CONSULTATION', zh: '免費諮詢' },
@@ -271,7 +271,7 @@ export const aiTeamTranslations: Record<string, Record<Lang, string>> = {
   // Homepage hero (src/components/HomeHero.tsx)
   'hh.label': { en: 'What Bluluma does', zh: 'Bluluma 做什麼' },
   'hh.time.tab': { en: 'Your weekend', zh: '你的週末' },
-  'hh.solo.body': { en: 'An AI team answers calls, follows up leads and sends invoices. Sony builds it and runs it with you.', zh: 'AI 團隊幫你接電話、跟進客人、寄發票。\nSony 親自建好，每個月陪你檢討。' },
+  'hh.solo.body': { en: 'An AI team answers calls, follows up leads and sends invoices. We build it and run it with you.', zh: 'AI 團隊幫你接電話、跟進客人、寄發票。\n我們幫你建好，每個月陪你檢討。' },
   'hh.clinic.body': { en: 'When the front desk is busy or closed, your AI picks up, books the visit and sends the reminder.', zh: '櫃台在忙或下班了，AI 照樣接電話、排預約。\n櫃台人員專心照顧現場病人。' },
   'hh.realtor.body': { en: 'Your AI assistant replies to every inquiry right away and follows up until the showing is booked.', zh: 'AI 助理馬上回覆，一路跟進到約好看房。' },
   'hh.time.body': { en: 'Reports and admin are done before Monday, so your Saturday stays yours.', zh: '報表和行政，星期一打開就做好了。' },
@@ -291,5 +291,5 @@ export const aiTeamTranslations: Record<string, Record<Lang, string>> = {
   'hs.realtor.alt': { en: 'Realtor welcoming a couple to a home showing in Vancouver', zh: '房地產經紀在溫哥華的房子門口迎接來看房的夫妻' },
   'hs.time.t1': { en: 'Weekends are', zh: '週末，' },
   'hs.time.t2': { en: 'weekends again.', zh: '真的是週末。' },
-  'hs.time.body': { en: 'Reports and admin are done before Monday. You work with Sony directly, and hear back within 1 business day.', zh: '報表和行政，星期一打開就已經做好了。你直接跟 Sony 合作，1 個工作天內回覆。' },
+  'hs.time.body': { en: 'Reports and admin are done before Monday. You talk to our team directly, and hear back within 1 business day.', zh: '報表和行政，星期一打開就已經做好了。直接跟我們團隊聯絡，1 個工作天內回覆。' },
 };
