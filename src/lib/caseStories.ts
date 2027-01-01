@@ -350,7 +350,7 @@ export const caseStories: Record<string, CaseStory> = {
     },
     work: [
       {
-        heading: { en: "From the MLS® to his website", zh: "MLS® 房源，自動帶入" },
+        heading: { en: "From the MLS® to his website", zh: "房源自動帶入" },
         body: {
           en: "We connected the site to CREA's official listing feed, the same source that supplies REALTOR.ca. Eric enters a listing once, as he always has. His website picks it up from there.",
           zh: "網站接上 CREA（加拿大地產協會）的官方房源資料，也就是 REALTOR.ca 背後的同一個單位。Eric 照平常的做法輸入一次，網站就會自己抓過去。",
