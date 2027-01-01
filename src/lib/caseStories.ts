@@ -690,4 +690,128 @@ export const caseStories: Record<string, CaseStory> = {
       { to: "/case-studies/secret-builders-society", label: { en: "The toy shop that shares the space", zh: "看同一個店面裡的玩具店" } },
     ],
   },
+  "ttop-chicken": {
+    metaTitle: { en: "Restaurant Website Case Study: TTOP Chicken | Bluluma", zh: "餐廳網站案例：TTOP Chicken｜Bluluma" },
+    metaDescription: {
+      en: "A three-language website for TTOP Chicken, a Taiwanese restaurant in Richmond, BC, with a photo menu, school lunches, frozen meals and catering.",
+      zh: "列治文台灣餐廳 TTOP Chicken 的網站案例：照片菜單、學校午餐、冷凍料理包和外燴，英文、繁體、簡體三種語言。",
+    },
+    title: { en: "One kitchen, four kinds of customer", zh: "一個廚房，四種客人" },
+    lead: {
+      en: "TTOP Chicken cooks Taiwanese bentos and chicken pot in Richmond, BC. It also feeds schools, caters for groups and sells frozen meals. We designed a website where each of those customers finds their own way in.",
+      zh: "TTOP Chicken 在列治文做台式便當和花雕雞鍋，也供應學校午餐、接外燴，還賣冷凍料理包。我們設計的網站，讓每一種客人都能很快找到自己要的。",
+    },
+    facts: [
+      { label: { en: "Client", zh: "客戶" }, value: { en: "TTOP Chicken", zh: "TTOP Chicken" } },
+      { label: { en: "Restaurant", zh: "餐廳" }, value: { en: "Cambie Road, Richmond, BC", zh: "列治文 Cambie Road" } },
+      { label: { en: "Our work", zh: "我們負責" }, value: { en: "Website design, photo menu, inquiry forms", zh: "網站設計、照片菜單、詢問表單" } },
+      { label: { en: "Languages", zh: "語言" }, value: { en: "English, Traditional and Simplified Chinese", zh: "英文、繁體中文、簡體中文" } },
+    ],
+    hero: [
+      { name: { en: "Home page", zh: "首頁" }, url: "https://ttopchicken.com", desktop: { src: `${IMG}/ttop-chicken-taiwanese-bento-website-en.webp`, srcZh: `${IMG}/ttop-chicken-taiwanese-bento-website-zh.webp`, w: 1500, h: 937, alt: { en: "TTOP Chicken home page with a crispy chicken leg bento and Taiwanese side dishes", zh: "TTOP Chicken 首頁，酥炸雞腿便當和台式配菜" } } },
+      { name: { en: "Menu", zh: "菜單" }, url: "https://ttopchicken.com/menu", desktop: { src: `${IMG}/ttop-chicken-photo-menu-en.webp`, srcZh: `${IMG}/ttop-chicken-photo-menu-zh.webp`, w: 1500, h: 937, alt: { en: "TTOP Chicken menu page with a spread of Taiwanese bentos", zh: "TTOP Chicken 菜單頁，滿桌的台式便當" } } },
+    ],
+    problem: {
+      heading: { en: "The challenge", zh: "要解決的事" },
+      body: [
+        {
+          en: "Someone picking a lunch, a school planning meals for the month and a family filling the freezer all have different questions. On one long page, they would all have to dig.",
+          zh: "有人想買今天的午餐，有學校要排整個月的供餐，也有家庭想買料理包放冰箱。大家要問的事都不一樣，全部擠在同一頁，誰都不好找。",
+        },
+        {
+          en: "Language matters too. The same dishes have to make sense to someone trying Taiwanese food for the first time and to someone who grew up with it.",
+          zh: "語言也很重要。第一次吃台灣菜的人要看得懂，從小吃到大的人也要覺得對味。",
+        },
+      ],
+    },
+    work: [
+      {
+        heading: { en: "A menu you can see", zh: "看得到菜的菜單" },
+        body: {
+          en: "All 17 bentos have their own photo, item number and price. Buttons at the top jump straight to bentos, rice bowls, single dishes or frozen packs, and the order button stays in the header.",
+          zh: "17 款便當都有自己的照片、編號和價錢。上方的按鈕可以直接跳到便當、蓋飯、單點或冷凍料理包，訂餐按鈕也一直都在最上面。",
+        },
+        desktop: { src: `${IMG}/ttop-chicken-bento-menu-photos-en.webp`, srcZh: `${IMG}/ttop-chicken-bento-menu-photos-zh.webp`, w: 1500, h: 937, alt: { en: "Bento section of the TTOP Chicken menu with a photo of every dish", zh: "TTOP Chicken 菜單的便當區，每一款都有照片" } },
+      },
+      {
+        heading: { en: "Schools get their own page", zh: "學校有專屬的頁面" },
+        body: {
+          en: "A school needs more than a menu before it says yes. This page answers the practical questions first: how lunches are labelled, how they reach each class and how allergens are handled.",
+          zh: "學校要決定合作，光看菜單不夠。這一頁先回答最實際的問題：餐盒怎麼標示、怎麼送到各班、過敏原怎麼處理。",
+        },
+        points: [
+          { en: "Photos of the lunch boxes", zh: "午餐餐盒的照片" },
+          { en: "A list of partner schools and comments from six of them", zh: "合作學校名單，還有其中六所學校的回饋" },
+          { en: "A separate page for Montessori and daycare, with sample monthly menus to open", zh: "蒙特梭利和幼兒園另有一頁，可以打開每月菜單範例" },
+        ],
+        desktop: { src: `${IMG}/ttop-chicken-school-hot-lunch-en.webp`, srcZh: `${IMG}/ttop-chicken-school-hot-lunch-zh.webp`, w: 1500, h: 937, alt: { en: "School hot lunch page on the TTOP Chicken website with photos of lunch boxes", zh: "TTOP Chicken 學校熱午餐頁面，餐盒照片" } },
+      },
+      {
+        heading: { en: "The restaurant, in a freezer", zh: "把餐廳搬進冰箱" },
+        body: {
+          en: "The frozen meals have a shop page of their own. Each pack is shown next to the finished dish, with its size and a description, and the page explains how to thaw and heat them.",
+          zh: "冷凍料理包有自己的選購頁。每一包都和煮好的樣子放在一起，旁邊寫清楚份量和口味，同一頁也教客人怎麼解凍、加熱。",
+        },
+        desktop: { src: `${IMG}/ttop-chicken-frozen-meals-en.webp`, srcZh: `${IMG}/ttop-chicken-frozen-meals-zh.webp`, w: 1500, h: 937, alt: { en: "Frozen Taiwanese meals on the TTOP Chicken website, shown beside the finished dishes", zh: "TTOP Chicken 網站的冷凍料理包，和煮好的成品放在一起" } },
+      },
+      {
+        heading: { en: "Forms that ask the right things", zh: "表單先問對問題" },
+        body: {
+          en: "A school and an office party need different answers, so they fill in different forms. The restaurant gets the details it needs to reply by email.",
+          zh: "學校供餐和公司聚餐要問的事不一樣，所以表單也分開。餐廳收到信的時候，回覆需要的資料都在裡面了。",
+        },
+        points: [
+          { en: "Schools: program, how often and number of students", zh: "學校：方案、供餐頻率、學生人數" },
+          { en: "Catering: date, number of guests, pickup or delivery, dietary needs", zh: "外燴：日期、人數、自取或外送、飲食需求" },
+        ],
+        phones: [
+          { src: `${IMG}/ttop-chicken-school-meal-form-mobile-en.webp`, srcZh: `${IMG}/ttop-chicken-school-meal-form-mobile-zh.webp`, w: 780, h: 1568, alt: { en: "School meal program form on a phone", zh: "手機上的學校供餐詢問表單" } },
+          { src: `${IMG}/ttop-chicken-catering-form-mobile-en.webp`, srcZh: `${IMG}/ttop-chicken-catering-form-mobile-zh.webp`, w: 780, h: 1568, alt: { en: "Catering inquiry form on a phone", zh: "手機上的外燴詢問表單" } },
+        ],
+      },
+      {
+        heading: { en: "Three languages, one website", zh: "三種語言，同一個網站" },
+        body: {
+          en: "Every page comes in English, Traditional Chinese and Simplified Chinese, and each version has its own address that can be shared or found on Google. Switch languages and you stay on the same page.",
+          zh: "每一頁都有英文、繁體和簡體，各有自己的網址，可以直接分享，Google 也找得到。切換語言時會留在同一頁，不用重新找。",
+        },
+      },
+    ],
+    now: {
+      heading: { en: "Live on the site today", zh: "網站上現在有的" },
+      items: [
+        { value: { en: "17", zh: "17" }, label: { en: "bentos, each with a photo", zh: "款便當，每款都有照片" } },
+        { value: { en: "19", zh: "19" }, label: { en: "partner schools listed", zh: "所合作學校列在網站上" } },
+        { value: { en: "13", zh: "13" }, label: { en: "frozen packs to take home", zh: "款冷凍料理包可以帶回家" } },
+        { value: { en: "3", zh: "3" }, label: { en: "languages on every page", zh: "種語言，每一頁都有" } },
+      ],
+    },
+    faq: [
+      {
+        q: { en: "Can we keep the ordering system we already use?", zh: "可以保留現在用的訂餐系統嗎？" },
+        a: {
+          en: "Yes. TTOP's order buttons open the system the restaurant already uses, and the footer links to its DoorDash, Uber Eats and Fantuan pages.",
+          zh: "可以。TTOP 的訂餐按鈕會打開餐廳原本在用的系統，頁尾也有 DoorDash、Uber Eats 和飯團外賣的連結。",
+        },
+      },
+      {
+        q: { en: "Why not just post a PDF menu?", zh: "放一份 PDF 菜單不就好了嗎？" },
+        a: {
+          en: "A PDF is hard to read on a phone. A menu built into the page fits the screen, can be translated and gives Google text to read.",
+          zh: "PDF 在手機上要一直放大才看得清楚。做成網頁的菜單會配合螢幕大小，可以翻譯，Google 也讀得到內容。",
+        },
+      },
+      {
+        q: { en: "Does a restaurant need more than one page?", zh: "餐廳需要很多頁嗎？" },
+        a: {
+          en: "Only if it has more than one kind of customer. If you do catering or wholesale as well, a page for each keeps the answers easy to find.",
+          zh: "看客人有幾種。如果除了內用外帶，還有外燴或批發，各做一頁，客人會比較好找。",
+        },
+      },
+    ],
+    links: [
+      { to: "/services/web-design", label: { en: "Website design", zh: "網站設計" } },
+      { to: "/case-studies/secret-builders-society", label: { en: "See an online store we built", zh: "看我們做的網路商店" } },
+    ],
+  },
 };
