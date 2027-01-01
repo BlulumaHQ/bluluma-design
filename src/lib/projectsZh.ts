@@ -18,6 +18,13 @@ const PROJECTS_ZH: Record<string, ZhFields> = {
     strategy: "中英文各 18 頁、各有網址，每項療程一頁，每個月持續做 Google 和 AI 搜尋優化。",
     outcome: "Google 帶來的點擊，從 2026 年 10 月的 96 次增加到 12 月的 147 次。",
   },
+  "eric-kim-realty": {
+    description: "英文、韓文雙語房仲網站，MLS 房源自動更新。",
+    summary: "大溫哥華房仲的英韓雙語網站，直接連接他的 MLS 房源。",
+    challenge: "每間房子都要在網站重新輸入一次，講韓文的家庭也需要用自己的語言閱讀。",
+    strategy: "網站接上 CREA 官方房源資料，每一頁都有英文和韓文。",
+    outcome: "新房源會自己出現在網站上，Eric 不用再輸入第二次。",
+  },
   "live-at-headwater": {
     description: "現代住宅建案的品牌識別與數位平台。",
     summary: "高端預售建案網站，把對建案的興趣轉換成合格買方的詢問。",

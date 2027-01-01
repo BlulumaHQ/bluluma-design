@@ -314,4 +314,113 @@ export const caseStories: Record<string, CaseStory> = {
       { to: "/services/seo-aeo", label: { en: "SEO and AI search", zh: "SEO 與 AI 搜尋" } },
     ],
   },
+  "eric-kim-realty": {
+    metaTitle: { en: "Realtor Website Case Study with Live MLS Listings | Bluluma", zh: "房仲網站案例：MLS 房源自動更新｜Bluluma" },
+    metaDescription: {
+      en: "How we built Vancouver realtor Eric Kim a website in English and Korean that adds his MLS listings on its own, with no manual updates.",
+      zh: "溫哥華房仲 Eric Kim 的英文、韓文雙語網站案例：自己的 MLS 房源自動出現在網站上，不用手動更新。",
+    },
+    title: { en: "His listings post themselves", zh: "房源自己上架，他專心服務客人" },
+    lead: {
+      en: "Eric Kim is a REALTOR® with 1NE Collective Realty, working across Greater Vancouver in English and Korean. We built his website and the system that keeps his listings current.",
+      zh: "Eric Kim 是 1NE Collective Realty 的房仲，用英文和韓文服務大溫哥華的客人。網站，以及讓房源自動更新的系統，都由我們製作。",
+    },
+    facts: [
+      { label: { en: "Client", zh: "客戶" }, value: { en: "Eric Kim, REALTOR®", zh: "Eric Kim，REALTOR®" } },
+      { label: { en: "Area", zh: "服務地區" }, value: { en: "Greater Vancouver, BC", zh: "大溫哥華地區" } },
+      { label: { en: "Our work", zh: "我們負責" }, value: { en: "Website, listings system, hosting", zh: "網站、房源系統、主機" } },
+      { label: { en: "Online since", zh: "上線時間" }, value: { en: "May 2026", zh: "2026 年 5 月" } },
+    ],
+    hero: [
+      { name: { en: "In English", zh: "英文版" }, url: "https://erickimrealty.com", desktop: { src: `${IMG}/eric-kim-realty-vancouver-realtor-website.webp`, w: 1373, h: 806, alt: { en: "Eric Kim Realty home page in English", zh: "Eric Kim Realty 網站英文首頁" } } },
+      { name: { en: "In Korean", zh: "韓文版" }, url: "https://erickimrealty.com", desktop: { src: `${IMG}/eric-kim-realty-website-korean.webp`, w: 1373, h: 806, alt: { en: "Eric Kim Realty home page in Korean", zh: "Eric Kim Realty 網站韓文首頁" } } },
+    ],
+    problem: {
+      heading: { en: "The problem", zh: "原本的問題" },
+      body: [
+        {
+          en: "A realtor already enters every listing in the MLS®. Typing it all again for a website, with the photos, the price and the size, is work nobody keeps up with. So the website goes stale.",
+          zh: "房仲本來就要把每間房子輸入 MLS®。照片、價錢、面積再打一次到自己的網站，沒有人能一直做下去，網站很快就過時了。",
+        },
+        {
+          en: "Eric also works in Korean. Korean-speaking families needed to read about buying and selling in the language they think in.",
+          zh: "Eric 也用韓文服務客人。買賣房子是大事，講韓文的家庭需要用自己熟悉的語言讀。",
+        },
+      ],
+    },
+    work: [
+      {
+        heading: { en: "From the MLS® to his website", zh: "MLS® 房源，自動帶入" },
+        body: {
+          en: "We connected the site to CREA's official listing feed, the same source that supplies REALTOR.ca. Eric enters a listing once, as he always has. His website picks it up from there.",
+          zh: "網站接上 CREA（加拿大地產協會）的官方房源資料，也就是 REALTOR.ca 背後的同一個單位。Eric 照平常的做法輸入一次，網站就會自己抓過去。",
+        },
+        points: [
+          { en: "Photos, price, size and MLS® number come in together", zh: "照片、價錢、面積和 MLS® 編號一起帶進來" },
+          { en: "Listings he shares with another agent are included", zh: "和其他房仲一起代理的房源也會出現" },
+          { en: "Homes and commercial listings go to their own sections", zh: "住宅和商業房源會分到各自的區塊" },
+        ],
+      },
+      {
+        heading: { en: "The whole site in Korean", zh: "整個網站都有韓文" },
+        body: {
+          en: "One tap switches every page between English and Korean, including the menus, the services, client reviews and the listing details. The choice stays as visitors move around the site.",
+          zh: "按一下，每一頁都能在英文和韓文之間切換，包括選單、服務說明、客人評論和房源欄位。換頁之後，語言也不會跑掉。",
+        },
+        desktop: { src: `${IMG}/eric-kim-realty-about-page-korean.webp`, ...live, alt: { en: "About page of Eric Kim Realty in Korean", zh: "Eric Kim Realty 韓文版的自我介紹頁" } },
+      },
+      {
+        heading: { en: "Easy ways to reach him", zh: "想找他，很簡單" },
+        body: {
+          en: "The phone number sits at the top of every page. The contact page asks what the visitor needs, from a first home to a presale, and whether they would rather get a call, an email or a text.",
+          zh: "每一頁最上面都有電話。聯絡頁會問客人需要什麼，從第一間房到預售屋都有，也會問想用電話、email 還是簡訊聯絡。",
+        },
+        desktop: { src: `${IMG}/eric-kim-realty-contact-form-korean.webp`, ...live, alt: { en: "Contact page of Eric Kim Realty in Korean", zh: "Eric Kim Realty 韓文版的聯絡頁" } },
+      },
+    ],
+    now: {
+      heading: { en: "Live on the website today", zh: "網站上已經有的" },
+      items: [
+        { value: { en: "5", zh: "5" }, label: { en: "MLS® listings that came in from the feed, as of January 1, 2027", zh: "間自動帶入的 MLS® 房源（2027 年 1 月 1 日）" } },
+        { value: { en: "0", zh: "0" }, label: { en: "MLS® listings to type in a second time", zh: "間需要重複輸入的 MLS® 房源" } },
+        { value: { en: "2", zh: "2" }, label: { en: "languages on every page, English and Korean", zh: "種語言，每一頁都有英文和韓文" } },
+        { value: { en: "3", zh: "3" }, label: { en: "ways to be contacted: phone, email or text", zh: "種聯絡方式：電話、email、簡訊" } },
+      ],
+    },
+    quote: {
+      text: {
+        en: "He delivers not just a website, but a complete business solution designed to enhance your brand, generate leads, and support long-term growth.",
+        zh: "他交付的不只是一個網站，而是一套完整的商業解決方案，能提升你的品牌、帶來潛在客戶，並支撐長期成長。",
+      },
+      name: "Eric Kim",
+      role: { en: "REALTOR®, 1NE Collective Realty", zh: "1NE Collective Realty 房仲" },
+    },
+    faq: [
+      {
+        q: { en: "Can my own website show my MLS listings automatically?", zh: "我的網站可以自動顯示我的 MLS 房源嗎？" },
+        a: {
+          en: "Yes. In Canada we use CREA's official data feed. You approve the connection through your CREA account, and your active listings appear on your site.",
+          zh: "可以。在加拿大，我們使用 CREA 的官方資料。你在 CREA 帳號裡同意連接之後，你正在賣的房源就會出現在網站上。",
+        },
+      },
+      {
+        q: { en: "What about presales and listings that are not on the MLS?", zh: "預售屋或沒有上 MLS 的房源怎麼辦？" },
+        a: {
+          en: "Those are added by hand. The system keeps them beside the automatic ones, so visitors see one list.",
+          zh: "這類房源用手動加入。系統會把它們和自動帶入的放在一起，客人看到的是同一份清單。",
+        },
+      },
+      {
+        q: { en: "Can a realtor website be in more than one language?", zh: "房仲網站可以有兩種以上的語言嗎？" },
+        a: {
+          en: "Yes. Eric's is in English and Korean. Address, price and the realtor's own description stay as entered in the MLS.",
+          zh: "可以，Eric 的網站就有英文和韓文。地址、價錢和房源描述，會保留 MLS 裡輸入的內容。",
+        },
+      },
+    ],
+    links: [
+      { to: "/real-estate", label: { en: "Websites for realtors", zh: "房仲網站方案" } },
+      { to: "/services/ai-automation", label: { en: "Automation for small business", zh: "小商家自動化" } },
+    ],
+  },
 };
