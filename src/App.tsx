@@ -1,7 +1,3 @@
-import { Toaster } from "@/components/ui/toaster";
-import { Toaster as Sonner } from "@/components/ui/sonner";
-import { TooltipProvider } from "@/components/ui/tooltip";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route, useLocation, Navigate } from "react-router-dom";
 import { Suspense, useEffect } from "react";
 import { LangProvider } from "@/lib/i18n";
@@ -134,21 +130,13 @@ export const AppContent = () => (
   </>
 );
 
-const queryClient = new QueryClient();
-
 const App = () => (
-  <QueryClientProvider client={queryClient}>
     <LangProvider>
-      <TooltipProvider>
-        <Toaster />
-        <Sonner />
         <PageLoader />
         <BrowserRouter basename={typeof window !== "undefined" ? variantPrefix(variantFromPath(window.location.pathname)) || undefined : undefined}>
           <AppContent />
         </BrowserRouter>
-      </TooltipProvider>
     </LangProvider>
-  </QueryClientProvider>
 );
 
 export default App;

@@ -70,7 +70,7 @@ export default function Home() {
 
     <section className="home-section home-soft hm-team" id="ai-team">
       <div className="site-container"><h2 className="home-h2">{t('ait.team.title')}</h2><p className="home-section-description">{t('ait.team.body')}</p></div>
-      <div className="hm-team-track">{TEAM.map((m, i) => <article key={i} className={`home-card ait-team-card hm-team-card ait-tone-${m.tone}`}><span className="hm-team-num">0{i + 1}</span><span className="ait-big-icon"><m.icon size={42} /></span><h3>{t(`ait.team.${i + 1}.title`)}</h3><p>{t(`ait.team.${i + 1}.body`)}</p></article>)}</div>
+      <div className="hm-team-track">{TEAM.map((m, i) => <article key={i} className={`home-card ait-team-card hm-team-card ait-tone-${m.tone}`}><span className="hm-team-num" aria-hidden="true" data-n={`0${i + 1}`} /><span className="ait-big-icon"><m.icon size={42} /></span><h3>{t(`ait.team.${i + 1}.title`)}</h3><p>{t(`ait.team.${i + 1}.body`)}</p></article>)}</div>
     </section>
 
     <section className="home-section home-soft hm-team-shot">
@@ -106,7 +106,7 @@ export default function Home() {
 
     <section className="home-section"><div className="site-container">
       <Reveal><h2 className="home-h2 ait-lines">{t('journey.title')}</h2><p className="home-section-description">{t('journey.body')}</p></Reveal>
-      <ol className="journey">{JOURNEY.map((Icon, i) => <Reveal key={i} delay={i * 80}><li className="journey-step"><span className="journey-num">{i + 1}</span><Icon size={40} className="journey-icon" /><h3>{t(`journey.${i + 1}.title`)}</h3><p>{t(`journey.${i + 1}.body`)}</p><ul>{t(`journey.${i + 1}.items`).split('|').map(x => <li key={x}>{x}</li>)}</ul></li></Reveal>)}</ol>
+      <div className="journey" role="list">{JOURNEY.map((Icon, i) => <Reveal key={i} delay={i * 80}><div className="journey-step" role="listitem"><span className="journey-num">{i + 1}</span><Icon size={40} className="journey-icon" /><h3>{t(`journey.${i + 1}.title`)}</h3><p>{t(`journey.${i + 1}.body`)}</p><ul>{t(`journey.${i + 1}.items`).split('|').map(x => <li key={x}>{x}</li>)}</ul></div></Reveal>)}</div>
       <Reveal><div className="ait-addon-links journey-link">{([['/services', 'journey.link'], ['/services/ai-automation', 'link.aiAutomation'], ['/services/seo-aeo', 'link.seoAeo']] as const).map(([to, key]) => <Button key={to} asChild variant="link" className="home-text-link"><Link to={to}>{t(key)}</Link></Button>)}</div></Reveal>
     </div></section>
 

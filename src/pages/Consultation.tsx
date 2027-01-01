@@ -61,23 +61,13 @@ export default function Consultation() {
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                 <div><label htmlFor="name" className="text-sm font-medium block mb-2">{t("consult.name")}</label><input id="name" name="name" type="text" required maxLength={100} autoComplete="name" className={inputClass} /></div>
-                <div><label htmlFor="business" className="text-sm font-medium block mb-2">{t("consult.business")}</label><input id="business" name="business" type="text" maxLength={150} autoComplete="organization" className={inputClass} /></div>
                 <div><label htmlFor="email" className="text-sm font-medium block mb-2">{t("consult.email")}</label><input id="email" name="email" type="email" required maxLength={255} autoComplete="email" className={inputClass} /></div>
-                <div><label htmlFor="phone" className="text-sm font-medium block mb-2">{t("consult.phone")}</label><input id="phone" name="phone" type="tel" maxLength={40} autoComplete="tel" className={inputClass} /></div>
-                <div className="md:col-span-2"><label htmlFor="industry" className="text-sm font-medium block mb-2">{t("consult.industry")}</label><input id="industry" name="industry" type="text" maxLength={120} placeholder={t("consult.industryPh")} className={inputClass} /></div>
               </div>
 
-              <fieldset>
-                <legend className="text-sm font-medium block mb-3">{t("consult.team")}</legend>
-                <div className="consult-chips">
-                  {TEAM_SIZES.map((v, i) => (
-                    <label key={v} className="consult-chip">
-                      <input type="radio" name="teamSize" value={v} required defaultChecked={isOwner ? i === 1 : i === 0} />
-                      <span>{t(`consult.team.${i + 1}`)}</span>
-                    </label>
-                  ))}
-                </div>
-              </fieldset>
+              <div>
+                <label htmlFor="message" className="text-sm font-medium block mb-2">{t("consult.pain")}</label>
+                <textarea id="message" name="message" rows={5} required maxLength={2000} className={`${inputClass} resize-none`} placeholder={t("consult.painPh")} />
+              </div>
 
               <fieldset>
                 <legend className="text-sm font-medium block mb-3">{t("consult.areas")}</legend>
@@ -91,10 +81,28 @@ export default function Consultation() {
                 </div>
               </fieldset>
 
-              <div>
-                <label htmlFor="message" className="text-sm font-medium block mb-2">{t("consult.pain")}</label>
-                <textarea id="message" name="message" rows={5} required maxLength={2000} className={`${inputClass} resize-none`} placeholder={t("consult.painPh")} />
-              </div>
+              {/* Everything below is optional, so the form asks for three things only. */}
+              <details className="border border-border rounded-lg">
+                <summary className="cursor-pointer px-4 py-3 text-sm font-medium">{t("consult.more")}</summary>
+                <div className="space-y-6 px-4 pb-5 pt-2">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <div><label htmlFor="business" className="text-sm font-medium block mb-2">{t("consult.business")}</label><input id="business" name="business" type="text" maxLength={150} autoComplete="organization" className={inputClass} /></div>
+                <div><label htmlFor="phone" className="text-sm font-medium block mb-2">{t("consult.phone")}</label><input id="phone" name="phone" type="tel" maxLength={40} autoComplete="tel" className={inputClass} /></div>
+                <div className="md:col-span-2"><label htmlFor="industry" className="text-sm font-medium block mb-2">{t("consult.industry")}</label><input id="industry" name="industry" type="text" maxLength={120} placeholder={t("consult.industryPh")} className={inputClass} /></div>
+                  </div>
+              <fieldset>
+                <legend className="text-sm font-medium block mb-3">{t("consult.team")}</legend>
+                <div className="consult-chips">
+                  {TEAM_SIZES.map((v, i) => (
+                    <label key={v} className="consult-chip">
+                      <input type="radio" name="teamSize" value={v} defaultChecked={isOwner && i === 1} />
+                      <span>{t(`consult.team.${i + 1}`)}</span>
+                    </label>
+                  ))}
+                </div>
+              </fieldset>
+                </div>
+              </details>
 
               <Turnstile error={error} />
               {error && <p className="text-sm text-destructive">{error}</p>}

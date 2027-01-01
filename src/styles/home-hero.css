@@ -11,7 +11,7 @@
 .home-page .hh .hh-title { margin: 14px 0 0; max-width: none; font-family: 'Inter Tight', 'Inter', 'Noto Sans TC', sans-serif; font-weight: 700; font-size: clamp(40px, 4.9vw, 70px); line-height: 1.03; letter-spacing: -.04em; color: #fff; text-wrap: balance; }
 .hh-title em { display: block; font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-weight: 400; font-size: 1.1em; line-height: 1; letter-spacing: -.015em; color: #8FAEF0; }
 :lang(zh) .home-page .hh .hh-title { font-size: clamp(36px, 4.4vw, 62px); letter-spacing: 0; line-height: 1.2; }
-:lang(zh) .hh-title em { font-family: 'Noto Serif TC', serif; font-style: normal; font-weight: 700; font-size: 1em; line-height: 1.2; }
+:lang(zh) .hh-title em { font-family: 'Noto Serif TC', 'Noto Serif SC', serif; font-style: normal; font-weight: 700; font-size: 1em; line-height: 1.2; }
 .home-page .hh .hh-body { margin-top: 20px; max-width: 460px; font-size: 18px; line-height: 1.6; color: #D3D9E8; text-wrap: pretty; white-space: pre-line; }
 .hh-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; margin-top: 28px; }
 .hh-actions .ait-hero-link { min-height: 44px; }

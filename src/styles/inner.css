@@ -7,7 +7,7 @@
 .in-page .home-section-description { max-width: 680px; line-height: 1.6; }
 .in-page .svx-hero h1 span { font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-weight: 400; font-size: 1.08em; letter-spacing: -.01em; }
 :lang(zh) .in-page .home-h2, :lang(zh) .in-hero h1, :lang(zh) .in-page .svx-hero h1 { letter-spacing: 0; line-height: 1.25; word-break: keep-all; overflow-wrap: anywhere; }
-:lang(zh) .in-page .svx-hero h1 span { font-family: 'Noto Serif TC', serif; font-style: normal; font-weight: 700; font-size: 1em; }
+:lang(zh) .in-page .svx-hero h1 span { font-family: 'Noto Serif TC', 'Noto Serif SC', serif; font-style: normal; font-weight: 700; font-size: 1em; }
 .in-crumb { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 18px !important; font-size: 14px !important; color: hsl(var(--site-label)); }
 .in-crumb a { color: inherit; } .in-crumb a:hover { text-decoration: underline; }
 .site-dark .in-crumb { color: hsl(var(--dark-muted)); }

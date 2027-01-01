@@ -1,4 +1,4 @@
-import { createClient } from "@supabase/supabase-js";
+import { PostgrestClient } from "@supabase/postgrest-js";
 import { useEffect, useState } from "react";
 import {
   CATEGORY_DB_SLUGS,
@@ -12,9 +12,8 @@ const SUPABASE_URL = "https://uzdjwpkgldzhnoxjeyrw.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_ifsg2zxajGqu19GsJ2X4RQ_KHBHGIvi";
 export const BLULUMA_CLIENT_ID = "b237218e-d944-4af0-87b2-09379102e53e";
 
-export const cms = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
-  auth: { persistSession: false },
-});
+// Only the query part of supabase-js, so visitors do not download the rest.
+export const cms = new PostgrestClient(`${SUPABASE_URL}/rest/v1`, { headers: { apikey: SUPABASE_PUBLISHABLE_KEY } });
 
 export interface HeroShot {
   slug: string;

@@ -47,10 +47,22 @@ interface Page {
 const setTag = (html: string, re: RegExp, tag: string) =>
   re.test(html) ? html.replace(re, tag) : html.replace("</head>", `  ${tag}\n</head>`);
 
+/** Chinese pages load their own Chinese fonts. English pages load none: the few 中文 labels use system fonts. */
+const zhFonts = (lang: Variant) => {
+  if (lang === "en") return "";
+  const r = lang === "zh-cn" ? "SC" : "TC";
+  const href = `https://fonts.googleapis.com/css2?family=Noto+Sans+${r}:wght@400;500;600;700;800&family=Noto+Serif+${r}:wght@700&display=swap`;
+  return `<link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="${href}" media="print" onload="this.media='all'" />
+    <noscript><link rel="stylesheet" href="${href}" /></noscript>`;
+};
+
 function renderPage(template: string, p: Page) {
   const t = esc(p.title);
   const d = esc(p.description);
   let html = template.replace(/<html lang="[^"]*">/, `<html lang="${HREFLANG[p.lang]}">`);
+  html = html.replace("<!-- zh-fonts -->", zhFonts(p.lang));
   html = setTag(html, /<title>[\s\S]*?<\/title>/, `<title>${t}</title>`);
   html = setTag(html, /<meta name="description"[^>]*>/, `<meta name="description" content="${d}">`);
   html = setTag(html, /<meta property="og:title"[^>]*>/, `<meta property="og:title" content="${t}">`);

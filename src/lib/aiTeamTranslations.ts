@@ -171,6 +171,7 @@ export const aiTeamTranslations: Record<string, Record<Lang, string>> = {
   'consult.area.3': { en: 'Social & marketing', zh: '社群與行銷' },
   'consult.area.4': { en: 'Invoices & bookkeeping', zh: '發票與記帳' },
   'consult.area.5': { en: 'Something else', zh: '其他' },
+  'consult.more': { en: 'Add company details (optional)', zh: '補充公司資料（可不填）' },
   'consult.pain': { en: 'What is your biggest headache right now? *', zh: '你現在最煩惱的是什麼？ *' },
   'consult.painPh': { en: 'e.g. I miss calls while I am with clients and spend every evening on admin.', zh: '例如：見客人的時候常常漏接電話，每天晚上都在處理行政工作。' },
   'consult.submit': { en: 'Send', zh: '送出' },

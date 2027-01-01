@@ -856,9 +856,10 @@ html:has(.hc-page) { scroll-behavior: smooth; }
 .home-testimonial-person p { font-size: 13px; color: hsl(var(--muted-foreground)); margin-top: 5px; }
 .home-testimonial-controls { display: flex; justify-content: space-between; align-items: center; margin-top: 24px; }
 .home-testimonial-controls button { font-size: 13px; }
-.home-testimonial-dots { display: flex; gap: 12px; }
-.home-testimonial-dot { padding: 0; width: 10px; height: 10px; border-radius: 50%; background: hsl(var(--border)); }
-.home-testimonial-dot.is-active { background: hsl(var(--primary)); }
+.home-testimonial-dots { display: flex; }
+.home-testimonial-dot, .home-testimonial-dot:hover { padding: 0; width: 24px; height: 24px; background: none; }
+.home-testimonial-dot::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: hsl(var(--border)); }
+.home-testimonial-dot.is-active::before { background: hsl(var(--primary)); }
 .home-final-section { padding-bottom: 96px; }
 .home-final { padding: 72px 48px; border-radius: 24px; text-align: center; }
 .home-final h2 { font-size: 40px; font-weight: 800; line-height: 1.1; max-width: 850px; margin: 0 auto; text-wrap: balance; }
