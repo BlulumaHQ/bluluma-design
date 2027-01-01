@@ -38,7 +38,7 @@ export const caseStories: Record<string, CaseStory> = {
       en: "How we built websites for Friendly Dental Centre in Richmond and Little Mountain Dental in Vancouver: online booking, implant pages and three languages.",
       zh: "列治文 Friendly Dental Centre 與溫哥華 Little Mountain Dental 的網站案例：線上預約、植牙專頁、多語言網站怎麼規劃。",
     },
-    title: { en: "Two dental clinics, one clear way to book", zh: "兩間牙醫診所，預約一樣簡單" },
+    title: { en: "Two dental clinics, one tap to book", zh: "兩間牙醫診所，預約一樣簡單" },
     lead: {
       en: "Friendly Dental Centre in Richmond and Little Mountain Dental in Vancouver belong to the same dentist, Dr. Patrick Wu. We design and look after both websites.",
       zh: "列治文的 Friendly Dental Centre 和溫哥華的 Little Mountain Dental，都是吳沛恆醫師的診所。兩間的網站由我們設計，也由我們長期照顧。",
