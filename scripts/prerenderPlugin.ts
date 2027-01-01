@@ -346,7 +346,7 @@ function portfolioPages(rows: FeedRow[]): Page[] {
             url: abs(path, lang),
             ...(image ? { image } : {}),
             creator: { "@id": `${SITE}/#organization` },
-            ...(r.live_url && !/workers\.dev|lovable\.app|pages\.dev/.test(r.live_url) ? { sameAs: r.live_url } : {}),
+            ...(r.live_url && !/workers\.dev|designpreview\.dev|netlify\.app|lovable\.app|pages\.dev/.test(r.live_url) ? { sameAs: r.live_url } : {}),
           },
           crumbs(lang, [
             { name: zh ? "首頁" : "Home", path: "/" },

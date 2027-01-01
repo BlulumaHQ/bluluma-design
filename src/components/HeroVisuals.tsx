@@ -7,7 +7,7 @@ export const HERO_IMAGES = {
   tsai: { src: "/images/hero/tsai-orthodontics-vancouver-website-design.webp", domain: "tsaiorthodontics.ca", alt: "Tsai Orthodontics website designed by Bluluma" },
   friendly: { src: "/images/hero/friendly-dental-centre-richmond-website-design.webp", domain: "friendlydental.ca", alt: "Friendly Dental Centre website designed by Bluluma" },
   ericKim: { src: "/images/hero/eric-kim-realty-vancouver-realtor-website.webp", domain: "erickimrealty.com", alt: "Eric Kim Realty REALTOR® website designed by Bluluma" },
-  onePark: { src: "/images/hero/one-park-richmond-presale-website.webp", domain: "one-park-home.bluluma.com", alt: "One Park pre-sale project website designed by Bluluma" },
+  onePark: { src: "/images/hero/one-park-richmond-presale-website.webp", domain: "oneparkhome-a.designpreview.dev", alt: "One Park pre-sale project website designed by Bluluma" },
   ttop: { src: "/images/hero/ttop-chicken-richmond-restaurant-website.webp", domain: "ttopchicken.com", alt: "TTOP Chicken restaurant website designed by Bluluma" },
   kchen: { src: "/images/hero/k-chen-construction-vancouver-website.webp", domain: "kchencm.com", alt: "K. Chen Construction website designed by Bluluma" },
   shootingstar: { src: "/images/hero/shootingstar-travel-website-design.webp", domain: "shootingstartravel.ca", alt: "Shootingstar Travel website designed by Bluluma" },
