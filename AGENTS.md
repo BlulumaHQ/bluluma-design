@@ -18,4 +18,4 @@
 - All copy is bilingual: add the zh (Traditional Chinese, Taiwan wording) string for every new en string.
 - Languages: EN at `/…`, Traditional (Taiwan wording) at `/zh/…`, Simplified at `/zh-cn/…`. `/zh-cn` is generated, never hand-written: write only EN + zh strings; scripts/prerenderPlugin.ts converts every zh page with OpenCC (`opencc-js`, `twp` -> `cn`) at build time (hreflang en/zh-Hant/zh-Hans/x-default + sitemap come from it), and the browser loads the converter lazily on `/zh-cn` (src/main.tsx, `t()`, src/lib/hansDom.ts catches inline strings). URL/variant helpers live in src/lib/locale.ts.
 - Homepage hero slides and industry landing heroes share components in src/components/HeroVisuals.tsx and IndustryLandingHero.tsx; styles in src/styles/hero.css.
-
+- Deploy gate (2027-01-01): push to `main` only starts the site-check Action. It releases to the `live` branch when there is no red, and Cloudflare deploys from `live` (about 5–10 minutes later). After a push, confirm the Action went green before saying it is live. Never push to `live` or use force without Sony's approval.

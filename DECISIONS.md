@@ -2,6 +2,7 @@
 
 新的放最上面。格式：`- YYYY-MM-DD：決定內容（為什麼）`。資料來源：roadmap.md、AGENTS.md 與 git commit 訊息。
 
+- 2027-01-01｜上線檢查有紅燈就不上線：main 檢查過才推到 live 分支，Cloudflare 從 live 部署｜12 月 18 次紅燈有 16 次已上線｜Claude 提出，Sony 同意先修漏洞
 - 2027-01-01：牙醫案例裡的 AI 電話接待員和櫃台系統標「測試中」。任何一項正式啟用，同一天就要改這篇（`src/lib/caseStories.ts` 的 `next`：標籤、時態、截圖，有真實數字就補上，中英文一起改）。Sony 決定。
 - 2027-01-01：案例頁改成完整版（`src/lib/caseStories.ts` 一個案例一筆資料），第一篇是牙醫（Friendly＋Little Mountain），沿用舊網址 `/case-studies/friendly-dental`。只寫看得到、查得到的事實，不寫沒數據的成效。Sony 決定客戶都已同意公開。
 - 2027-01-01｜案例文章的網站主圖截圖，要選 hero 有照片的那一張，不用只有字的畫面；MLS 房源照片不用（版權）｜Sony 看 Eric Kim 案例時說「hero 一定要有照片的呀」；房源照片一項是 Claude 的判斷｜Sony
