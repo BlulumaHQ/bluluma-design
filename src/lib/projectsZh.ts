@@ -32,6 +32,13 @@ const PROJECTS_ZH: Record<string, ZhFields> = {
     strategy: "商店照玩家的習慣分類，上架、定價和庫存都交給 NightClerk。",
     outcome: "2026 年 12 月，NightClerk 檢查全店 120 次，自動建立 1,029 件新商品。",
   },
+  "unity-tattoo": {
+    description: "溫哥華九位刺青師的店：網站、線上預約和電子同意書。",
+    summary: "九位刺青師各有自己的空間，客人用同一個地方預約。",
+    challenge: "九位刺青師、九種風格，預約前又有很多問題要先問清楚。",
+    strategy: "每位刺青師都上首頁，再用適合手機的短表單，收齊刺青師需要的資料。",
+    outcome: "每位刺青師都有作品頁，預約和同意書都能在線上完成。",
+  },
   "live-at-headwater": {
     description: "現代住宅建案的品牌識別與數位平台。",
     summary: "高端預售建案網站，把對建案的興趣轉換成合格買方的詢問。",
@@ -89,6 +96,7 @@ export const SERVICE_ZH: Record<string, string> = {
   "Marketing Collateral": "行銷物料",
   "MLS IDX Integration": "MLS IDX 整合",
   Automation: "自動化",
+  "Online Booking": "線上預約",
 };
 
 export const localizeProject = (p: Project, lang: "en" | "zh"): Project => {

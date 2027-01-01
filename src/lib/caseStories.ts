@@ -553,4 +553,121 @@ export const caseStories: Record<string, CaseStory> = {
       { to: "/branding/secret-builders-society", label: { en: "See the SBS brand", zh: "看 SBS 的品牌設計" } },
     ],
   },
+  "unity-tattoo": {
+    metaTitle: { en: "Tattoo Shop Website Case Study: Unity Tattoo | Bluluma", zh: "刺青店網站案例：Unity Tattoo｜Bluluma" },
+    metaDescription: {
+      en: "Website, booking form, digital consent form and SEO for Unity Tattoo, a nine-artist shop on Commercial Drive in Vancouver.",
+      zh: "溫哥華 Commercial Drive 刺青店 Unity Tattoo 的案例：九位刺青師各有自己的頁面，線上預約、電子同意書和 SEO 一次做好。",
+    },
+    title: { en: "Nine artists, one place to book", zh: "九位刺青師，一個地方預約" },
+    lead: {
+      en: "Unity Tattoo has been on Commercial Drive in Vancouver since 2011. We designed the website so each of its nine artists gets seen, and so a customer can go from an idea to a booking request on a phone.",
+      zh: "Unity Tattoo 從 2011 年起就在溫哥華的 Commercial Drive。我們設計的網站，讓九位刺青師都被看見，客人有了想法，用手機就能送出預約。",
+    },
+    facts: [
+      { label: { en: "Client", zh: "客戶" }, value: { en: "Unity Tattoo", zh: "Unity Tattoo" } },
+      { label: { en: "Shop", zh: "店面" }, value: { en: "Commercial Drive, Vancouver, BC", zh: "溫哥華 Commercial Drive" } },
+      { label: { en: "Our work", zh: "我們負責" }, value: { en: "Website, booking form, digital consent form, SEO", zh: "網站、預約表單、電子同意書、SEO" } },
+      { label: { en: "New home page", zh: "首頁改版" }, value: { en: "December 2026", zh: "2026 年 12 月" } },
+    ],
+    hero: [
+      { name: { en: "The shop", zh: "店面" }, url: "https://unity-tattoo.com", desktop: { src: `${IMG}/unity-tattoo-shop-website-vancouver.webp`, w: 1381, h: 863, alt: { en: "Unity Tattoo home page with a photo of the hand-painted shop window", zh: "Unity Tattoo 首頁，店面手繪櫥窗的照片" } } },
+      { name: { en: "The artists", zh: "刺青師" }, url: "https://unity-tattoo.com", desktop: { src: `${IMG}/unity-tattoo-artist-slide-soodie-yang.webp`, w: 1381, h: 863, alt: { en: "Home page slide for artist Soodie Yang with a dragonfly back tattoo", zh: "刺青師 Soodie Yang 的首頁輪播，背部蜻蜓刺青" } } },
+    ],
+    problem: {
+      heading: { en: "The challenge", zh: "要解決的事" },
+      body: [
+        {
+          en: "People choose a tattoo artist by their work. Unity has nine artists, and their styles run from realism to neo-traditional to fine line. One photo of the shop can't show that.",
+          zh: "客人選刺青師，看的是作品。Unity 有九位刺青師，風格從寫實、新傳統到細線都有，光放一張店面照片，看不出來。",
+        },
+        {
+          en: "Then there is the back and forth. Before anyone can say yes, the artist needs to know the size, the placement, the style and what the customer has in mind.",
+          zh: "接著是來回問問題。刺青師要先知道尺寸、位置、風格，還有客人腦中的畫面，才有辦法答應。",
+        },
+      ],
+    },
+    work: [
+      {
+        heading: { en: "Every artist gets the front page", zh: "每位刺青師都上首頁" },
+        body: {
+          en: "The home page moves through the shop and all nine artists. Each slide puts a large photo of their work beside their name and style, with a button to book that person.",
+          zh: "首頁輪播從店面開始，九位刺青師一個一個出場。每一頁都是一張大大的作品，旁邊是名字和風格，按一下就能找這位刺青師預約。",
+        },
+        desktop: { src: `${IMG}/unity-tattoo-artist-slide-heather-drew.webp`, w: 1381, h: 863, alt: { en: "Home page slide for artist Heather Drew with a realistic dog portrait tattoo", zh: "刺青師 Heather Drew 的首頁輪播，寫實小狗刺青" } },
+      },
+      {
+        heading: { en: "Find the style, then the person", zh: "先找風格，再找人" },
+        body: {
+          en: "Scroll down and the artists are listed by name, style and a signature piece. Each one has a full page with a portfolio, a short story about how they work and a link to their Instagram.",
+          zh: "往下滑，可以看到每位刺青師的名字、風格和代表作。點進去是個人頁面，有作品集、創作方式的介紹和 Instagram。",
+        },
+        desktop: { src: `${IMG}/unity-tattoo-artist-list.webp`, w: 1381, h: 863, alt: { en: "Artist list on the Unity Tattoo website showing Jesse Kvarnstrom and Soodie Yang", zh: "Unity Tattoo 網站的刺青師列表，Jesse Kvarnstrom 和 Soodie Yang" } },
+      },
+      {
+        heading: { en: "The paperwork happens on the phone", zh: "手機上就填好" },
+        body: {
+          en: "The booking form asks what an artist needs to know before replying. The consent form moved online too, so customers can read it and sign before they arrive.",
+          zh: "預約表單會先問好刺青師需要知道的事。同意書也搬到線上，客人到店之前就能看完、簽好。",
+        },
+        points: [
+          { en: "Booking in three steps, with up to three reference photos", zh: "預約三個步驟，可以附上最多三張參考照片" },
+          { en: "Choose one artist or several, plus preferred days and times", zh: "可以選一位或好幾位刺青師，以及方便的日子和時段" },
+          { en: "Consent form in four steps, signed with a finger", zh: "同意書四個步驟，用手指就能簽名" },
+        ],
+        phones: [
+          { src: `${IMG}/unity-tattoo-booking-form-mobile.webp`, w: 494, h: 992, alt: { en: "First step of the Unity Tattoo booking form on a phone", zh: "手機上的 Unity Tattoo 預約表單第一步" } },
+          { src: `${IMG}/unity-tattoo-consent-form-mobile.webp`, w: 494, h: 992, alt: { en: "First step of the Unity Tattoo consent form on a phone", zh: "手機上的 Unity Tattoo 刺青同意書第一步" } },
+        ],
+      },
+      {
+        heading: { en: "Built to be found by style", zh: "搜尋風格，也找得到" },
+        body: {
+          en: "People search for a kind of tattoo as well as a shop name, so the site is set up for both.",
+          zh: "客人會搜尋店名，也會搜尋想要的刺青風格，所以兩種我們都準備好了。",
+        },
+        points: [
+          { en: "Each artist's page has its own title, style and description for Google", zh: "每位刺青師的頁面，都有給 Google 看的專屬標題、風格和介紹" },
+          { en: "A separate page for fine line tattoos in Vancouver", zh: "另外做了一頁溫哥華細線刺青" },
+          { en: "Links from the old website lead to the matching new page", zh: "舊網站的連結，會自動帶到對應的新頁面" },
+        ],
+      },
+    ],
+    now: {
+      heading: { en: "Live on the site today", zh: "網站上現在有的" },
+      items: [
+        { value: { en: "9", zh: "9" }, label: { en: "artists, each with their own page", zh: "位刺青師，各有自己的頁面" } },
+        { value: { en: "107", zh: "107" }, label: { en: "tattoo photos across their portfolios", zh: "張作品照，放在他們的作品集裡" } },
+        { value: { en: "3", zh: "3" }, label: { en: "steps to send a booking request", zh: "個步驟送出預約" } },
+        { value: { en: "4", zh: "4" }, label: { en: "steps to complete the consent form", zh: "個步驟填好同意書" } },
+      ],
+    },
+    faq: [
+      {
+        q: { en: "Does each artist need their own page?", zh: "每位刺青師都需要自己的頁面嗎？" },
+        a: {
+          en: "It helps. Customers compare work before they choose, and a page for each artist gives Google something to show when people search for a name or a style.",
+          zh: "有會比較好。客人會先比較作品再決定，而且有人搜尋刺青師的名字或風格時，Google 也有頁面可以顯示。",
+        },
+      },
+      {
+        q: { en: "Can customers send reference photos with a booking?", zh: "預約時可以附參考照片嗎？" },
+        a: {
+          en: "Yes. On this site they can add up to three, along with size, placement and style.",
+          zh: "可以。這個網站最多可以附三張，再加上尺寸、位置和風格。",
+        },
+      },
+      {
+        q: { en: "Can this work for other shops with a team?", zh: "其他有團隊的店也適用嗎？" },
+        a: {
+          en: "Yes. Hair salons, clinics and studios have the same question to answer: who should I book with?",
+          zh: "適用。髮廊、診所和工作室的客人都會問同一件事：我該約哪一位？",
+        },
+      },
+    ],
+    links: [
+      { to: "/services/web-design", label: { en: "Website design", zh: "網站設計" } },
+      { to: "/case-studies/secret-builders-society", label: { en: "The toy shop that shares the space", zh: "看同一個店面裡的玩具店" } },
+    ],
+  },
 };
