@@ -29,6 +29,8 @@ export interface CaseStory {
     heading: Text; body: Text; link: { href: string; hrefZh: string; label: Text };
     steps: { title: Text; body: Text }[]; statsLabel: Text; stats: { value: string; label: Text }[]; note: Text;
   };
+  /** One of our own products that fits this trade. Never written as if the client uses it. */
+  product?: { icon: string; name: Text; tag: Text; heading: Text; body: Text; points: Text[]; link: { href: string; label: Text }; shot: Shot };
   now: { heading: Text; items: { value: Text; label: Text }[] };
   quote?: { text: Text; name: string; role: Text };
   faq: { q: Text; a: Text }[];
@@ -633,6 +635,24 @@ export const caseStories: Record<string, CaseStory> = {
         ],
       },
     ],
+    product: {
+      icon: `${IMG}/inktuo-app-icon.webp`,
+      name: { en: "InkTuo", zh: "墨拓 InkTuo" },
+      tag: { en: "An app by Bluluma", zh: "Bluluma 自己做的 App" },
+      heading: { en: "We also made an app for tattoo artists", zh: "我們也為刺青師做了一個 App" },
+      body: {
+        en: "It's called 拓 (Tuo), the Chinese word for taking a rubbing. Upload a drawing or photo, enter the size the client wants, and it becomes a stencil ready to print.",
+        zh: "它叫「拓」，就是拓印的拓。上傳圖稿或照片，輸入客人要的尺寸，就變成可以列印的轉印稿。",
+      },
+      points: [
+        { en: "Starts with the size, in centimetres or inches", zh: "先問尺寸，公分、英吋都可以" },
+        { en: "Splits large pieces across pages, with a ruler on each page to check the print", zh: "大圖自動分頁，每頁附校正尺，印出來可以量" },
+        { en: "Chinese calligraphy fonts for names and words", zh: "內建中文書法字型，刺名字、刺字都方便" },
+        { en: "Client images stay on the artist's own device", zh: "客人的圖留在刺青師自己的裝置上，不會上傳" },
+      ],
+      link: { href: "https://inktuo.bluluma.com", label: { en: "Try it free during the beta", zh: "測試期間免費試用" } },
+      shot: { src: `${IMG}/inktuo-tattoo-stencil-app-en.webp`, srcZh: `${IMG}/inktuo-tattoo-stencil-app-zh.webp`, w: 1600, h: 1000, alt: { en: "InkTuo app turning a moth drawing into a 12 cm wide tattoo stencil", zh: "「拓」把飛蛾圖稿轉成 12 公分寬的刺青轉印稿" } },
+    },
     now: {
       heading: { en: "Live on the site today", zh: "網站上現在有的" },
       items: [

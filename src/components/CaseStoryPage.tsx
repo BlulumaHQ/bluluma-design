@@ -104,6 +104,19 @@ export default function CaseStoryPage({ story, industry, tt }: { story: CaseStor
         </>
       )}
 
+      {story.product && (
+        <section className="cst-product site-dark"><div className="site-container">
+          <div>
+            <p className="cst-product-name"><img src={story.product.icon} width={56} height={56} alt="" loading="lazy" /><span><strong>{pick(story.product.name, tt)}</strong>{pick(story.product.tag, tt)}</span></p>
+            <h2>{pick(story.product.heading, tt)}</h2>
+            <p>{pick(story.product.body, tt)}</p>
+            <ul>{story.product.points.map((p) => <li key={p.en}>{pick(p, tt)}</li>)}</ul>
+            <a href={story.product.link.href} target="_blank" rel="noopener">{pick(story.product.link.label, tt)}</a>
+          </div>
+          <Img shot={story.product.shot} tt={tt} />
+        </div></section>
+      )}
+
       <section className="cst-now"><div className="site-container">
         <h2>{pick(story.now.heading, tt)}</h2>
         <dl>{story.now.items.map((i) => <div key={i.label.en}><dt>{pick(i.value, tt)}</dt><dd>{pick(i.label, tt)}</dd></div>)}</dl>
