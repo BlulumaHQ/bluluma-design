@@ -32,7 +32,7 @@
 .site-footer-social a { display: grid; place-items: center; width: 44px; height: 44px; }
 .site-footer-social svg { width: 20px; height: 20px; }
 .site-footer-legal { display: flex; flex-wrap: wrap; align-items: center; column-gap: 16px; font-size: 13px; color: #AEB9D0; }
-.site-footer-legal p { flex-basis: 100%; }
+.site-footer .site-footer-legal p { flex: 0 0 100%; max-width: none; }
 .site-footer-legal a { display: inline-flex; align-items: center; min-height: 40px; color: #AEB9D0; }
 
 @media (hover: hover) {
@@ -64,7 +64,7 @@
   .site-footer-home { display: block; }
   .site-footer-home img { height: 60px; width: auto; }
   .site-footer-legal { column-gap: 24px; margin-top: 20px; font-size: 14px; }
-  .site-footer-legal p { flex-basis: auto; }
+  .site-footer .site-footer-legal p { flex: none; }
 }
 
 @media (min-width: 1280px) {
