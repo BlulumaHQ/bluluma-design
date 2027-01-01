@@ -24,6 +24,11 @@ export interface CaseStory {
   };
   /** Real measured numbers only, with the source and the exact dates in `note`. */
   results?: { heading: Text; body: Text; label: Text; bars: { label: Text; value: number }[]; note: Text; extra: { value: Text; label: Text }[] };
+  /** The automation running behind the site, with counts from its own run log. */
+  engine?: {
+    heading: Text; body: Text; link: { href: string; hrefZh: string; label: Text };
+    steps: { title: Text; body: Text }[]; statsLabel: Text; stats: { value: string; label: Text }[]; note: Text;
+  };
   now: { heading: Text; items: { value: Text; label: Text }[] };
   quote?: { text: Text; name: string; role: Text };
   faq: { q: Text; a: Text }[];
@@ -421,6 +426,131 @@ export const caseStories: Record<string, CaseStory> = {
     links: [
       { to: "/real-estate", label: { en: "Websites for realtors", zh: "房仲網站方案" } },
       { to: "/services/ai-automation", label: { en: "Automation for small business", zh: "小商家自動化" } },
+    ],
+  },
+  "secret-builders-society": {
+    metaTitle: { en: "Shopify Automation Case Study: Gundam & Toy Shop | Bluluma", zh: "Shopify 自動化案例：鋼彈玩具店網站｜Bluluma" },
+    metaDescription: {
+      en: "Brand, online store and NightClerk automation for a Vancouver Gundam and toy shop. 3,100+ products listed, priced and kept in stock without manual updates.",
+      zh: "溫哥華鋼彈玩具店的品牌、網路商店和 NightClerk 自動化案例：3,100 多件商品，上架、定價、庫存全部自動更新。",
+    },
+    title: { en: "3,000 products, all on autopilot", zh: "三千件商品，全自動上架" },
+    lead: {
+      en: "Secret Builders Society sells Gundam kits, figures and collectibles from a few shelves on Commercial Drive in Vancouver. We designed the brand and the online store. NightClerk, our automation system, runs the catalogue behind it.",
+      zh: "Secret Builders Society 在溫哥華 Commercial Drive 的幾排架子上，賣鋼彈模型、公仔和收藏品。品牌和網路商店由我們設計，背後的三千件商品，由我們的自動化系統 NightClerk 打理。",
+    },
+    facts: [
+      { label: { en: "Client", zh: "客戶" }, value: { en: "Secret Builders Society (SBS)", zh: "Secret Builders Society（SBS）" } },
+      { label: { en: "Shop", zh: "店面" }, value: { en: "Commercial Drive, Vancouver, BC", zh: "溫哥華 Commercial Drive" } },
+      { label: { en: "Our work", zh: "我們負責" }, value: { en: "Brand identity, Shopify store design, NightClerk automation", zh: "品牌識別、Shopify 商店設計、NightClerk 自動化" } },
+      { label: { en: "Online since", zh: "上線時間" }, value: { en: "November 2026", zh: "2026 年 11 月" } },
+    ],
+    hero: [
+      { name: { en: "For builders", zh: "給模型玩家" }, url: "https://secretbuilderssociety.ca", desktop: { src: `${IMG}/secret-builders-society-gundam-online-store-vancouver.webp`, w: 1373, h: 742, alt: { en: "Secret Builders Society online store home page with three Gundam model kits", zh: "Secret Builders Society 網路商店首頁，三台鋼彈模型" } } },
+      { name: { en: "The real shop", zh: "真實店面" }, url: "https://secretbuilderssociety.ca", desktop: { src: `${IMG}/secret-builders-society-toy-shop-website.webp`, w: 1373, h: 742, alt: { en: "Secret Builders Society home page with a photo of the shelves in the Vancouver shop", zh: "Secret Builders Society 首頁，溫哥華店內的真實陳列架" } } },
+    ],
+    problem: {
+      heading: { en: "The problem", zh: "原本的問題" },
+      body: [
+        {
+          en: "The shop is a few shelves. The supplier's catalogue has thousands of products, and it changes every day. Kits sell out, new ones arrive, and pre-orders open and close.",
+          zh: "店面只有幾排架子，供應商的目錄卻有好幾千件商品，而且每天在變：有的賣完、有的剛到、預購有的開始、有的截止。",
+        },
+        {
+          en: "Keeping up by hand would be a full-time job, and a small shop doesn't have a person to spare for it. Collectors also notice details, so a generic store template was never going to win them over.",
+          zh: "用手動更新，等於要多請一個人全職做，小店負擔不起。收藏玩家又特別在意細節，套版的網站打動不了他們。",
+        },
+      ],
+    },
+    work: [
+      {
+        heading: { en: "A brand collectors want on the shelf", zh: "玩家會喜歡的品牌" },
+        body: {
+          en: "The logo is a cube, like a part waiting to be built. Look at its three faces and you find the letters S, B and S. The same cube turns up across the store, down to the buttons that move the home page slides.",
+          zh: "Logo 是一個立方體，像一個等著被組裝的零件。仔細看三個面，就會找到 S、B、S 三個字母。整個網站都有它，連切換首頁輪播的按鈕，也是一顆顆小方塊。",
+        },
+        desktop: { src: `${IMG}/secret-builders-society-brand-mockups.webp`, w: 1056, h: 700, alt: { en: "Design mockups of the Secret Builders Society logo on business cards, a phone, a bag, a sticker and a box", zh: "Secret Builders Society Logo 的設計示意圖：名片、手機、紙袋、貼紙和包裝盒" } },
+      },
+      {
+        heading: { en: "Sorted the way collectors shop", zh: "照玩家的習慣分類" },
+        body: {
+          en: "A Gundam builder doesn't search for \"toys\". They look for a grade, a scale or a series. So the store is organised that way, and every filter shows how many products are waiting behind it.",
+          zh: "買鋼彈的人不會搜尋「玩具」，他們找的是等級、比例和作品。所以整間店照這個邏輯分類，每個篩選旁邊都會顯示有幾件商品。",
+        },
+        points: [
+          { en: "Gundam by grade: EG, HG, RG, MG, PG and SD", zh: "鋼彈依等級分：EG、HG、RG、MG、PG、SD" },
+          { en: "Everything else by type, scale, maker, series and price", zh: "其他商品依類型、比例、廠牌、作品和價錢分" },
+          { en: "Three guides for first-time builders, from grades to tools", zh: "三篇新手指南，從等級到工具都有" },
+        ],
+        desktop: { src: `${IMG}/secret-builders-society-gundam-grade-filters.webp`, w: 1373, h: 801, alt: { en: "Gundam model kits filtered by Master Grade, with counts beside each filter", zh: "鋼彈模型以 Master Grade 篩選，每個選項旁邊顯示數量" } },
+      },
+      {
+        heading: { en: "Pre-orders without the guesswork", zh: "預購，清清楚楚" },
+        body: {
+          en: "Collectors often pay months before a figure is released. Each pre-order shows when it is expected to ship, and the store explains that the maker can change the date. When ordering closes, the product comes down.",
+          zh: "收藏玩家常常提早好幾個月付款。每件預購商品都會寫預計什麼時候出貨，也會說明日期可能由廠商調整。預購截止後，商品就會下架。",
+        },
+        desktop: { src: `${IMG}/secret-builders-society-preorder-page.webp`, w: 1373, h: 801, alt: { en: "Pre-order page of the Secret Builders Society online store", zh: "Secret Builders Society 網路商店的預購頁" } },
+      },
+    ],
+    engine: {
+      heading: { en: "NightClerk runs the store behind the store", zh: "NightClerk 在背後顧店" },
+      body: {
+        en: "Several times a day, NightClerk compares the store with the supplier and fixes whatever no longer matches. The owner sets the rules once. Nobody has to sit down and update products.",
+        zh: "NightClerk 每天好幾次，把商店和供應商的資料對一遍，不一樣的地方自己改好。店主只要定一次規則，就不用再坐下來更新商品。",
+      },
+      link: { href: "https://nightclerk.ca/", hrefZh: "https://nightclerk.ca/zh", label: { en: "See what NightClerk does", zh: "看看 NightClerk 能做什麼" } },
+      steps: [
+        { title: { en: "Adds what's new", zh: "新商品自己上架" }, body: { en: "New products go into the store with photos, details and the right category.", zh: "照片、資料和分類都一起放好。" } },
+        { title: { en: "Sets the price", zh: "價錢自己算好" }, body: { en: "Prices follow the owner's own rules. A price the owner sets by hand stays as it is.", zh: "照店主定的規則計算。店主自己改過的價錢，系統不會動。" } },
+        { title: { en: "Watches the stock", zh: "庫存自己更新" }, body: { en: "When the supplier sells out, customers can no longer order it.", zh: "供應商賣完了，客人就不會再買到。" } },
+        { title: { en: "Changes the front window", zh: "首頁自己換檔期" }, body: { en: "The home page picks new pre-orders and seasonal products by itself.", zh: "首頁輪播會自己挑新的預購和節日商品。" } },
+        { title: { en: "Calls us when something looks wrong", zh: "不對勁就通知我們" }, body: { en: "If the supplier's data looks incomplete, it sends us an alert so we can check.", zh: "供應商的資料看起來不完整時，系統會發警示，由我們來檢查。" } },
+      ],
+      statsLabel: { en: "NightClerk's December 2026", zh: "NightClerk 的 2026 年 12 月" },
+      stats: [
+        { value: "120", label: { en: "times it checked the whole store", zh: "次全店檢查" } },
+        { value: "1,029", label: { en: "new products created", zh: "件新商品自動建立" } },
+        { value: "915", label: { en: "stock levels corrected", zh: "次庫存更新" } },
+        { value: "6,689", label: { en: "products compared in its last check of the year", zh: "件商品，是年底最後一次檢查比對的數量" } },
+      ],
+      note: { en: "Source: NightClerk's own run log for the store, December 1 to 31, 2026.", zh: "資料來源：NightClerk 在這間店的執行紀錄，2026 年 12 月 1 日到 31 日。" },
+    },
+    now: {
+      heading: { en: "Live in the store today", zh: "商店裡現在有的" },
+      items: [
+        { value: { en: "3,162", zh: "3,162" }, label: { en: "products listed on January 1, 2027", zh: "件商品（2027 年 1 月 1 日）" } },
+        { value: { en: "465", zh: "465" }, label: { en: "of them open for pre-order", zh: "件正在開放預購" } },
+        { value: { en: "3", zh: "3" }, label: { en: "guides for first-time builders", zh: "篇新手指南" } },
+        { value: { en: "12", zh: "12" }, label: { en: "featured brands to browse", zh: "個主打品牌" } },
+      ],
+    },
+    faq: [
+      {
+        q: { en: "Can a Shopify store update its products automatically?", zh: "Shopify 商店可以自動更新商品嗎？" },
+        a: {
+          en: "Yes. NightClerk connects to your supplier's catalogue, then adds new products, applies your pricing and keeps stock levels current.",
+          zh: "可以。NightClerk 會連接你的供應商目錄，自動加入新商品、套用你的定價，並讓庫存保持最新。",
+        },
+      },
+      {
+        q: { en: "Do I lose control of my prices?", zh: "這樣我還能自己決定價錢嗎？" },
+        a: {
+          en: "No. You decide the pricing rules. Any product you price yourself is left alone.",
+          zh: "可以。定價規則由你決定，你自己改過價錢的商品，系統不會動它。",
+        },
+      },
+      {
+        q: { en: "What if the supplier's system goes down?", zh: "供應商的系統出問題怎麼辦？" },
+        a: {
+          en: "NightClerk sends us an alert when a check fails or the data looks incomplete, and we look into it.",
+          zh: "檢查失敗或資料不完整時，NightClerk 會通知我們，由我們處理。",
+        },
+      },
+    ],
+    links: [
+      { to: "/services/ecommerce-websites", label: { en: "Online store design", zh: "網路商店設計" } },
+      { to: "/branding/secret-builders-society", label: { en: "See the SBS brand", zh: "看 SBS 的品牌設計" } },
     ],
   },
 };

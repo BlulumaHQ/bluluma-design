@@ -16,7 +16,7 @@ export default function CaseStoryPage({ story, industry, tt }: { story: CaseStor
 
       <div className="site-container cst-hero">
         {story.hero.map((h) => (
-          <figure key={h.url}>
+          <figure key={h.desktop.src}>
             <Img shot={h.desktop} tt={tt} eager />
             <figcaption><strong>{pick(h.name, tt)}</strong><a href={h.url} target="_blank" rel="noopener">{h.url.replace("https://", "").replace(/\/$/, "")}</a></figcaption>
           </figure>
@@ -43,6 +43,22 @@ export default function CaseStoryPage({ story, industry, tt }: { story: CaseStor
           {w.desktop && <div className="cst-shot"><Img shot={w.desktop} tt={tt} /></div>}
         </div></section>
       ))}
+
+      {story.engine && (
+        <section className="cst-results cst-engine site-dark"><div className="site-container">
+          <div>
+            <h2>{pick(story.engine.heading, tt)}</h2>
+            <p>{pick(story.engine.body, tt)}</p>
+            <p><a href={tt(story.engine.link.href, story.engine.link.hrefZh)} target="_blank" rel="noopener">{pick(story.engine.link.label, tt)}</a></p>
+          </div>
+          <ol>{story.engine.steps.map((x) => <li key={x.title.en}><strong>{pick(x.title, tt)}</strong><span>{pick(x.body, tt)}</span></li>)}</ol>
+          <div className="cst-engine-stats">
+            <h3>{pick(story.engine.statsLabel, tt)}</h3>
+            <dl>{story.engine.stats.map((x) => <div key={x.label.en}><dt>{x.value}</dt><dd>{pick(x.label, tt)}</dd></div>)}</dl>
+            <small>{pick(story.engine.note, tt)}</small>
+          </div>
+        </div></section>
+      )}
 
       {story.results && (
         <section className="cst-results site-dark"><div className="site-container">

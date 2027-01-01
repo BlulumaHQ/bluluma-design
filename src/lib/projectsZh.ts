@@ -25,6 +25,13 @@ const PROJECTS_ZH: Record<string, ZhFields> = {
     strategy: "網站接上 CREA 官方房源資料，每一頁都有英文和韓文。",
     outcome: "新房源會自己出現在網站上，Eric 不用再輸入第二次。",
   },
+  "secret-builders-society": {
+    description: "溫哥華鋼彈玩具店的品牌、Shopify 商店和 NightClerk 自動化。",
+    summary: "為溫哥華鋼彈玩具店設計品牌、網路商店，以及背後的自動化系統。",
+    challenge: "一間小店、幾排架子，供應商卻有好幾千件商品，而且每天在變。",
+    strategy: "商店照玩家的習慣分類，上架、定價和庫存都交給 NightClerk。",
+    outcome: "2026 年 12 月，NightClerk 檢查全店 120 次，自動建立 1,029 件新商品。",
+  },
   "live-at-headwater": {
     description: "現代住宅建案的品牌識別與數位平台。",
     summary: "高端預售建案網站，把對建案的興趣轉換成合格買方的詢問。",
@@ -81,6 +88,7 @@ export const SERVICE_ZH: Record<string, string> = {
   "Website Platform": "網站平台",
   "Marketing Collateral": "行銷物料",
   "MLS IDX Integration": "MLS IDX 整合",
+  Automation: "自動化",
 };
 
 export const localizeProject = (p: Project, lang: "en" | "zh"): Project => {
