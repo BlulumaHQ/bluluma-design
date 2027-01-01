@@ -11,6 +11,13 @@ const PROJECTS_ZH: Record<string, ZhFields> = {
     strategy: "預約按鈕一直留在畫面上，植牙有中英文專頁，常見問題在打電話之前就找得到答案。",
     outcome: "兩間診所各有自己的設計和線上預約，病人可以用自己的語言看網站。",
   },
+  "tsai-orthodontics": {
+    description: "溫哥華齒顎矯正專科診所的雙語網站與搜尋優化。",
+    summary: "溫哥華 Main Street 矯正專科診所的中英雙語網站與 SEO。",
+    challenge: "中文版跟英文版共用同一個網址，用中文搜尋的病人找不到診所。",
+    strategy: "中英文各 18 頁、各有網址，每項療程一頁，每個月持續做 Google 和 AI 搜尋優化。",
+    outcome: "Google 帶來的點擊，從 2026 年 10 月的 96 次增加到 12 月的 147 次。",
+  },
   "live-at-headwater": {
     description: "現代住宅建案的品牌識別與數位平台。",
     summary: "高端預售建案網站，把對建案的興趣轉換成合格買方的詢問。",

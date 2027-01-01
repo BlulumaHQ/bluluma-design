@@ -44,5 +44,4 @@ export const featuredPortfolioProjects = [...projects]
 
 export const caseStudyProjects = [...projects]
   .filter((project) => project.caseStudy)
-  .sort((a, b) => b.year - a.year)
-  .slice(0, 6);
+  .sort((a, b) => b.year - a.year);

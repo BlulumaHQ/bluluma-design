@@ -13,7 +13,7 @@ export interface CaseStory {
   title: Text;
   lead: Text;
   facts: { label: Text; value: Text }[];
-  hero: { desktop: Shot; name: string; url: string }[];
+  hero: { desktop: Shot; name: Text; url: string }[];
   problem: { heading: Text; body: Text[] };
   work: { heading: Text; body: Text; points?: Text[]; desktop?: Shot; phones?: Shot[] }[];
   /** Work still in testing. Always labelled as such. */
@@ -22,6 +22,8 @@ export interface CaseStory {
     phone: { tag: Text; heading: Text; body: Text; points: Text[]; callLabel: Text; call: { who: "ai" | "caller"; text: Text }[] };
     desk: { tag: Text; heading: Text; body: Text; points: Text[]; shot: Shot; caption: Text };
   };
+  /** Real measured numbers only, with the source and the exact dates in `note`. */
+  results?: { heading: Text; body: Text; label: Text; bars: { label: Text; value: number }[]; note: Text; extra: { value: Text; label: Text }[] };
   now: { heading: Text; items: { value: Text; label: Text }[] };
   quote?: { text: Text; name: string; role: Text };
   faq: { q: Text; a: Text }[];
@@ -33,6 +35,7 @@ export const pick = (x: Text, tt: Tt) => tt(x.en, x.zh);
 const IMG = "/images/case-studies";
 const wide = { w: 1600, h: 1000 };
 const phone = { w: 600, h: 1298 };
+const live = { w: 1373, h: 858 };
 
 export const caseStories: Record<string, CaseStory> = {
   "friendly-dental": {
@@ -56,8 +59,8 @@ export const caseStories: Record<string, CaseStory> = {
       { label: { en: "Languages", zh: "語言" }, value: { en: "English, Chinese, Japanese", zh: "英文、中文、日文" } },
     ],
     hero: [
-      { name: "Friendly Dental Centre", url: "https://friendlydental.ca", desktop: { src: `${IMG}/friendly-dental-centre-richmond-website-home.webp`, srcZh: `${IMG}/friendly-dental-centre-richmond-website-home-chinese.webp`, ...wide, alt: { en: "Friendly Dental Centre home page with the clinic lounge and a Book Appointment button", zh: "Friendly Dental Centre 首頁，診所候診區照片與預約按鈕" } } },
-      { name: "Little Mountain Dental", url: "https://littlemountaindental.ca", desktop: { src: `${IMG}/little-mountain-dental-vancouver-website-home.webp`, srcZh: `${IMG}/little-mountain-dental-vancouver-website-home-chinese.webp`, ...wide, alt: { en: "Little Mountain Dental home page with the clinic waiting area and a Book Online button", zh: "Little Mountain Dental 首頁，診所候診區照片與線上預約按鈕" } } },
+      { name: { en: "Friendly Dental Centre", zh: "Friendly Dental Centre" }, url: "https://friendlydental.ca", desktop: { src: `${IMG}/friendly-dental-centre-richmond-website-home.webp`, srcZh: `${IMG}/friendly-dental-centre-richmond-website-home-chinese.webp`, ...wide, alt: { en: "Friendly Dental Centre home page with the clinic lounge and a Book Appointment button", zh: "Friendly Dental Centre 首頁，診所候診區照片與預約按鈕" } } },
+      { name: { en: "Little Mountain Dental", zh: "Little Mountain Dental" }, url: "https://littlemountaindental.ca", desktop: { src: `${IMG}/little-mountain-dental-vancouver-website-home.webp`, srcZh: `${IMG}/little-mountain-dental-vancouver-website-home-chinese.webp`, ...wide, alt: { en: "Little Mountain Dental home page with the clinic waiting area and a Book Online button", zh: "Little Mountain Dental 首頁，診所候診區照片與線上預約按鈕" } } },
     ],
     problem: {
       heading: { en: "The problem", zh: "原本的問題" },
@@ -191,6 +194,124 @@ export const caseStories: Record<string, CaseStory> = {
     links: [
       { to: "/healthcare", label: { en: "Websites for clinics", zh: "診所網站方案" } },
       { to: "/branding/friendly-dental", label: { en: "Friendly Dental brand identity", zh: "Friendly Dental 品牌識別" } },
+    ],
+  },
+  "tsai-orthodontics": {
+    metaTitle: { en: "Orthodontist Website & SEO Case Study, Vancouver | Bluluma", zh: "矯正診所網站與 SEO 案例：Tsai Orthodontics｜Bluluma" },
+    metaDescription: {
+      en: "How we built a bilingual website and SEO program for Tsai Orthodontics in Vancouver, and what changed in Google search from October to December 2026.",
+      zh: "溫哥華 Tsai Orthodontics 的中英雙語網站與 SEO 案例：2026 年 10 月到 12 月，Google 搜尋帶來的點擊有什麼變化。",
+    },
+    title: { en: "An orthodontist patients can find in two languages", zh: "中文英文，病人都找得到" },
+    lead: {
+      en: "Tsai Orthodontics is a specialist practice on Main Street in Vancouver, led by Dr. Andrew Tsai. We built the website and run its search program in English and Chinese.",
+      zh: "Tsai Orthodontics 是溫哥華 Main Street 的齒顎矯正專科診所，由蔡忠霖醫師主持。網站由我們設計製作，中英文的搜尋優化（SEO）也由我們負責。",
+    },
+    facts: [
+      { label: { en: "Client", zh: "客戶" }, value: { en: "Dr. Andrew Tsai", zh: "蔡忠霖醫師" } },
+      { label: { en: "Clinic", zh: "診所" }, value: { en: "Main Street, Vancouver, BC", zh: "溫哥華 Main Street" } },
+      { label: { en: "Our work", zh: "我們負責" }, value: { en: "Website, forms, hosting, SEO and AI search", zh: "網站、表單、主機、SEO 與 AI 搜尋" } },
+      { label: { en: "Languages", zh: "語言" }, value: { en: "English and Traditional Chinese", zh: "英文、繁體中文" } },
+    ],
+    hero: [
+      { name: { en: "English site", zh: "英文網站" }, url: "https://tsaiorthodontics.ca", desktop: { src: `${IMG}/tsai-orthodontics-vancouver-website-home.webp`, ...live, alt: { en: "Tsai Orthodontics English home page with Dr. Andrew Tsai at the reception desk", zh: "Tsai Orthodontics 英文首頁，蔡忠霖醫師站在診所櫃台" } } },
+      { name: { en: "Chinese site", zh: "中文網站" }, url: "https://tsaiorthodontics.ca/zh-tw/", desktop: { src: `${IMG}/tsai-orthodontics-vancouver-website-home-chinese.webp`, ...live, alt: { en: "Tsai Orthodontics Chinese home page", zh: "Tsai Orthodontics 中文首頁" } } },
+    ],
+    problem: {
+      heading: { en: "The problem", zh: "原本的問題" },
+      body: [
+        {
+          en: "Dr. Tsai sees patients in English and Mandarin. But the Chinese version of his website shared one address with the English one, so Google had no Chinese page to show.",
+          zh: "蔡醫師用英文和中文看診。但網站的中文版跟英文版共用同一個網址，Google 沒有中文頁可以顯示，用中文搜尋的人就找不到。",
+        },
+        {
+          en: "He also does work many dentists do not, such as widening a narrow upper jaw without surgery. Patients who need that search for it by name. The site had to answer them, not just say \"braces and Invisalign\".",
+          zh: "他也做很多牙醫不做的療程，例如不開刀擴張狹窄的上顎。需要的病人會直接搜尋療程名稱，網站不能只寫「牙套和隱形牙套」。",
+        },
+      ],
+    },
+    work: [
+      {
+        heading: { en: "Every page has its own Chinese address", zh: "每頁都有中文網址" },
+        body: {
+          en: "We gave all 18 pages a full Chinese version with its own web address, title and description. Google can now list the Chinese page for a Chinese search and the English page for an English one.",
+          zh: "18 個頁面都有完整的中文版，各有自己的網址、標題和說明。現在用中文搜尋，Google 可以顯示中文頁；用英文搜尋，就顯示英文頁。",
+        },
+        desktop: { src: `${IMG}/tsai-orthodontics-marpe-page.webp`, srcZh: `${IMG}/tsai-orthodontics-marpe-page-chinese.webp`, ...live, alt: { en: "MARPE treatment page on the Tsai Orthodontics website", zh: "Tsai Orthodontics 網站的 MARPE 療程中文頁" } },
+      },
+      {
+        heading: { en: "Specialist treatments, explained plainly", zh: "專科療程，白話說明" },
+        body: {
+          en: "Eight services have a page each. The one for MARPE, the jaw-widening treatment, opens with a direct answer: what it is, who it suits, and who does it. Then it covers the question everyone asks first. Does it hurt?",
+          zh: "八項服務各有一頁。以擴張上顎的 MARPE 為例，開頭就直接回答：這是什麼、適合誰、由誰來做。接著回答大家最先問的那一題：會不會痛？",
+        },
+        points: [
+          { en: "No prices online. The FAQ explains why, and the first consultation is free", zh: "網站不放價錢，常見問題裡說明原因，第一次諮詢免費" },
+          { en: "The clinic edited the wording with us over several rounds", zh: "文案跟診所一起來回改過好幾輪" },
+        ],
+      },
+      {
+        heading: { en: "A form that asks how they found you", zh: "知道病人從哪裡來" },
+        body: {
+          en: "Consultations, new patients and dentist referrals each have their own form, sent straight to the clinic's inbox. The consultation form also asks how people heard about the clinic. ChatGPT and Claude are on the list, next to Google and friends.",
+          zh: "預約諮詢、初診資料、牙醫轉診各有一份表單，直接寄到診所信箱。諮詢表單還會問「您是如何得知我們的」，選項除了 Google 和親友，也有 ChatGPT 和 Claude。",
+        },
+        desktop: { src: `${IMG}/tsai-orthodontics-consultation-form.webp`, srcZh: `${IMG}/tsai-orthodontics-consultation-form-chinese.webp`, ...live, alt: { en: "Consultation request form on the Tsai Orthodontics website", zh: "Tsai Orthodontics 網站的中文預約諮詢表單" } },
+      },
+    ],
+    results: {
+      heading: { en: "53% more clicks from Google", zh: "Google 帶來的點擊多了 53%" },
+      body: {
+        en: "The search program started in mid-November 2026. It is still early, and rankings for broad searches like \"orthodontist Vancouver\" still move up and down. The direction is clear: more people see the clinic in Google, and more of them click.",
+        zh: "SEO 從 2026 年 11 月中開始，現在還在早期，「orthodontist Vancouver」這類大關鍵字的排名仍會上下跳。但方向很清楚：在 Google 看到診所的人變多，點進來的人也變多。",
+      },
+      label: { en: "Clicks from Google search", zh: "Google 搜尋點擊次數" },
+      bars: [
+        { label: { en: "October", zh: "10 月" }, value: 96 },
+        { label: { en: "November", zh: "11 月" }, value: 124 },
+        { label: { en: "December", zh: "12 月" }, value: 147 },
+      ],
+      note: { en: "Source: Google Search Console. December covers December 3 to 30, 2026.", zh: "資料來源：Google Search Console。12 月的數字是 2026 年 12 月 3 日到 30 日。" },
+      extra: [
+        { value: { en: "1,220 → 3,130", zh: "1,220 → 3,130" }, label: { en: "times the clinic appeared in Google results, October to December", zh: "診所出現在 Google 搜尋結果的次數，10 月到 12 月" } },
+        { value: { en: "5 of 8", zh: "8 次有 5 次" }, label: { en: "AI answers named the clinic when we put four patient questions to ChatGPT and to Google AI on December 10", zh: "12 月 10 日，我們用四個病人會問的問題，分別問 ChatGPT 和 Google AI，答案裡提到診所的次數" } },
+      ],
+    },
+    now: {
+      heading: { en: "Live on the website today", zh: "網站上已經有的" },
+      items: [
+        { value: { en: "36", zh: "36" }, label: { en: "pages, 18 in English and 18 in Chinese", zh: "個頁面，英文和中文各 18 頁" } },
+        { value: { en: "8", zh: "8" }, label: { en: "services, each with its own page and common questions", zh: "項服務，各有專頁和常見問題" } },
+        { value: { en: "3", zh: "3" }, label: { en: "forms: consultation, new patient and dentist referral", zh: "份表單：預約諮詢、初診資料、牙醫轉診" } },
+        { value: { en: "2", zh: "2" }, label: { en: "languages, each easy to find in search", zh: "種語言，搜尋時各自找得到" } },
+      ],
+    },
+    faq: [
+      {
+        q: { en: "How long does SEO take for a dental or orthodontic clinic?", zh: "牙醫或矯正診所做 SEO，多久會看到效果？" },
+        a: {
+          en: "Here, clicks from Google rose in the first two months. Broad searches with many competitors take longer, so we report every month and adjust as we go.",
+          zh: "這個案例在頭兩個月，Google 點擊就有增加。競爭多的大關鍵字需要更久，所以我們每個月出報告，再調整做法。",
+        },
+      },
+      {
+        q: { en: "Can ChatGPT recommend a clinic?", zh: "ChatGPT 會推薦診所嗎？" },
+        a: {
+          en: "It can name clinics it finds on the web. Clear pages that say who you are, where you are and what you treat make that more likely. Nobody can guarantee it.",
+          zh: "會，它會提到在網路上找得到的診所。網頁把你是誰、在哪裡、治療什麼寫清楚，機會就比較大，但沒有人能保證。",
+        },
+      },
+      {
+        q: { en: "Is translating the website enough for Chinese SEO?", zh: "把網站翻成中文，就算做了中文 SEO 嗎？" },
+        a: {
+          en: "Not if both languages share one address. Each Chinese page needs its own address, title and description before Google can list it.",
+          zh: "如果中英文共用同一個網址，就還不夠。每個中文頁都要有自己的網址、標題和說明，Google 才能收錄。",
+        },
+      },
+    ],
+    links: [
+      { to: "/healthcare", label: { en: "Websites for clinics", zh: "診所網站方案" } },
+      { to: "/services/seo-aeo", label: { en: "SEO and AI search", zh: "SEO 與 AI 搜尋" } },
     ],
   },
 };

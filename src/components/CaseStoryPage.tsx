@@ -16,9 +16,9 @@ export default function CaseStoryPage({ story, industry, tt }: { story: CaseStor
 
       <div className="site-container cst-hero">
         {story.hero.map((h) => (
-          <figure key={h.name}>
+          <figure key={h.url}>
             <Img shot={h.desktop} tt={tt} eager />
-            <figcaption><strong>{h.name}</strong><a href={h.url} target="_blank" rel="noopener">{h.url.replace("https://", "")}</a></figcaption>
+            <figcaption><strong>{pick(h.name, tt)}</strong><a href={h.url} target="_blank" rel="noopener">{h.url.replace("https://", "").replace(/\/$/, "")}</a></figcaption>
           </figure>
         ))}
       </div>
@@ -33,7 +33,7 @@ export default function CaseStoryPage({ story, industry, tt }: { story: CaseStor
       </div></section>
 
       {story.work.map((w) => (
-        <section key={w.heading.en} className={`cst-work${w.phones ? " has-phones" : ""}`}><div className="site-container">
+        <section key={w.heading.en} className={`cst-work${w.phones ? " has-phones" : ""}${!w.phones && !w.desktop ? " is-text" : ""}`}><div className="site-container">
           <div className="cst-copy">
             <h2>{pick(w.heading, tt)}</h2>
             <p>{pick(w.body, tt)}</p>
@@ -43,6 +43,21 @@ export default function CaseStoryPage({ story, industry, tt }: { story: CaseStor
           {w.desktop && <div className="cst-shot"><Img shot={w.desktop} tt={tt} /></div>}
         </div></section>
       ))}
+
+      {story.results && (
+        <section className="cst-results site-dark"><div className="site-container">
+          <div>
+            <h2>{pick(story.results.heading, tt)}</h2>
+            <p>{pick(story.results.body, tt)}</p>
+          </div>
+          <figure>
+            <figcaption>{pick(story.results.label, tt)}</figcaption>
+            <ol>{story.results.bars.map((b) => <li key={b.label.en}><span>{pick(b.label, tt)}</span><i style={{ width: `${(b.value / Math.max(...story.results!.bars.map((x) => x.value))) * 100}%` }} /><strong>{b.value}</strong></li>)}</ol>
+            <small>{pick(story.results.note, tt)}</small>
+          </figure>
+          <dl>{story.results.extra.map((e) => <div key={e.label.en}><dt>{pick(e.value, tt)}</dt><dd>{pick(e.label, tt)}</dd></div>)}</dl>
+        </div></section>
+      )}
 
       {story.next && (
         <>
