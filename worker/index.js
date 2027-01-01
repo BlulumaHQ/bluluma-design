@@ -43,6 +43,19 @@ async function avatarLead(request, env) {
   return Response.json({ ok: res.ok, id }, { status: res.ok ? 200 : 502 });
 }
 
+
+/** Basic security headers on every response. Only our own pages may put this site in a frame. */
+const SECURITY = {
+  "Strict-Transport-Security": "max-age=31536000",
+  "X-Content-Type-Options": "nosniff",
+  "Referrer-Policy": "strict-origin-when-cross-origin",
+  "Content-Security-Policy": "frame-ancestors 'self' https://*.bluluma.com",
+  "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
+};
+
+/** Pages that exist only in the React app (projects added to the CMS after the last build, redirects). Anything else is a real 404. */
+const CLIENT_ROUTE = /^(\/zh|\/zh-cn)?\/(work|portfolio|case-study|start|contact|thank-you|realtor|dentist|insights\/industry|services\/digital-marketing)(\/|$)/;
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -60,10 +73,12 @@ export default {
     if (res.status === 404 && url.pathname.startsWith("/zh-hant/")) return Response.redirect(url.origin + "/zh", 301);
     if (res.status === 404 && (request.method === "GET" || request.method === "HEAD")) {
       const page = /^\/zh-cn(\/|$)/.test(url.pathname) ? "/zh-cn" : /^\/zh(\/|$)/.test(url.pathname) ? "/zh" : "/";
-      res = await env.ASSETS.fetch(new Request(new URL(page, url), request));
+      const shell = await env.ASSETS.fetch(new Request(new URL(page, url), request));
+      res = new Response(shell.body, { status: CLIENT_ROUTE.test(url.pathname) ? 200 : 404, headers: shell.headers });
     }
+    res = new Response(res.body, res);
+    for (const [k, v] of Object.entries(SECURITY)) res.headers.set(k, v);
     if (/\.(workers|designpreview)\.dev$/.test(url.hostname)) {
-      res = new Response(res.body, res);
       res.headers.set("X-Robots-Tag", "noindex, nofollow");
     }
     return res;
