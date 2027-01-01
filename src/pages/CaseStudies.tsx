@@ -6,6 +6,8 @@ import { useDocumentMeta } from "@/lib/useDocumentMeta";
 import { caseStudyProjects, getProjectImage, projectCmsSlug } from "@/lib/portfolio-system";
 import { useProjectShot } from "@/lib/portfolioFeed";
 import type { Project } from "@/lib/projects";
+import CaseStoryPage from "@/components/CaseStoryPage";
+import { caseStories } from "@/lib/caseStories";
 import { INDUSTRY_ZH, localizeProject } from "@/lib/projectsZh";
 
 const ProjectShot = ({ project, alt }: { project: Project; alt: string }) => (
@@ -47,11 +49,15 @@ const CaseStudyDetail = () => {
   const found = caseStudyProjects.find((item) => item.slug === slug);
   const project = found ? localizeProject(found, lang) : undefined;
 
+  const story = found ? caseStories[found.slug] : undefined;
+
   useDocumentMeta({
-    title: project
-      ? tt(`${project.name} Case Study | Bluluma`, `${project.name} 案例研究｜Bluluma`)
-      : tt("Case study not found | Bluluma", "找不到案例研究｜Bluluma"),
-    description: project ? project.summary || project.description : "",
+    title: story
+      ? tt(story.metaTitle.en, story.metaTitle.zh)
+      : project
+        ? tt(`${project.name} Case Study | Bluluma`, `${project.name} 案例研究｜Bluluma`)
+        : tt("Case study not found | Bluluma", "找不到案例研究｜Bluluma"),
+    description: story ? tt(story.metaDescription.en, story.metaDescription.zh) : project ? project.summary || project.description : "",
   });
 
   if (!project) {
@@ -62,6 +68,8 @@ const CaseStudyDetail = () => {
       </div>
     );
   }
+
+  if (story) return <CaseStoryPage story={story} industry={lang === "zh" ? INDUSTRY_ZH[project.industry] ?? project.industry : project.industry} tt={tt} />;
 
   return (
     <div className="home-page industry-theme in-page">

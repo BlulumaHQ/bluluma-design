@@ -6,10 +6,10 @@ type ZhFields = Pick<Project, "description" | "summary" | "challenge" | "strateg
 const PROJECTS_ZH: Record<string, ZhFields> = {
   "friendly-dental": {
     description: "現代牙醫診所的品牌與網站，傳達信任、清楚與專業。",
-    summary: "以轉換為核心的診所網站與識別系統，讓初診病患能放心預約。",
-    challenge: "診所實際環境很現代，網路形象卻顯得過時：手機版的行動呼籲薄弱，各個接觸點也缺乏一致的信任感。",
-    strategy: "我們簡化資訊動線、強化服務層次，並以更沉穩的醫療品牌語言搭配更清楚的預約路徑。",
-    outcome: "完成後的網站可信、親切，也更容易把搜尋與轉介來的流量轉換成預約。",
+    summary: "同一位老闆的兩間診所：列治文 Friendly Dental Centre 與溫哥華 Little Mountain Dental 的網站。",
+    challenge: "診所走進去很現代，網站卻像好幾年前做的。用手機看，找不到在哪裡預約。",
+    strategy: "預約按鈕一直留在畫面上，植牙有中英文專頁，常見問題在打電話之前就找得到答案。",
+    outcome: "兩間診所各有自己的設計和線上預約，病人可以用自己的語言看網站。",
   },
   "live-at-headwater": {
     description: "現代住宅建案的品牌識別與數位平台。",

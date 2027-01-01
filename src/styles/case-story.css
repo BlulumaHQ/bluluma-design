@@ -1,0 +1,33 @@
+/* Long case studies (src/components/CaseStoryPage.tsx) */
+.cst-hero { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; }
+.cst-hero figure { margin: 0; } .cst-hero img, .cst-shot img { display: block; width: 100%; height: auto; border: 1px solid hsl(var(--border)); }
+.cst-hero figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; margin-top: 14px; font-size: 16px; } .cst-hero figcaption strong { color: hsl(var(--foreground)); } .cst-hero figcaption a { color: hsl(var(--primary)); text-decoration: underline; text-underline-offset: 3px; }
+.cst-facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; margin: 56px 0 0; padding: 24px 0 0; border-top: 2px solid hsl(var(--foreground)); }
+.cst-facts dt { font-size: 14px; color: hsl(var(--site-label)); } .cst-facts dd { margin: 6px 0 0; font-size: 17px; line-height: 1.5; color: hsl(var(--foreground)); }
+.cst-problem { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 24px 64px; }
+.cst-problem h2, .cst-copy h2, .cst-now h2, .cst-faq h2 { margin: 0; font-family: 'Inter Tight', 'Inter', 'Noto Sans TC', sans-serif; font-size: clamp(30px, 3.4vw, 44px); font-weight: 700; line-height: 1.12; letter-spacing: -.03em; color: hsl(var(--foreground)); }
+:lang(zh) .cst-problem h2, :lang(zh) .cst-copy h2, :lang(zh) .cst-now h2, :lang(zh) .cst-faq h2 { letter-spacing: 0; line-height: 1.3; text-wrap: balance; }
+.cst-problem p { margin: 0 0 20px; font-size: 21px; line-height: 1.6; color: hsl(var(--foreground)); } .cst-problem p + p { font-size: 18px; color: hsl(var(--site-body)); }
+.cst-work { padding: 0 0 112px; } .cst-work .site-container { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 64px; align-items: center; }
+.cst-copy p { margin: 20px 0 0; font-size: 18px; line-height: 1.65; } .cst-copy ul { list-style: none; margin: 24px 0 0; padding: 0; } .cst-copy li { padding: 14px 0; border-top: 1px solid hsl(var(--border)); font-size: 16px; line-height: 1.55; color: hsl(var(--foreground)); }
+.cst-work.has-phones { background: hsl(var(--secondary)); padding: 88px 0 0; margin-bottom: 112px; overflow: hidden; } .cst-work.has-phones .site-container { align-items: center; }
+.cst-phones { display: flex; justify-content: center; gap: 36px; height: 520px; } .cst-phones img { width: 270px; height: auto; align-self: flex-start; border: 8px solid #14161f; border-radius: 34px; } .cst-phones img:nth-child(2) { margin-top: 64px; }
+.has-phones .cst-copy { padding-bottom: 88px; }
+.cst-now { padding: 0 0 104px; } .cst-now dl { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; margin: 40px 0 0; } .cst-now dl div { border-top: 2px solid hsl(var(--foreground)); padding-top: 18px; }
+.cst-now dt { font-family: 'Inter Tight', 'Inter', sans-serif; font-size: 72px; font-weight: 700; line-height: 1; letter-spacing: -.04em; color: hsl(var(--primary)); } .cst-now dd { margin: 14px 0 0; font-size: 16px; line-height: 1.55; }
+.cst-quote { padding: 88px 0; background: hsl(var(--secondary)); } .cst-quote .site-container { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 3fr); gap: 32px 64px; align-items: end; }
+.cst-quote blockquote { margin: 0; font-family: 'Inter Tight', 'Inter', 'Noto Sans TC', sans-serif; font-size: clamp(25px, 2.9vw, 38px); font-weight: 600; line-height: 1.3; letter-spacing: -.02em; color: hsl(var(--foreground)); } :lang(zh) .cst-quote blockquote { letter-spacing: 0; line-height: 1.5; }
+.cst-quote p { margin: 0; font-size: 16px; line-height: 1.55; } .cst-quote strong { color: hsl(var(--foreground)); }
+.cst-faq { padding: 104px 0; } .cst-faq .site-container { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 32px 64px; }
+.cst-faq details { border-top: 1px solid hsl(var(--border)); padding: 22px 0; } .cst-faq summary { cursor: pointer; font-size: 20px; font-weight: 600; line-height: 1.4; color: hsl(var(--foreground)); } .cst-faq details p { margin: 12px 0 0; font-size: 17px; line-height: 1.65; }
+.cst-links { display: flex; flex-wrap: wrap; gap: 12px 32px; margin: 0; padding-top: 28px; border-top: 1px solid hsl(var(--border)); }
+@media (max-width: 900px) {
+  .cst-problem, .cst-work .site-container, .cst-quote .site-container, .cst-faq .site-container { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .cst-facts, .cst-now dl { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; } .cst-facts { margin-top: 40px; }
+  .cst-work { padding-bottom: 72px; } .cst-work.has-phones { padding-top: 64px; margin-bottom: 72px; } .has-phones .cst-copy { padding-bottom: 0; }
+  .cst-problem p { font-size: 19px; } .cst-problem p + p { font-size: 17px; } .cst-now, .cst-faq { padding-bottom: 72px; } .cst-faq, .cst-quote { padding-top: 64px; } .cst-quote { padding-bottom: 64px; } .cst-now dt { font-size: 56px; }
+}
+@media (max-width: 600px) {
+  .cst-hero { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .cst-phones { gap: 16px; height: 330px; } .cst-phones img { width: calc(50% - 8px); max-width: 200px; border-width: 5px; border-radius: 24px; } .cst-phones img:nth-child(2) { margin-top: 32px; }
+}

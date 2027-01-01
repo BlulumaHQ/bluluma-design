@@ -8,6 +8,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { LangProvider, translations } from "@/lib/i18n";
 import { industries } from "@/pages/Industries";
 import { caseStudyProjects } from "@/lib/portfolio-system";
+import { caseStories } from "@/lib/caseStories";
 import { localizeProject } from "@/lib/projectsZh";
 import { localizePath, variantPrefix, type Variant } from "@/lib/locale";
 import { AppContent } from "./App";
@@ -56,6 +57,14 @@ export function detailPages(): { path: string; en: Meta; zh: Meta }[] {
     })),
     ...caseStudyProjects.map((p) => {
       const z = localizeProject(p, "zh");
+      const story = caseStories[p.slug];
+      if (story) {
+        return {
+          path: `/case-studies/${p.slug}`,
+          en: { title: story.metaTitle.en, description: story.metaDescription.en },
+          zh: { title: story.metaTitle.zh, description: story.metaDescription.zh },
+        };
+      }
       return {
         path: `/case-studies/${p.slug}`,
         en: { title: `${p.name} Case Study | Bluluma`, description: p.summary || p.description },
