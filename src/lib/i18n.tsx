@@ -542,8 +542,8 @@ export const translations: Record<string, Record<Lang, string>> = {
   "footer.link.conversion-websites": { en: "Conversion Websites", zh: "高轉換率網站" },
   "footer.link.ai-automation": { en: "AI Automation", zh: "AI 自動化" },
   "footer.link.brand-identity": { en: "Brand Identity", zh: "品牌識別" },
-  "footer.copyright": { en: "© 2026 Bluluma Design. All rights reserved.", zh: "© 2026 Bluluma Design. 版權所有。" },
-  "footer.copyright-short": { en: "© 2026 Bluluma Design", zh: "© 2026 Bluluma Design" },
+  "footer.copyright": { en: "© 2027 Bluluma Design. All rights reserved.", zh: "© 2027 Bluluma Design. 版權所有。" },
+  "footer.copyright-short": { en: "© 2027 Bluluma Design", zh: "© 2027 Bluluma Design" },
   "footer.web-design-by": { en: "Web Design by", zh: "網站設計：" },
 
   // Contact form (translated fields)

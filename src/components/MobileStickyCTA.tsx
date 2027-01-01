@@ -54,7 +54,7 @@ const MobileStickyCTA = () => {
               className="flex-1 inline-flex items-center justify-center gap-2 h-12 rounded-full border border-border text-sm font-semibold text-foreground active:scale-[0.98] transition-transform"
             >
               <Mail size={16} strokeWidth={1.7} />
-              Contact
+              {t("site.sticky.contact")}
             </a>
             {freeConcept ? (
               <a
