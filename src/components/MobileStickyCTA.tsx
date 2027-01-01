@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { ArrowUp, Mail } from "lucide-react";
 
-const HIDE_ON = ["/proposal", "/start", "/contact", "/thank-you"];
+const HIDE_ON = ["/proposal", "/consultation", "/start", "/contact", "/thank-you"];
 
 const MobileStickyCTA = () => {
   const { t } = useLang();
@@ -65,10 +65,10 @@ const MobileStickyCTA = () => {
               </a>
             ) : (
               <Link
-                to="/proposal"
+                to="/consultation"
                 className="flex-[1.4] inline-flex items-center justify-center h-12 rounded-full cta-solid text-sm font-semibold active:scale-[0.98] transition-transform"
               >
-                {t("hc.proposal")}
+                {t("nav.consult")}
               </Link>
             )}
           </div>
