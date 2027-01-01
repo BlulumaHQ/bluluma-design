@@ -89,7 +89,7 @@ export const projects: Project[] = [
     industry: "Realtor",
     services: ["Website Platform", "Automation"],
     description: "English and Korean realtor website with MLS listings that update on their own.",
-    image: "/images/hero/eric-kim-realty-vancouver-realtor-website.webp",
+    image: "/images/case-studies/eric-kim-realty-vancouver-realtor-website.webp",
     caseStudy: true,
     liveUrl: "https://erickimrealty.com",
     year: 2026,

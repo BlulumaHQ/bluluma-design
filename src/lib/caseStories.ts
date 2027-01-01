@@ -332,8 +332,8 @@ export const caseStories: Record<string, CaseStory> = {
       { label: { en: "Online since", zh: "上線時間" }, value: { en: "May 2026", zh: "2026 年 5 月" } },
     ],
     hero: [
-      { name: { en: "In English", zh: "英文版" }, url: "https://erickimrealty.com", desktop: { src: `${IMG}/eric-kim-realty-vancouver-realtor-website.webp`, w: 1373, h: 806, alt: { en: "Eric Kim Realty home page in English", zh: "Eric Kim Realty 網站英文首頁" } } },
-      { name: { en: "In Korean", zh: "韓文版" }, url: "https://erickimrealty.com", desktop: { src: `${IMG}/eric-kim-realty-website-korean.webp`, w: 1373, h: 806, alt: { en: "Eric Kim Realty home page in Korean", zh: "Eric Kim Realty 網站韓文首頁" } } },
+      { name: { en: "In English", zh: "英文版" }, url: "https://erickimrealty.com", desktop: { src: `${IMG}/eric-kim-realty-vancouver-realtor-website.webp`, w: 1367, h: 806, alt: { en: "Eric Kim Realty home page in English, a modern house above the water at golden hour", zh: "Eric Kim Realty 網站英文首頁，黃昏時的海景住宅" } } },
+      { name: { en: "In Korean", zh: "韓文版" }, url: "https://erickimrealty.com", desktop: { src: `${IMG}/eric-kim-realty-website-korean.webp`, w: 1367, h: 806, alt: { en: "Eric Kim Realty home page in Korean, new condo towers in Metro Vancouver", zh: "Eric Kim Realty 網站韓文首頁，大溫哥華的新建大樓" } } },
     ],
     problem: {
       heading: { en: "The problem", zh: "原本的問題" },
