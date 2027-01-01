@@ -44,6 +44,35 @@ export default function CaseStoryPage({ story, industry, tt }: { story: CaseStor
         </div></section>
       ))}
 
+      {story.next && (
+        <>
+          <section className="cst-next site-dark"><div className="site-container">
+            <div className="cst-next-intro"><h2>{pick(story.next.heading, tt)}</h2><p>{pick(story.next.body, tt)}</p></div>
+            <div className="cst-next-row">
+              <div className="cst-copy">
+                <span className="cst-tag">{pick(story.next.phone.tag, tt)}</span>
+                <h3>{pick(story.next.phone.heading, tt)}</h3>
+                <p>{pick(story.next.phone.body, tt)}</p>
+                <ul>{story.next.phone.points.map((p) => <li key={p.en}>{pick(p, tt)}</li>)}</ul>
+              </div>
+              <figure className="cst-call">
+                <figcaption>{pick(story.next.phone.callLabel, tt)}</figcaption>
+                <ol>{story.next.phone.call.map((c) => <li key={c.text.en} className={`is-${c.who}`}><small>{c.who === "ai" ? tt("AI receptionist", "AI 接待員") : tt("Caller", "來電者")}</small>{pick(c.text, tt)}</li>)}</ol>
+              </figure>
+            </div>
+          </div></section>
+          <section className="cst-work cst-desk"><div className="site-container">
+            <div className="cst-copy">
+              <span className="cst-tag">{pick(story.next.desk.tag, tt)}</span>
+              <h3>{pick(story.next.desk.heading, tt)}</h3>
+              <p>{pick(story.next.desk.body, tt)}</p>
+              <ul>{story.next.desk.points.map((p) => <li key={p.en}>{pick(p, tt)}</li>)}</ul>
+            </div>
+            <figure className="cst-shot"><Img shot={story.next.desk.shot} tt={tt} /><figcaption>{pick(story.next.desk.caption, tt)}</figcaption></figure>
+          </div></section>
+        </>
+      )}
+
       <section className="cst-now"><div className="site-container">
         <h2>{pick(story.now.heading, tt)}</h2>
         <dl>{story.now.items.map((i) => <div key={i.label.en}><dt>{pick(i.value, tt)}</dt><dd>{pick(i.label, tt)}</dd></div>)}</dl>

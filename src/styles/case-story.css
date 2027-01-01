@@ -13,6 +13,15 @@
 .cst-work.has-phones { background: hsl(var(--secondary)); padding: 88px 0 0; margin-bottom: 112px; overflow: hidden; } .cst-work.has-phones .site-container { align-items: center; }
 .cst-phones { display: flex; justify-content: center; gap: 36px; height: 520px; } .cst-phones img { width: 270px; height: auto; align-self: flex-start; border: 8px solid #14161f; border-radius: 34px; } .cst-phones img:nth-child(2) { margin-top: 64px; }
 .has-phones .cst-copy { padding-bottom: 88px; }
+.cst-next { padding: 104px 0; margin-bottom: 104px; background: #0E1220; color: #D3D9E8; } .cst-next h2, .cst-next h3 { color: #fff; }
+.cst-next-intro { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 24px 64px; align-items: end; } .cst-next-intro h2 { margin: 0; font-family: 'Inter Tight', 'Inter', 'Noto Sans TC', sans-serif; font-size: clamp(36px, 5vw, 64px); font-weight: 700; line-height: 1.05; letter-spacing: -.035em; } :lang(zh) .cst-next-intro h2 { letter-spacing: 0; line-height: 1.25; } .cst-next-intro p { margin: 0; font-size: 18px; line-height: 1.65; color: #D3D9E8; }
+.cst-next-row { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: 72px; align-items: center; margin-top: 72px; }
+.cst-copy h3 { margin: 16px 0 0; font-family: 'Inter Tight', 'Inter', 'Noto Sans TC', sans-serif; font-size: clamp(28px, 3vw, 40px); font-weight: 700; line-height: 1.15; letter-spacing: -.03em; color: hsl(var(--foreground)); } .cst-next .cst-copy h3 { color: #fff; } :lang(zh) .cst-copy h3 { letter-spacing: 0; line-height: 1.3; text-wrap: balance; }
+.cst-next .cst-copy p { color: #D3D9E8; } .cst-next .cst-copy li { color: #fff; border-color: rgba(255, 255, 255, .16); }
+.cst-tag { display: inline-block; padding: 5px 12px; border: 1px solid currentColor; font-size: 14px; font-weight: 600; color: hsl(var(--primary)); } .cst-next .cst-tag { color: #D5F45B; }
+.cst-call { margin: 0; } .cst-call figcaption { font-size: 14px; color: #AEB7CC; } .cst-call ol { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 14px; }
+.cst-call li { max-width: 84%; padding: 16px 20px; border-radius: 18px; font-size: 17px; line-height: 1.5; } .cst-call small { display: block; margin-bottom: 4px; font-size: 13px; opacity: .8; } .cst-call .is-caller { justify-self: start; background: #232A3F; color: #fff; border-bottom-left-radius: 4px; } .cst-call .is-ai { justify-self: end; background: #fff; color: #14161f; border-bottom-right-radius: 4px; }
+.cst-desk figure { margin: 0; } .cst-desk figcaption { margin-top: 12px; font-size: 14px; }
 .cst-now { padding: 0 0 104px; } .cst-now dl { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; margin: 40px 0 0; } .cst-now dl div { border-top: 2px solid hsl(var(--foreground)); padding-top: 18px; }
 .cst-now dt { font-family: 'Inter Tight', 'Inter', sans-serif; font-size: 72px; font-weight: 700; line-height: 1; letter-spacing: -.04em; color: hsl(var(--primary)); } .cst-now dd { margin: 14px 0 0; font-size: 16px; line-height: 1.55; }
 .cst-quote { padding: 88px 0; background: hsl(var(--secondary)); } .cst-quote .site-container { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 3fr); gap: 32px 64px; align-items: end; }
@@ -24,6 +33,7 @@
 @media (max-width: 900px) {
   .cst-problem, .cst-work .site-container, .cst-quote .site-container, .cst-faq .site-container { grid-template-columns: minmax(0, 1fr); gap: 28px; }
   .cst-facts, .cst-now dl { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; } .cst-facts { margin-top: 40px; }
+  .cst-next { padding: 72px 0; margin-bottom: 72px; } .cst-next-intro, .cst-next-row { grid-template-columns: minmax(0, 1fr); gap: 24px; } .cst-next-row { margin-top: 48px; gap: 40px; }
   .cst-work { padding-bottom: 72px; } .cst-work.has-phones { padding-top: 64px; margin-bottom: 72px; } .has-phones .cst-copy { padding-bottom: 0; }
   .cst-problem p { font-size: 19px; } .cst-problem p + p { font-size: 17px; } .cst-now, .cst-faq { padding-bottom: 72px; } .cst-faq, .cst-quote { padding-top: 64px; } .cst-quote { padding-bottom: 64px; } .cst-now dt { font-size: 56px; }
 }
