@@ -22,9 +22,31 @@ async function withRange(request, res) {
   return new Response(file.slice(start, end + 1), { status: 206, headers });
 }
 
+/** Sign-ups from avatar.bluluma.com. Only that Worker can call this (service binding), because no public address has this host name. */
+async function avatarLead(request, env) {
+  const f = await request.json();
+  const s = (v, n) => String(v ?? "").slice(0, n);
+  const email = s(f.email, 200);
+  const res = await fetch("https://api.resend.com/emails", {
+    method: "POST",
+    headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, "Content-Type": "application/json" },
+    body: JSON.stringify({
+      from: "Bluluma Avatar <noreply@send.bluluma.com>",
+      to: ["sony@bluluma.com"],
+      reply_to: email,
+      subject: `Bluluma Avatar 新登記：${s(f.name, 80).replace(/\s+/g, " ")}`,
+      text: `名字：${s(f.name, 120)}\nEmail：${email}\n\n${s(f.message, 5000)}\n\n直接回這封信就會寄給對方。系統沒有自動回信。`,
+    }),
+  });
+  if (!res.ok) console.error("avatar lead email failed", res.status, await res.text());
+  const id = res.ok ? (await res.json()).id : null;
+  return Response.json({ ok: res.ok, id }, { status: res.ok ? 200 : 502 });
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    if (url.hostname === "avatar-lead.internal") return request.method === "POST" ? avatarLead(request, env) : new Response(null, { status: 405 });
     if (url.hostname === "www.bluluma.com") return Response.redirect("https://bluluma.com" + url.pathname + url.search, 301);
     if (url.pathname === "/.netlify/functions/contact") {
       globalThis.Netlify = { env: { get: (k) => env[k] } };
