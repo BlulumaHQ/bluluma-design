@@ -832,7 +832,7 @@ export const caseStories: Record<string, CaseStory> = {
       { label: { en: "New websites", zh: "新網站上線" }, value: { en: "December 2026", zh: "2026 年 12 月" } },
     ],
     hero: [
-      { name: { en: "LUME", zh: "LUME" }, url: "https://lumehair.ca", desktop: { src: `${IMG}/lume-hair-salon-richmond-website-en.webp`, srcZh: `${IMG}/lume-hair-salon-richmond-website-zh.webp`, w: 1500, h: 828, alt: { en: "LUME Hair Salon home page with the team at the front desk in Richmond, BC", zh: "LUME 髮廊首頁，團隊在列治文店面的櫃台" } } },
+      { name: { en: "LUME", zh: "LUME" }, url: "https://lumehair.ca", desktop: { src: `${IMG}/lume-hair-salon-richmond-website-en.webp`, srcZh: `${IMG}/lume-hair-salon-richmond-website-zh.webp`, w: 1500, h: 828, alt: { en: "LUME Hair Salon home page with a close-up of scissors and a comb in blonde hair", zh: "LUME 髮廊首頁，剪刀和梳子的剪髮近景" } } },
       { name: { en: "Initial", zh: "Initial" }, url: "https://www.initialsalon.ca", desktop: { src: `${IMG}/initial-hair-salon-richmond-website-en.webp`, srcZh: `${IMG}/initial-hair-salon-richmond-website-zh.webp`, w: 1500, h: 828, alt: { en: "Initial Hair Salon home page with the green tiled reception in Richmond, BC", zh: "Initial 髮廊首頁，列治文店面的綠色磁磚櫃台" } } },
       { name: { en: "Bisou", zh: "Bisou" }, url: "https://www.bisouvancouver.com", desktop: { src: `${IMG}/bisou-hair-salon-burnaby-website-en.webp`, srcZh: `${IMG}/bisou-hair-salon-burnaby-website-zh.webp`, w: 1500, h: 828, alt: { en: "Bisou Hair Salon home page with the salon sign at Metrotown in Burnaby, BC", zh: "Bisou 髮廊首頁，本拿比 Metrotown 的店面招牌" } } },
     ],
@@ -862,6 +862,14 @@ export const caseStories: Record<string, CaseStory> = {
           { en: "Bisou: blue, like the mural inside the salon", zh: "Bisou：藍色，和店裡的大壁畫一樣" },
         ],
         desktop: { src: `${IMG}/lume-hair-salon-stylists-page-en.webp`, srcZh: `${IMG}/lume-hair-salon-stylists-page-zh.webp`, w: 1500, h: 937, alt: { en: "Stylist section of the LUME website with portraits of Hikaso, Emily and Hiro", zh: "LUME 網站的設計師介紹，Hikaso、Emily 和 Hiro 的照片" } },
+      },
+      {
+        heading: { en: "A film instead of a speech", zh: "讓影片來介紹" },
+        body: {
+          en: "LUME already had a black and white brand film, so we gave it the full width of the page, right below the opening. It plays silently on its own, and one tap turns the sound on.",
+          zh: "LUME 本來就有一支黑白形象影片，我們讓它佔滿整個畫面，放在首頁開場的正下方。影片會自己安靜播放，按一下就有聲音。",
+        },
+        desktop: { src: `${IMG}/lume-hair-salon-brand-film-section-en.webp`, srcZh: `${IMG}/lume-hair-salon-brand-film-section-zh.webp`, w: 1500, h: 852, alt: { en: "Black and white brand film playing across the LUME website", zh: "LUME 網站上滿版播放的黑白形象影片" } },
       },
       {
         heading: { en: "People book a person", zh: "客人選的是設計師" },
@@ -908,7 +916,7 @@ export const caseStories: Record<string, CaseStory> = {
       items: [
         { value: { en: "3", zh: "3" }, label: { en: "websites, each with its own design", zh: "個網站，各有自己的設計" } },
         { value: { en: "26", zh: "26" }, label: { en: "team profiles with photos", zh: "份團隊介紹，都有照片" } },
-        { value: { en: "16", zh: "16" }, label: { en: "photos on Bisou's portfolio wall", zh: "張作品照在 Bisou 的作品牆" } },
+        { value: { en: "15", zh: "15" }, label: { en: "photos on Bisou's portfolio wall", zh: "張作品照在 Bisou 的作品牆" } },
         { value: { en: "3", zh: "3" }, label: { en: "languages at LUME and Initial", zh: "種語言，在 LUME 和 Initial" } },
       ],
     },
