@@ -218,4 +218,4 @@ div.site-page > section.svx-final.site-dark.site-dark.site-dark { background: hs
 .in-case-main > div { max-height: min(680px, 76svh); overflow-y: auto; border: 1px solid hsl(var(--border)); }
 @media (hover: hover) and (pointer: fine) { .in-cases article:hover .in-case-shot img { object-position: bottom; } } @media (prefers-reduced-motion: reduce) { .in-case-shot img { transition: none; } }
 
-@media (max-width: 480px) { div.site-page .svx-final.site-dark h2:lang(zh) { font-size: 6.6vw; letter-spacing: 0; } }
+@media (max-width: 480px) { div.site-page .svx-final.site-dark h2:lang(zh) { font-size: 6.6vw !important; letter-spacing: 0 !important; } }
