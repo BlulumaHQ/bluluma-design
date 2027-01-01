@@ -93,10 +93,10 @@ export const caseStories: Record<string, CaseStory> = {
       {
         heading: { en: "Answers before the phone call", zh: "打電話之前，先找到答案" },
         body: {
-          en: "Will my plan cover this? How much is a first visit? What if I am nervous? Little Mountain has six articles on questions like these, each in English and Chinese. Both sites also have an FAQ page and a chat assistant.",
-          zh: "保險有沒有給付？第一次看診多少錢？很怕看牙醫怎麼辦？Little Mountain 為這類問題寫了六篇文章，中英文都有。兩個網站也都有常見問題頁和線上客服。",
+          en: "Will my plan cover this? How much is a first visit? What if I am nervous? Little Mountain has six articles on questions like these. Both sites also have an FAQ page in English and Chinese, and a chat assistant.",
+          zh: "保險有沒有給付？第一次看診多少錢？很怕看牙醫怎麼辦？兩個網站都有中英文的常見問題頁和線上客服，Little Mountain 另外有六篇英文文章專門回答這些。",
         },
-        desktop: { src: `${IMG}/little-mountain-dental-patient-articles.webp`, srcZh: `${IMG}/little-mountain-dental-patient-articles-chinese.webp`, ...wide, alt: { en: "Patient articles about coverage and costs on the Little Mountain Dental website", zh: "Little Mountain Dental 網站上關於保險給付和費用的文章" } },
+        desktop: { src: `${IMG}/little-mountain-dental-patient-articles.webp`, srcZh: `${IMG}/little-mountain-dental-faq-page-chinese.webp`, ...wide, alt: { en: "Patient articles about coverage and costs on the Little Mountain Dental website", zh: "Little Mountain Dental 網站的中文常見問題頁" } },
       },
     ],
     now: {
@@ -105,7 +105,7 @@ export const caseStories: Record<string, CaseStory> = {
         { value: { en: "2", zh: "2" }, label: { en: "websites, each with its own look and its own online booking", zh: "個網站，各有自己的設計和線上預約" } },
         { value: { en: "3", zh: "3" }, label: { en: "languages: English and Chinese at both clinics, plus Japanese at Little Mountain", zh: "種語言：兩間都有英文和中文，Little Mountain 多了日文" } },
         { value: { en: "4", zh: "4" }, label: { en: "implant pages, one in English and one in Chinese for each clinic", zh: "個植牙專頁，每間診所中英文各一頁" } },
-        { value: { en: "6", zh: "6" }, label: { en: "patient articles on coverage, cost and dental anxiety, in two languages", zh: "篇衛教文章，談保險、費用和看牙焦慮，中英文都有" } },
+        { value: { en: "6", zh: "6" }, label: { en: "patient articles on coverage, cost and dental anxiety", zh: "篇英文衛教文章，談保險、費用和看牙焦慮" } },
       ],
     },
     quote: {
