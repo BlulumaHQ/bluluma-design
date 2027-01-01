@@ -4,6 +4,7 @@
 
 - 2027-01-01：牙醫案例裡的 AI 電話接待員和櫃台系統標「測試中」。任何一項正式啟用，同一天就要改這篇（`src/lib/caseStories.ts` 的 `next`：標籤、時態、截圖，有真實數字就補上，中英文一起改）。Sony 決定。
 - 2027-01-01：案例頁改成完整版（`src/lib/caseStories.ts` 一個案例一筆資料），第一篇是牙醫（Friendly＋Little Mountain），沿用舊網址 `/case-studies/friendly-dental`。只寫看得到、查得到的事實，不寫沒數據的成效。Sony 決定客戶都已同意公開。
+- 2027-01-01｜案例文章的網站主圖截圖，要選 hero 有照片的那一張，不用只有字的畫面；MLS 房源照片不用（版權）｜Sony 看 Eric Kim 案例時說「hero 一定要有照片的呀」；房源照片一項是 Claude 的判斷｜Sony
 - 2026-12-31：AI 影片文章寫明各 AI 分工（ChatGPT 畫圖、Muse 初稿影片、Claude 3D 和剪輯、ElevenLabs 聲音）。不寫實作 know-how，「自己試試看」段落已拿掉。（Sony 決定）
 - 2026-12-31：worker 對 /video/*.mp4 回應分段讀取（206），iPhone Safari 播影片和拖動時間軸都需要；首頁品牌影片一起修好。
 - 2026-12-31：Insights 新文章「AI made this ad」（/insights/ai-product-video-without-a-camera），附 32 秒 AI 影片（英文旁白、中文大字；英文頁用加了小英文的 -en 版，中文頁之後用原版，都不加系統字幕）。同一天補上中文版（繁體，簡體自動轉）。只有英文的文章可以用 `enOnly` 加 `EN_ONLY_PATHS` 先擋住中文頁。（Sony 核准）
