@@ -814,4 +814,130 @@ export const caseStories: Record<string, CaseStory> = {
       { to: "/case-studies/secret-builders-society", label: { en: "See an online store we built", zh: "看我們做的網路商店" } },
     ],
   },
+  "lume-initial-bisou-hair-salons": {
+    metaTitle: { en: "Hair Salon Website Case Study: LUME, Initial, Bisou | Bluluma", zh: "髮廊網站案例：LUME、Initial、Bisou｜Bluluma" },
+    metaDescription: {
+      en: "Three hair salon websites for one owner in Richmond and Burnaby, BC. Each has its own look, its own team pages and its own search setup.",
+      zh: "同一位老闆在列治文和本拿比的三家髮廊：LUME、Initial、Bisou。三個網站各有風格、團隊介紹和 SEO 設定。",
+    },
+    title: { en: "One owner, three salons, three looks", zh: "一位老闆，三家髮廊，三種樣子" },
+    lead: {
+      en: "LUME, Initial and Bisou belong to the same owner, but nobody would mix them up in person. We designed three websites that keep it that way, and that are still easy to run as a group.",
+      zh: "LUME、Initial 和 Bisou 是同一位老闆的店，但走進去絕對不會搞混。我們設計的三個網站也一樣，各有各的樣子，老闆管理起來又很一致。",
+    },
+    facts: [
+      { label: { en: "Clients", zh: "客戶" }, value: { en: "LUME, Initial and Bisou hair salons", zh: "LUME、Initial、Bisou 三家髮廊" } },
+      { label: { en: "Locations", zh: "地點" }, value: { en: "Richmond and Burnaby, BC", zh: "列治文、本拿比" } },
+      { label: { en: "Our work", zh: "我們負責" }, value: { en: "Three website designs, SEO", zh: "三個網站設計、SEO" } },
+      { label: { en: "New websites", zh: "新網站上線" }, value: { en: "December 2026", zh: "2026 年 12 月" } },
+    ],
+    hero: [
+      { name: { en: "LUME", zh: "LUME" }, url: "https://lumehair.ca", desktop: { src: `${IMG}/lume-hair-salon-richmond-website-en.webp`, srcZh: `${IMG}/lume-hair-salon-richmond-website-zh.webp`, w: 1500, h: 828, alt: { en: "LUME Hair Salon home page with the team at the front desk in Richmond, BC", zh: "LUME 髮廊首頁，團隊在列治文店面的櫃台" } } },
+      { name: { en: "Initial", zh: "Initial" }, url: "https://www.initialsalon.ca", desktop: { src: `${IMG}/initial-hair-salon-richmond-website-en.webp`, srcZh: `${IMG}/initial-hair-salon-richmond-website-zh.webp`, w: 1500, h: 828, alt: { en: "Initial Hair Salon home page with the green tiled reception in Richmond, BC", zh: "Initial 髮廊首頁，列治文店面的綠色磁磚櫃台" } } },
+      { name: { en: "Bisou", zh: "Bisou" }, url: "https://www.bisouvancouver.com", desktop: { src: `${IMG}/bisou-hair-salon-burnaby-website-en.webp`, srcZh: `${IMG}/bisou-hair-salon-burnaby-website-zh.webp`, w: 1500, h: 828, alt: { en: "Bisou Hair Salon home page with the salon sign at Metrotown in Burnaby, BC", zh: "Bisou 髮廊首頁，本拿比 Metrotown 的店面招牌" } } },
+    ],
+    problem: {
+      heading: { en: "The challenge", zh: "要解決的事" },
+      body: [
+        {
+          en: "The quick way to build three sites for one owner is to make one and change the logo. Customers notice, and the salons end up looking like copies of each other.",
+          zh: "同一位老闆要三個網站，最快的做法是做一個，再換 logo。但客人看得出來，三家店也會變得像同一家的複製品。",
+        },
+        {
+          en: "They also offer many of the same services, so each site has to make clear which salon it is, where it is and who works there.",
+          zh: "三家的服務又很接近，所以每個網站都要讓人一眼看懂：這是哪一家、在哪裡、有哪些設計師。",
+        },
+      ],
+    },
+    work: [
+      {
+        heading: { en: "The salon sets the style", zh: "風格從店裡來" },
+        body: {
+          en: "We started with what people see when they walk in, and let each space decide its website.",
+          zh: "我們先看客人走進店裡會看到什麼，再讓每個空間決定自己的網站。",
+        },
+        points: [
+          { en: "LUME: warm light, dark backgrounds and Japanese magazine lettering", zh: "LUME：溫暖的光、深色背景，像日本雜誌的字體" },
+          { en: "Initial: white space and the green of its tiled front desk", zh: "Initial：大量留白，加上櫃台磁磚的綠色" },
+          { en: "Bisou: blue, like the mural inside the salon", zh: "Bisou：藍色，和店裡的大壁畫一樣" },
+        ],
+        desktop: { src: `${IMG}/lume-hair-salon-stylists-page-en.webp`, srcZh: `${IMG}/lume-hair-salon-stylists-page-zh.webp`, w: 1500, h: 937, alt: { en: "Stylist section of the LUME website with portraits of Hikaso, Emily and Hiro", zh: "LUME 網站的設計師介紹，Hikaso、Emily 和 Hiro 的照片" } },
+      },
+      {
+        heading: { en: "People book a person", zh: "客人選的是設計師" },
+        body: {
+          en: "So the team comes right after the introduction on all three sites. Each profile links to Instagram or Threads, where customers can see recent work before they choose.",
+          zh: "所以三個網站都把團隊放在介紹之後。每份介紹都連到 Instagram 或 Threads，客人可以先看最近的作品再決定。",
+        },
+        desktop: { src: `${IMG}/initial-hair-salon-stylists-page-en.webp`, srcZh: `${IMG}/initial-hair-salon-stylists-page-zh.webp`, w: 1500, h: 937, alt: { en: "Team section of the Initial Hair Salon website with portraits of its stylists", zh: "Initial 髮廊網站的團隊介紹，設計師照片" } },
+      },
+      {
+        heading: { en: "Real hair, up close", zh: "作品拿近一點看" },
+        body: {
+          en: "Bisou's portfolio is a wall of colour, cuts and perms, large enough to see the detail. It sits just below the price list, so the next question is already answered.",
+          zh: "Bisou 的作品集是一整面牆，染髮、剪髮、燙髮都有，照片夠大，看得到細節。它就放在價目表下面，客人看完價錢，馬上能看到成果。",
+        },
+        desktop: { src: `${IMG}/bisou-hair-salon-portfolio-en.webp`, srcZh: `${IMG}/bisou-hair-salon-portfolio-zh.webp`, w: 1500, h: 937, alt: { en: "Portfolio wall on the Bisou Hair Salon website showing colour and cut work", zh: "Bisou 髮廊網站的作品牆，染髮和剪髮作品" } },
+      },
+      {
+        heading: { en: "The same tasks, just as easy", zh: "該做的事，一樣簡單" },
+        body: {
+          en: "The looks are different, but the sites work the same way. Prices are listed, booking opens the system each salon already uses, and stylists looking for a job can apply on the site.",
+          zh: "三個網站長得不一樣，用起來卻一樣順。價錢寫清楚，預約直接打開店家原本在用的系統，想應徵的設計師也能在網站上申請。",
+        },
+        phones: [
+          { src: `${IMG}/initial-hair-salon-price-list-mobile-en.webp`, srcZh: `${IMG}/initial-hair-salon-price-list-mobile-zh.webp`, w: 780, h: 1568, alt: { en: "Price list on the Initial Hair Salon website on a phone", zh: "手機上的 Initial 髮廊價目表" } },
+          { src: `${IMG}/lume-hair-salon-job-application-mobile-en.webp`, srcZh: `${IMG}/lume-hair-salon-job-application-mobile-zh.webp`, w: 780, h: 1568, alt: { en: "Stylist job application form on the LUME website on a phone", zh: "手機上的 LUME 設計師應徵表單" } },
+        ],
+      },
+      {
+        heading: { en: "Found separately, linked together", zh: "各自被找到，又互相連結" },
+        body: {
+          en: "Each salon is set up for search on its own, so the three don't read as one business with three addresses.",
+          zh: "三家髮廊的搜尋設定是分開做的，Google 看到的是三家店，不是同一家店的三個地址。",
+        },
+        points: [
+          { en: "Its own title, description and business details for Google", zh: "各自的標題、介紹，以及給 Google 看的店家資料" },
+          { en: "English and Chinese on all three, plus Japanese at LUME and Initial", zh: "三家都有英文和中文，LUME 和 Initial 還有日文" },
+          { en: "A link to the two sister salons at the bottom of every site", zh: "每個網站底部都連到另外兩家姊妹店" },
+        ],
+      },
+    ],
+    now: {
+      heading: { en: "Live on the sites today", zh: "網站上現在有的" },
+      items: [
+        { value: { en: "3", zh: "3" }, label: { en: "websites, each with its own design", zh: "個網站，各有自己的設計" } },
+        { value: { en: "26", zh: "26" }, label: { en: "team profiles with photos", zh: "份團隊介紹，都有照片" } },
+        { value: { en: "16", zh: "16" }, label: { en: "photos on Bisou's portfolio wall", zh: "張作品照在 Bisou 的作品牆" } },
+        { value: { en: "3", zh: "3" }, label: { en: "languages at LUME and Initial", zh: "種語言，在 LUME 和 Initial" } },
+      ],
+    },
+    faq: [
+      {
+        q: { en: "Should each location have its own website?", zh: "每家分店都要有自己的網站嗎？" },
+        a: {
+          en: "If the names, teams and styles are different, yes. If it is one brand with several branches, one website with a page for each branch is usually better.",
+          zh: "如果店名、團隊和風格都不同，建議分開做。如果是同一個品牌的幾家分店，通常一個網站、每家店各一頁會比較好。",
+        },
+      },
+      {
+        q: { en: "Do we have to change our booking system?", zh: "需要換掉現在的預約系統嗎？" },
+        a: {
+          en: "No. These three salons still take bookings on Fresha. The website sends customers there with one tap.",
+          zh: "不用。這三家髮廊一樣用 Fresha 接預約，客人在網站上按一下就會過去。",
+        },
+      },
+      {
+        q: { en: "Can a salon website help with hiring?", zh: "髮廊網站能幫忙找設計師嗎？" },
+        a: {
+          en: "It can. A stylist who sees the team, the space and the work is better prepared to apply, so we put the application on the site too.",
+          zh: "可以。設計師先看過團隊、環境和作品，比較清楚自己適不適合，所以我們把應徵表單也放進網站。",
+        },
+      },
+    ],
+    links: [
+      { to: "/services/web-design", label: { en: "Website design", zh: "網站設計" } },
+      { to: "/case-studies/unity-tattoo", label: { en: "Another shop where people book a person", zh: "看另一家選人預約的店" } },
+    ],
+  },
 };

@@ -46,6 +46,13 @@ const PROJECTS_ZH: Record<string, ZhFields> = {
     strategy: "每種客人各有一頁，用照片介紹菜色，全部寫成三種語言。",
     outcome: "菜單、學校午餐、冷凍料理包和外燴都在網站上，英文、繁體、簡體都有。",
   },
+  "lume-initial-bisou-hair-salons": {
+    description: "同一位老闆的三家髮廊，三個網站各有風格。",
+    summary: "三家髮廊、一位老闆，每個網站都像走進那家店。",
+    challenge: "三家髮廊服務接近，要讓客人一眼就分得出來。",
+    strategy: "設計從每家店的空間出發，預約、價錢和應徵的用法保持一致。",
+    outcome: "三個網站都已上線，共有 26 份團隊介紹，姊妹店之間也互相連結。",
+  },
   "live-at-headwater": {
     description: "現代住宅建案的品牌識別與數位平台。",
     summary: "高端預售建案網站，把對建案的興趣轉換成合格買方的詢問。",

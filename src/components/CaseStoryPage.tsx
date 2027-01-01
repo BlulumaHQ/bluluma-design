@@ -14,7 +14,7 @@ export default function CaseStoryPage({ story, industry, tt }: { story: CaseStor
     <div className="home-page industry-theme in-page">
       <LightHero title={pick(story.title, tt)} sub={pick(story.lead, tt)} crumb={<p className="in-crumb"><Link to="/case-studies">{tt("Case Studies", "案例研究")}</Link> / {industry}</p>} />
 
-      <div className="site-container cst-hero">
+      <div className={`site-container cst-hero${story.hero.length === 3 ? " is-three" : ""}`}>
         {story.hero.map((h) => (
           <figure key={h.desktop.src}>
             <Img shot={h.desktop} tt={tt} eager />
