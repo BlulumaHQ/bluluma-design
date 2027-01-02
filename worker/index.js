@@ -35,12 +35,70 @@ async function avatarLead(request, env) {
       to: ["sony@bluluma.com"],
       reply_to: email,
       subject: `Bluluma Avatar 新登記：${s(f.name, 80).replace(/\s+/g, " ")}`,
-      text: `名字：${s(f.name, 120)}\nEmail：${email}\n\n${s(f.message, 5000)}\n\n直接回這封信就會寄給對方。系統沒有自動回信。`,
+      text: `名字：${s(f.name, 120)}\nEmail：${email}\n\n${s(f.message, 5000)}\n\n直接回這封信就會寄給對方。系統已自動寄一封「收到了」給對方（同一個 email 24 小時只寄一次，一天最多 40 封）。`,
     }),
   });
   if (!res.ok) console.error("avatar lead email failed", res.status, await res.text());
   const id = res.ok ? (await res.json()).id : null;
+  // The first reply must never change what the form sees.
+  try { await avatarFirstReply(env, email, s(f.name, 120), /Page: \/en(\/|$)/m.test(s(f.message, 5000))); }
+  catch (e) { console.error("avatar first reply failed", String(e)); }
   return Response.json({ ok: res.ok, id }, { status: res.ok ? 200 : 502 });
+}
+
+const AVATAR_DAILY_CAP = 40;
+/** The form is public: a "name" with a link or odd characters is left out of the reply. */
+function safeName(v) {
+  const t = String(v ?? "").replace(/\s+/g, " ").trim();
+  return t && t.length <= 30 && /^[\p{L}\p{M}' .-]+$/u.test(t) && !/\.\S/.test(t) ? t : "";
+}
+function avatarReplyMail(name, en) {
+  const n = safeName(name);
+  return en
+    ? { subject: "We got your message — Bluluma Avatar", text:
+`Hi${n ? ` ${n}` : ""},
+
+Thanks for getting in touch about an AI brand ambassador or mascot. We got your message and will reply within one business day.
+
+If you have a logo, photos or a link to your business, just reply to this email.
+
+Bluluma Design
+Vancouver, BC, Canada
+https://avatar.bluluma.com/en/
+` }
+    : { subject: "收到你的登記了｜Bluluma Avatar", text:
+`${n ? `${n}，` : ""}你好，
+
+謝謝你詢問 AI 品牌代言人／吉祥物設計。你的登記我們收到了，一個工作天內會回覆你。
+
+有 logo、照片或公司網站想先給我們看，直接回這封信就可以。
+
+Bluluma Design
+加拿大溫哥華
+https://avatar.bluluma.com/
+` };
+}
+/** One reply per address per 24 h (Resend idempotency key, plus KV when bound) and at most 40 a day. */
+async function avatarFirstReply(env, email, name, en) {
+  if (!env.RESEND_API_KEY || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return;
+  const addr = email.trim().toLowerCase();
+  const hash = [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(addr)))].map((b) => b.toString(16).padStart(2, "0")).join("").slice(0, 32);
+  const kv = env.LEADS;
+  if (kv) {
+    if (await kv.get(`avatar-sent:${hash}`)) return;
+    const capKey = `avatar-cap:${new Date().toISOString().slice(0, 10)}`;
+    const n = Number((await kv.get(capKey)) || 0);
+    if (n >= AVATAR_DAILY_CAP) return console.error("avatar first reply: daily cap reached");
+    await kv.put(capKey, String(n + 1), { expirationTtl: 2 * 86400 });
+    await kv.put(`avatar-sent:${hash}`, "1", { expirationTtl: 86400 });
+  }
+  const m = avatarReplyMail(name, en);
+  const r = await fetch("https://api.resend.com/emails", {
+    method: "POST",
+    headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, "Content-Type": "application/json", "Idempotency-Key": `avatar-reply-${hash}` },
+    body: JSON.stringify({ from: "Bluluma Avatar <noreply@send.bluluma.com>", to: [addr], reply_to: "sony@bluluma.com", subject: m.subject, text: m.text }),
+  });
+  if (!r.ok) console.error("avatar first reply email failed", r.status, await r.text());
 }
 
 

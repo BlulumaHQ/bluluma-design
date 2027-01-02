@@ -8,6 +8,8 @@
     "binding": "ASSETS",
     "run_worker_first": true
   },
+  // Avatar first replies: one per address per 24 h, 40 a day (created on first deploy).
+  "kv_namespaces": [{ "binding": "LEADS" }],
   "observability": {
     "enabled": true
   }
