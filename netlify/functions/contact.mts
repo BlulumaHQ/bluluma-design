@@ -7,6 +7,8 @@
 // goes out: Sony gets an email marked 疑似垃圾 instead, in case it is a real person.
 // Blocked submissions get a fake 200 so bots don't adapt.
 
+import { replyLang } from "../../worker/reply-lang";
+
 const TO = "sony@bluluma.com";
 const FROM = "Bluluma Design Website <noreply@send.bluluma.com>";
 const SITE = "Bluluma Design";
@@ -103,7 +105,8 @@ export default async (req: Request) => {
     const n8n = await fetch(N8N_LEAD_WEBHOOK, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ name, email, phone: fields.phone || "", message, page: fields.source || req.headers.get("referer") || "" }),
+      body: JSON.stringify({ name, email, phone: fields.phone || "", message, page: fields.source || req.headers.get("referer") || "",
+        lang: replyLang(req.headers.get("referer") || "", fields.message || fields.details || "", name, req.headers.get("accept-language") || "") }),
       signal: AbortSignal.timeout(8000),
     });
     if (n8n.ok) return json(200, { ok: true });
